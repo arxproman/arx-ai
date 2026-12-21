@@ -10,7 +10,8 @@ export function relayFailureReason(cause: unknown, m: M): string | null {
   for (let current = cause, depth = 0; current instanceof Error && depth < 4; depth += 1) {
     if (isRequestTimeout(current)) return m(msg("ARX Connect timed out. Try again."));
     if (isRequestFailed(current)) {
-      if (current.transportFailed) return m(msg("Could not reach ARX Connect. Check your network."));
+      if (current.transportFailed)
+        return m(msg("Could not reach ARX Connect. Check your network."));
       if (current.relayError) {
         return current.relayError._tag === "RelayInternalError"
           ? m(msg("ARX Connect is unavailable. Try again."))

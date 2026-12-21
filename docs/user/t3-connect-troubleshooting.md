@@ -67,9 +67,9 @@ Update ARX AI on the host machine ([Updating ARX AI](./updating.md)).
 
 | Error                                            | Fix                                                                                                                           |
 | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
-| `environment_link_limit_exceeded` / tunnel limit | Deregister an unused host or link a paid ARX Chat account, then restart the host.                                              |
+| `environment_link_limit_exceeded` / tunnel limit | Deregister an unused host or link a paid ARX Chat account, then restart the host.                                             |
 | `auth_invalid` / `invalid_bearer`                | Run `t3 connect login` (or `t3 connect logout && t3 connect`), then restart the server.                                       |
-| Expired or invalid link proof                    | Sync system clock, update ARX AI, and restart.                                                                               |
+| Expired or invalid link proof                    | Sync system clock, update ARX AI, and restart.                                                                                |
 | HTTP 403 (unrecognized)                          | If device approval is on, update the client and approve it; otherwise check proxies/firewalls and save any Cloudflare Ray ID. |
 | HTTP 408, 429, or 5xx                            | Temporary—wait a few minutes for automatic retry.                                                                             |
 

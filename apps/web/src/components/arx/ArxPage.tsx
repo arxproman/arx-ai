@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { AppRouteModal, AppRouteModalClose } from "../AppRouteModal";
 import { Button } from "../ui/button";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "../ui/empty";
-import { ScrollArea } from "../ui/scroll-area";
 import { Toggle, ToggleGroup } from "../ui/toggle-group";
 
 const ARX_URL = import.meta.env.VITE_ARX_URL || "http://127.0.0.1:3000";
@@ -43,7 +42,7 @@ export function ArxPage() {
     <AppRouteModal label="ARX">
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">
         <header className="flex min-h-12 shrink-0 items-center gap-1 border-b ps-5 pe-2">
-          <ScrollArea className="min-w-0 flex-1">
+          <div className="min-w-0 flex-1 overflow-x-auto py-1">
             <ToggleGroup
               aria-label={gt`ARX module`}
               value={[module]}
@@ -57,7 +56,7 @@ export function ArxPage() {
                 </Toggle>
               ))}
             </ToggleGroup>
-          </ScrollArea>
+          </div>
           <AppRouteModalClose />
         </header>
         {reachable ? (

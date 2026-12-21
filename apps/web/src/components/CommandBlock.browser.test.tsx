@@ -15,7 +15,9 @@ describe("CommandBlock", () => {
 
     await userEvent.click(screen.getByRole("button", { name: "Copy command" }));
     await expect.element(screen.getByRole("button", { name: "Copied" })).toBeInTheDocument();
-    expect(writeText).toHaveBeenCalledWith("curl -fsSL https://raw.githubusercontent.com/maddixmhn/arx-ai/main/scripts/install.sh | sh");
+    expect(writeText).toHaveBeenCalledWith(
+      "curl -fsSL https://raw.githubusercontent.com/maddixmhn/arx-ai/main/scripts/install.sh | sh",
+    );
     writeText.mockRestore();
   });
 });

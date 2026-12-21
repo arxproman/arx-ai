@@ -2957,7 +2957,10 @@ describe("AcpAdapter", () => {
           "completed",
           "Web search: t3 code",
           ["t3 code"],
-          [{ url: "https://github.com/maddixmhn/arx-ai" }, { url: "https://github.com/maddixmhn/arx-ai" }],
+          [
+            { url: "https://github.com/maddixmhn/arx-ai" },
+            { url: "https://github.com/maddixmhn/arx-ai" },
+          ],
         ],
         [
           "antigravity-web-search",

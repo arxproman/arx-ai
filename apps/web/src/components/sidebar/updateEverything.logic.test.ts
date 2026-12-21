@@ -229,10 +229,7 @@ describe("collectChannelSwitchTargets", () => {
       ],
       ["old-desktop", "change the update track on that machine"],
       ["behind-desktop", "update ARX AI on that machine"],
-      [
-        "no-nightly",
-        "Example Corp manages ARX AI updates. Only stable releases can be installed.",
-      ],
+      ["no-nightly", "Example Corp manages ARX AI updates. Only stable releases can be installed."],
     ]);
   });
 });

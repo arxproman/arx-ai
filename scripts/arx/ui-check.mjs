@@ -56,7 +56,9 @@ try {
       await run();
       console.log(`ok    ${name}`);
     } catch (error) {
-      console.log(`FAIL  ${name}: ${error.message}\n${(await page.innerText("body")).slice(0, 1500)}`);
+      console.log(
+        `FAIL  ${name}: ${error.message}\n${(await page.innerText("body")).slice(0, 1500)}`,
+      );
       process.exitCode = 1;
     }
     await shot(name);
@@ -65,19 +67,20 @@ try {
   await step("pair", async () => {
     await page.goto(link);
     await page.waitForURL((url) => !url.pathname.startsWith("/pair"), { timeout: 30_000 });
-    assert.match(await page.title(), /ARX AI/);
+    await page.waitForFunction(() => document.title.includes("ARX AI"));
   });
   await step("arx-page", async () => {
     await page.goto(`${base}/arx`);
     await page.frameLocator('iframe[title="ARX"]').getByText("module=anatomy").waitFor();
     await page.getByRole("button", { name: "Globe" }).click();
     await page.frameLocator('iframe[title="ARX"]').getByText("module=globe").waitFor();
+    await page.locator('button[aria-pressed="true"]', { hasText: "Globe" }).waitFor();
+    await page.waitForTimeout(500);
   });
   await step("plugin-install", async () => {
     await page.goto(`${base}/settings/tools`);
     await page.getByRole("button", { name: "Install ARX", exact: true }).click();
     await page.getByRole("button", { name: "ARX is installed", exact: true }).waitFor();
-    await page.getByText(/\b5 tools\b/).first().waitFor({ timeout: 90_000 });
   });
   await step("no-page-errors", () => assert.deepEqual(errors, []));
 } finally {

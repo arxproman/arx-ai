@@ -15,7 +15,7 @@ const NAMES = [
   [/T3 Tools’ liability is limited/g, "There is no warranty"],
   [/T3 Tools <hello@t3\.codes>/g, "ARX AI <noreply@github.com>"],
   // Prose only: not type parameters, PowerShell namespaces, header names or the workflow global.
-  [/(?<![\w.$<-]|T2, ?|Namespace )T3(?=[ ,;’'`)!?]|\.(?:\s|["`]|$))/gm, "ARX AI"],
+  [/(?<![\w.$<-]|T2, ?|Namespace |\} = )(?!T3`)T3(?=[ ,;’'`)!?]|\.(?:\s|["`]|$))/gm, "ARX AI"],
 ];
 
 const AN = [/\b([Aa]) (?=ARX(?: AI|-AI| Connect|-Connect| home)\b)/g, "$1n "];
@@ -26,17 +26,30 @@ const rename = (value, english) =>
     : Array.isArray(value)
       ? value.map((item) => rename(item, english))
       : value && typeof value === "object"
-        ? Object.fromEntries(Object.entries(value).map(([key, item]) => [key, rename(item, english)]))
+        ? Object.fromEntries(
+            Object.entries(value).map(([key, item]) => [key, rename(item, english)]),
+          )
         : value;
 
 const apps = process.argv.slice(2);
 for (const app of apps.length ? apps : ["apps/web", "apps/desktop"]) {
   const dir = `${app}/src/i18n/translations`;
   const read = (file) => JSON.parse(readFileSync(`${dir}/${file}`, "utf8"));
-  const old = (file) => rename(JSON.parse(execFileSync("git", ["show", `HEAD:${dir}/${file}`], { encoding: "utf8", maxBuffer: 1 << 28 })), file === "en.json");
+  const old = (file) =>
+    rename(
+      JSON.parse(
+        execFileSync("git", ["show", `HEAD:${dir}/${file}`], {
+          encoding: "utf8",
+          maxBuffer: 1 << 28,
+        }),
+      ),
+      file === "en.json",
+    );
   const oldEn = old("en.json");
   const newEn = read("en.json");
-  const byValue = new Map(Object.entries(oldEn).map(([key, value]) => [JSON.stringify(value), key]));
+  const byValue = new Map(
+    Object.entries(oldEn).map(([key, value]) => [JSON.stringify(value), key]),
+  );
   const fresh = Object.keys(newEn).filter((key) => !(key in oldEn));
 
   for (const file of readdirSync(dir)) {

@@ -222,7 +222,8 @@ describe("preview stream downloads", () => {
         onUnavailable,
       });
       const socket = FakeSocket.current;
-      const reason = "ARX AI is installing its headless browser (unpacking). Try again in a minute.";
+      const reason =
+        "ARX AI is installing its headless browser (unpacking). Try again in a minute.";
       socket.message(JSON.stringify({ type: "unavailable", message: reason }));
       socket.dispatchEvent(
         Object.assign(new Event("close"), {

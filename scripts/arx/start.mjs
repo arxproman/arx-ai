@@ -44,7 +44,11 @@ function registerArx() {
   console.log(`Registered ARX in ${file}`);
 }
 
-const isUp = () => fetch(arxUrl).then(() => true, () => false);
+const isUp = () =>
+  fetch(arxUrl).then(
+    () => true,
+    () => false,
+  );
 
 registerArx();
 if (!process.argv.includes("--setup")) {

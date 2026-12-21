@@ -52,7 +52,7 @@ Choose your installer on the [download page](https://github.com/maddixmhn/arx-ai
 | ----------------------- | ---------------------------------------------------------------- |
 | macOS                   | `brew install --cask t3-code`                                    |
 | Windows                 | `winget install T3Tools.T3Code` or `scoop install extras/t3code` |
-| Debian / Ubuntu         | `sudo apt install ./ARX-AI-*.deb`                               |
+| Debian / Ubuntu         | `sudo apt install ./ARX-AI-*.deb`                                |
 | Arch Linux              | `yay -S t3code-bin` (or `yay -S t3code-nightly-bin`)             |
 | Nix (flakes, Nix 2.30+) | `nix profile add github:NixOS/nixpkgs/nixos-unstable#t3code`     |
 
