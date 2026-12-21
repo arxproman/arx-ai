@@ -38,6 +38,7 @@ import { useMcpSignInDialog } from "../chat/McpSignInDialog";
 import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
 import { ManagedControl } from "../ManagedPolicy";
 import { McpServerIcon } from "../McpServerIcon";
+import { PluginsSection } from "../arx/PluginsSection";
 import {
   AlertDialog,
   AlertDialogClose,
@@ -334,6 +335,13 @@ function ToolsSections({ environmentId }: { readonly environmentId: EnvironmentI
           ) : null
         }
       />
+      {canManage ? (
+        <PluginsSection
+          environmentId={environmentId}
+          configs={configs}
+          canEdit={canEdit && addLockedReason === undefined}
+        />
+      ) : null}
       {canManage ? (
         <AgentMcpServerRows
           environmentId={environmentId}
