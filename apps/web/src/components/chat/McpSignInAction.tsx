@@ -23,7 +23,7 @@ const stopRowToggle = (event: KeyboardEvent<HTMLElement>) => event.stopPropagati
 
 /**
  * Signs an MCP server in from the notice that says it needs one. "Turn off" keeps the agent's
- * own server out of ARX AI's sessions on this environment without editing its config; a server T3
+ * own server out of ARX AI's sessions on this environment without editing its config; a server ARX AI
  * gives agents offers "Don't ask again", which stops the notice until it is signed in.
  */
 export function McpSignInAction({
