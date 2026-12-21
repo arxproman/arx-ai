@@ -6,7 +6,7 @@ import { Button } from "../ui/button";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "../ui/empty";
 import { Toggle, ToggleGroup } from "../ui/toggle-group";
 
-const ARX_URL = import.meta.env.VITE_ARX_URL || "http://127.0.0.1:3000";
+const ARX_URL = import.meta.env.VITE_ARX_URL || "http://127.0.0.1:38773";
 
 // Ids match lib/modules.ts in the ARX repository.
 const MODULES = [
@@ -84,7 +84,9 @@ function ArxFrame({ module, onRetry }: { readonly module: string; readonly onRet
           <T>ARX is not running</T>
         </EmptyTitle>
         <EmptyDescription>
-          <T>Start it with node scripts/arx/start.mjs, then try again.</T>
+          <T>
+            The ARX screens come with the desktop app and take a moment to start the first time.
+          </T>
         </EmptyDescription>
       </EmptyHeader>
       <Button onClick={onRetry}>

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* oxlint-disable t3code/namespace-node-imports -- short standalone scripts read better with named imports */
 // Starts ARX and ARX AI together and registers ARX as an MCP server; --setup only registers it.
-// ARX_DIR is the ARX repository (default ../arx-v1), ARX_URL its address (default port 3000).
+// ARX_DIR is the ARX repository (default ../arx-v1), ARX_URL its address (default port 38773).
 import { spawn } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const arxDir = path.resolve(process.env.ARX_DIR || path.join(root, "../arx-v1"));
-const arxUrl = process.env.ARX_URL || "http://127.0.0.1:3000";
+const arxUrl = process.env.ARX_URL || "http://127.0.0.1:38773";
 const home = process.env.T3CODE_HOME || path.join(homedir(), ".arx-ai");
 const mcpServer = path.join(arxDir, "plugins/arx-os/server.mjs");
 

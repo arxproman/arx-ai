@@ -21,7 +21,7 @@ const base = `http://127.0.0.1:${port}`;
 const arx = createServer((request, response) => {
   response.setHeader("content-type", "text/html");
   response.end(`<h1>ARX ${request.url}</h1>`);
-}).listen(3000, "127.0.0.1");
+}).listen(38773, "127.0.0.1");
 
 const server = spawn(process.execPath, ["apps/server/dist/bin.mjs"], {
   env: {

@@ -12096,7 +12096,7 @@
   "291f42b972a379f2": "MindLab",
   "c3038931a0a9c9a7": "ARX module",
   "d21f38b8e41920f0": "ARX is not running",
-  "4646369ca38e9493": "Start it with node scripts/arx/start.mjs, then try again.",
+  "867f5f13e2bde583": "The ARX screens come with the desktop app and take a moment to start the first time.",
   "d7f58c20700faf58": ["Couldn't install ", ["plugin"]],
   "0d862f644660240c": ["Installed ", ["plugin"]],
   "60b330d6c0b5f65c": "Plugins",

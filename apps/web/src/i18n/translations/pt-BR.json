@@ -12323,7 +12323,7 @@
   "291f42b972a379f2": "MindLab",
   "c3038931a0a9c9a7": "Módulo ARX",
   "d21f38b8e41920f0": "O ARX não está em execução",
-  "4646369ca38e9493": "Inicie-o com node scripts/arx/start.mjs e tente novamente.",
+  "867f5f13e2bde583": "As telas do ARX vêm com o aplicativo para computador e demoram um pouco para iniciar na primeira vez.",
   "d7f58c20700faf58": ["Não foi possível instalar ", ["plugin"]],
   "0d862f644660240c": [["plugin"], " instalado"],
   "60b330d6c0b5f65c": "Plugins",

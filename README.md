@@ -14,7 +14,7 @@ pnpm exec vp run build:desktop
 node scripts/arx/start.mjs
 ```
 
-The start script registers ARX as an MCP server, starts ARX on port 3000 and prints the ARX AI address. Set `ARX_DIR` if ARX is not in `../arx-v1`. Data lives in `~/.arx-ai`.
+The start script registers ARX as an MCP server, starts ARX on port 38773 and prints the ARX AI address. Set `ARX_DIR` if ARX is not in `../arx-v1`. Data lives in `~/.arx-ai`.
 
 The ARX button at the bottom of the sidebar opens every ARX screen. Models and API keys for ARX itself are set in the ARX settings.
 

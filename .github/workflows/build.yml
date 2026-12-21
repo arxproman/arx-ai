@@ -77,6 +77,9 @@ jobs:
           cargo xwin build --locked --release --manifest-path native/resource-monitor/Cargo.toml --target x86_64-pc-windows-msvc
           echo "T3CODE_DESKTOP_REUSE_RESOURCE_MONITOR=true" >> "$GITHUB_ENV"
 
+      - name: Add the ARX screens
+        run: node scripts/arx/fetch-bundle.mjs
+
       - name: Build installer
         shell: bash
         run: >-
@@ -126,7 +129,13 @@ jobs:
           esac
           for _ in $(seq 60); do
             if ls "$HOME"/.arx-ai/userdata/*.sqlite >/dev/null 2>&1; then
-              sleep 15
+              for _ in $(seq 30); do
+                arx=$(curl -s --max-time 5 http://127.0.0.1:38773/api/status || true)
+                [[ -n "$arx" ]] && break
+                sleep 2
+              done
+              echo "ARX screens: ${arx:?did not start}"
+              curl -sf -o /dev/null http://127.0.0.1:38773/
               if [[ "${{ matrix.platform }}" == win ]]; then tasklist | grep -i arx; else pgrep -fl -i 'arx.ai'; fi
               exit 0
             fi
