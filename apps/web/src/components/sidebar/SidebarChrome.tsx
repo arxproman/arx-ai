@@ -211,7 +211,6 @@ function SidebarBrandMark({ onBackdrop }: { onBackdrop: boolean }) {
           onBackdrop ? "text-white/70" : "text-muted-foreground",
         )}
       >
-        {/* oxlint-disable-next-line t3code/no-untranslated-copy -- product wordmark */}
         {"AI"}
       </span>
     </span>
@@ -334,12 +333,7 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
               onClick={handleIssuesClick}
             />
           ) : null}
-          <SidebarUtilityItem
-            icon={<BoxesIcon />}
-            // oxlint-disable-next-line t3code/no-untranslated-copy -- product name
-            label="ARX"
-            onClick={handleArxClick}
-          />
+          <SidebarUtilityItem icon={<BoxesIcon />} label="ARX" onClick={handleArxClick} />
           {!hiddenEntries.includes("usage") ? (
             <SidebarUtilityItem
               icon={<ChartNoAxesColumnIcon />}

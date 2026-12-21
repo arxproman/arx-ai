@@ -31,8 +31,8 @@ jobs:
           jq -nc --arg want "$TARGETS" '{include: ([
             {name: "linux",   runner: "ubuntu-24.04",   platform: "linux", target: "AppImage", arch: "x64"},
             {name: "windows", runner: "ubuntu-24.04",   platform: "win",   target: "nsis",     arch: "x64"},
-            {name: "macos",   runner: "macos-15",       platform: "mac",   target: "dmg",      arch: "arm64"},
-            {name: "macos",   runner: "macos-15-intel", platform: "mac",   target: "dmg",      arch: "x64"}
+            {name: "macos",   runner: "macos-26",       platform: "mac",   target: "dmg",      arch: "arm64"},
+            {name: "macos",   runner: "macos-26-intel", platform: "mac",   target: "dmg",      arch: "x64"}
           ] | map(select($want == "all" or .name == $want)))}' | sed 's/^/matrix=/' >> "$GITHUB_OUTPUT"
 
   desktop:
@@ -50,7 +50,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
 
       - name: Install Linux build tools
-        if: matrix.platform == 'linux'
+        if: matrix.platform != 'mac'
         run: |
           sudo apt-get update
           sudo apt-get install -y build-essential libsecret-1-dev pkg-config imagemagick libgtk-3-0t64 libnss3 libasound2t64 libgbm1
@@ -93,6 +93,7 @@ jobs:
   launch:
     name: launch ${{ matrix.name }} ${{ matrix.arch }}
     needs: [plan, desktop]
+    if: ${{ !cancelled() }}
     runs-on: ${{ matrix.platform == 'win' && 'windows-2025' || matrix.runner }}
     timeout-minutes: 15
     strategy:

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+/* oxlint-disable t3code/namespace-node-imports -- short standalone scripts read better with named imports */
 // Opens the built app in a browser with throwaway data, opens the ARX page and installs the ARX plugin.
 //
 //   node scripts/arx/ui-check.mjs [screenshot folder]

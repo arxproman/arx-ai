@@ -25,22 +25,30 @@ const Catalog = Schema.Struct({
 const decodeCatalog = Schema.decodeUnknownPromise(Catalog);
 type Plugin = (typeof Catalog.Type)["plugins"][number];
 
-export function PluginsSection({
-  environmentId,
-  configs,
-  canEdit,
-}: {
+interface PluginsProps {
   readonly environmentId: EnvironmentId;
   readonly configs: Readonly<Record<string, McpServerConfig>>;
   readonly canEdit: boolean;
-}) {
+}
+
+export function PluginsSection(props: PluginsProps) {
+  const [attempt, setAttempt] = useState(0);
+  return <PluginList key={attempt} {...props} onRetry={() => setAttempt(attempt + 1)} />;
+}
+
+function PluginList({
+  environmentId,
+  configs,
+  canEdit,
+  onRetry,
+}: PluginsProps & { readonly onRetry: () => void }) {
   const gt = useGT();
   const m = useMessages();
   const save = useAtomCommand(serverEnvironment.updateSettings, { reportFailure: false });
   const [plugins, setPlugins] = useState<ReadonlyArray<Plugin> | "failed" | null>(null);
-  const [attempt, setAttempt] = useState(0);
   const [installing, setInstalling] = useState<string | null>(null);
 
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- the list is a public file outside the app server, read once each time the section opens
   useEffect(() => {
     const controller = new AbortController();
     fetch(CATALOG_URL, { signal: controller.signal })
@@ -56,7 +64,7 @@ export function PluginsSection({
         },
       );
     return () => controller.abort();
-  }, [attempt]);
+  }, []);
 
   const install = async (plugin: Plugin) => {
     setInstalling(plugin.name);
@@ -85,14 +93,7 @@ export function PluginsSection({
         <SettingsRow
           title={<T>Couldn't load plugins</T>}
           control={
-            <Button
-              size="sm"
-              variant="outline"
-              onClick={() => {
-                setPlugins(null);
-                setAttempt(attempt + 1);
-              }}
-            >
+            <Button size="sm" variant="outline" onClick={onRetry}>
               <T>Try again</T>
             </Button>
           }

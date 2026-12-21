@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+/* oxlint-disable t3code/namespace-node-imports -- short standalone scripts read better with named imports */
 // Run after `gt generate` in each app. Rebranding changed English messages, so their hashes changed;
 // this copies each locale's translation from the old key to the new key holding the same renamed English.
 import { execFileSync } from "node:child_process";

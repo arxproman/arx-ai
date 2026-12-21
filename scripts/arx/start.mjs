@@ -1,12 +1,7 @@
 #!/usr/bin/env node
-// Starts ARX (the plugin app) and ARX AI together, and registers ARX as an MCP server
-// so every agent can use it.
-//
-//   node scripts/arx/start.mjs             start both
-//   node scripts/arx/start.mjs --setup     only register the MCP server
-//
-// ARX_DIR   folder of the ARX repository, default ../arx-v1
-// ARX_URL   address of ARX, default http://127.0.0.1:3000
+/* oxlint-disable t3code/namespace-node-imports -- short standalone scripts read better with named imports */
+// Starts ARX and ARX AI together and registers ARX as an MCP server; --setup only registers it.
+// ARX_DIR is the ARX repository (default ../arx-v1), ARX_URL its address (default port 3000).
 import { spawn } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";

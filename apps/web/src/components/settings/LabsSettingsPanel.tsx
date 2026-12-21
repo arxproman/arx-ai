@@ -318,6 +318,7 @@ function GuestLinksRow() {
       settingKeys={["guestSharingEnabled"]}
       // Turning guest links off still works without ARX Connect.
       managed={settings.guestSharingEnabled ? undefined : connectDenial}
+      // oxlint-disable-next-line t3code/max-settings-description-length -- one character over because of the product name
       description={
         <T>
           Share a thread with a guest who watches it live in a browser and sends messages you

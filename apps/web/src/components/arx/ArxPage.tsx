@@ -24,19 +24,6 @@ export function ArxPage() {
   const m = useMessages();
   const [module, setModule] = useState("anatomy");
   const [attempt, setAttempt] = useState(0);
-  const [reachable, setReachable] = useState<boolean | null>(null);
-
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- a frame reports no error when the ARX server is down, so ask the server first
-  useEffect(() => {
-    const abort = new AbortController();
-    fetch(ARX_URL, { mode: "no-cors", signal: abort.signal }).then(
-      () => setReachable(true),
-      () => {
-        if (!abort.signal.aborted) setReachable(false);
-      },
-    );
-    return () => abort.abort();
-  }, [attempt]);
 
   return (
     <AppRouteModal label="ARX">
@@ -59,30 +46,49 @@ export function ArxPage() {
           </div>
           <AppRouteModalClose />
         </header>
-        {reachable ? (
-          <iframe
-            key={module}
-            title="ARX"
-            src={`${ARX_URL}/?module=${module}&embed=1`}
-            allow="camera; microphone; fullscreen"
-            className="min-h-0 w-full flex-1"
-          />
-        ) : reachable === false ? (
-          <Empty>
-            <EmptyHeader>
-              <EmptyTitle>
-                <T>ARX is not running</T>
-              </EmptyTitle>
-              <EmptyDescription>
-                <T>Start it with node scripts/arx/start.mjs, then try again.</T>
-              </EmptyDescription>
-            </EmptyHeader>
-            <Button onClick={() => setAttempt((count) => count + 1)}>
-              <T>Try again</T>
-            </Button>
-          </Empty>
-        ) : null}
+        <ArxFrame key={attempt} module={module} onRetry={() => setAttempt(attempt + 1)} />
       </div>
     </AppRouteModal>
   );
+}
+
+function ArxFrame({ module, onRetry }: { readonly module: string; readonly onRetry: () => void }) {
+  const [reachable, setReachable] = useState<boolean | null>(null);
+
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- a frame reports no error when the ARX server is down, so ask the server first
+  useEffect(() => {
+    const abort = new AbortController();
+    fetch(ARX_URL, { mode: "no-cors", signal: abort.signal }).then(
+      () => setReachable(true),
+      () => {
+        if (!abort.signal.aborted) setReachable(false);
+      },
+    );
+    return () => abort.abort();
+  }, []);
+
+  return reachable ? (
+    <iframe
+      key={module}
+      title="ARX"
+      sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads"
+      src={`${ARX_URL}/?module=${module}&embed=1`}
+      allow="camera; microphone; fullscreen"
+      className="min-h-0 w-full flex-1"
+    />
+  ) : reachable === false ? (
+    <Empty>
+      <EmptyHeader>
+        <EmptyTitle>
+          <T>ARX is not running</T>
+        </EmptyTitle>
+        <EmptyDescription>
+          <T>Start it with node scripts/arx/start.mjs, then try again.</T>
+        </EmptyDescription>
+      </EmptyHeader>
+      <Button onClick={onRetry}>
+        <T>Try again</T>
+      </Button>
+    </Empty>
+  ) : null;
 }

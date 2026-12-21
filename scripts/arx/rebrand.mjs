@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+/* oxlint-disable t3code/namespace-node-imports -- short standalone scripts read better with named imports */
 // Applies the ARX AI name, data folder and app ids to upstream source.
 // Safe to run again after merging upstream: files that are already converted stay as they are.
 //
