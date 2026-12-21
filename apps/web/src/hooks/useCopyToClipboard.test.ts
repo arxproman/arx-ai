@@ -77,7 +77,7 @@ describe("resolveActiveReferenceCopyTarget", () => {
   };
   const linkedPr: ThreadPullRequestLink = {
     host: "github.com",
-    repository: "pingdotgg/t3code",
+    repository: "maddixmhn/arx-ai",
     number: 99,
     url: "https://github.com/pingdotgg/t3code/pull/99",
     source: "manual",
@@ -140,10 +140,10 @@ describe("resolveActiveReferenceCopyTarget", () => {
     expect(
       resolveActiveReferenceCopyTarget({
         activeSurface: {
-          id: "pull-request:github.com:pingdotgg/t3code#14",
+          id: "pull-request:github.com:maddixmhn/arx-ai#14",
           kind: "pull-request",
           projectId: "proj-1",
-          repository: "pingdotgg/t3code",
+          repository: "maddixmhn/arx-ai",
           number: 14,
         },
         pullRequestUrl: null,

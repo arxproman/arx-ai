@@ -1,6 +1,6 @@
 {
   "cb4277f8f36a0058": "Échec du démarrage de ARX AI",
-  "5d7b28618f687209": "Ce home T3 n’est pas disponible",
+  "5d7b28618f687209": "Ce home ARX AI n’est pas disponible",
   "a296e790f9a214aa": [
     "Passer à ",
     [
@@ -107,7 +107,7 @@
   "8feba49dd7aa1fab": "ARX AI utilisera le backend Windows pour ce lancement et réessaiera WSL au prochain démarrage de l’app.",
   "1d2cdba7f33a334f": "Le backend WSL n’a pas pu démarrer",
   "9f0db8dddfec00a7": "Retour au backend Windows pour que ARX AI puisse s’ouvrir. Réactivez le backend WSL depuis Paramètres > Partage et accès une fois la distribution WSL réparée.",
-  "c6f0dd8e10a58ca0": "Un autre serveur ARX AI, comme le service en arrière-plan, utilise ce répertoire de données, ou un ancien service en arrière-plan est configuré pour lui. Arrêtez ce serveur ou essayez `t3 update`. Si l’ancien lanceur ne peut pas se mettre à jour, exécutez `t3 service uninstall` puis, si besoin, réinstallez avec `t3 service install` depuis une CLI à jour. Utilisez `npx t3@latest` si `t3` est absent ou obsolète, et passez `--base-dir` avec le home T3 du service à chaque commande. Rouvrez ensuite ARX AI. Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution.",
+  "c6f0dd8e10a58ca0": "Un autre serveur ARX AI, comme le service en arrière-plan, utilise ce répertoire de données, ou un ancien service en arrière-plan est configuré pour lui. Arrêtez ce serveur ou essayez `t3 update`. Si l’ancien lanceur ne peut pas se mettre à jour, exécutez `t3 service uninstall` puis, si besoin, réinstallez avec `t3 service install` depuis une CLI à jour. Utilisez `npx t3@latest` si `t3` est absent ou obsolète, et passez `--base-dir` avec le home ARX AI du service à chaque commande. Rouvrez ensuite ARX AI. Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution.",
   "19a7e1ad60131659": [
     "Un autre serveur ARX AI, comme le service en arrière-plan, utilise ce répertoire de données, ou un ancien service en arrière-plan est configuré pour lui. Arrêtez ce serveur ou essayez `t3 update`. Si l’ancien lanceur ne peut pas se mettre à jour, exécutez `t3 service uninstall` puis, si besoin, réinstallez avec `t3 service install` depuis une CLI à jour. Utilisez `npx t3@latest` si `t3` est absent ou obsolète, et passez `",
     [
@@ -116,7 +116,7 @@
     "` à chaque commande. Rouvrez ensuite ARX AI. Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
   ],
   "ec2b46571e90c990": [
-    "Le service en arrière-plan de ARX AI utilise ce home T3 (PID ",
+    "Le service en arrière-plan de ARX AI utilise ce home ARX AI (PID ",
     [
       "pid"
     ],
@@ -135,7 +135,7 @@
     "`, puis rouvrez ARX AI. Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
   ],
   "a2a4ca1ac6238c0c": [
-    "Le service en arrière-plan de ARX AI utilise ce home T3 (PID ",
+    "Le service en arrière-plan de ARX AI utilise ce home ARX AI (PID ",
     [
       "pid"
     ],
@@ -150,7 +150,7 @@
     "`, puis rouvrez ARX AI. Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
   ],
   "9d6aa0154dac6bae": [
-    "Un autre serveur ARX AI (par exemple `t3 serve`, ou un serveur démarré via SSH) utilise ce home T3 (PID ",
+    "Un autre serveur ARX AI (par exemple `t3 serve`, ou un serveur démarré via SSH) utilise ce home ARX AI (PID ",
     [
       "pid"
     ],
@@ -165,7 +165,7 @@
     "). Si une app ARX AI sur une autre machine l’a démarré via SSH, cette app le redémarre : supprimez ou déconnectez-y cet environnement SSH, ou quittez cette app. Arrêtez ensuite le serveur et rouvrez ARX AI. Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
   ],
   "80ab3190cda6ae2d": [
-    "Un autre serveur ARX AI (par exemple `t3 serve`, ou un serveur démarré via SSH) utilise ce home T3 (PID ",
+    "Un autre serveur ARX AI (par exemple `t3 serve`, ou un serveur démarré via SSH) utilise ce home ARX AI (PID ",
     [
       "pid"
     ],
@@ -425,7 +425,7 @@
   "d0e24bc088b596e9": "Parcourir…",
   "823f1de841139edb": "N’utilisez que du code de confiance.",
   "bcc8af7701664bbc": "Cette interface et ses futures modifications peuvent accéder à vos environnements connectés et exécuter des commandes avec vos droits.",
-  "913be9aaf7c9ef7c": "Utilisation à vos risques et périls. La responsabilité de T3 Tools est limitée.",
+  "c876cdbd00e065e2": "Utilisation à vos risques et périls. La responsabilité de ARX AI Tools est limitée.",
   "5b9857a9cd0e7a6f": "Conditions d’utilisation",
   "da5fddb339325f89": "Guide des interfaces personnalisées",
   "cb27bf7770f47446": "Faire confiance et utiliser",

@@ -11,6 +11,11 @@ const NAMES = [
   [/T3 Connect/g, "ARX Connect"],
   [/T3-Connect/g, "ARX-Connect"],
   [/\bT3 home\b/g, "ARX home"],
+  [/T3 Chat\b/g, "ARX Chat"],
+  [/T3 Tools’ liability is limited/g, "There is no warranty"],
+  [/T3 Tools <hello@t3\.codes>/g, "ARX AI <noreply@github.com>"],
+  // Prose only: not type parameters, PowerShell namespaces, header names or the workflow global.
+  [/(?<![\w.$<-]|T2, ?|Namespace )T3(?=[ ,;’'`)!?]|\.(?:\s|["`]|$))/gm, "ARX AI"],
 ];
 
 const AN = [/\b([Aa]) (?=ARX(?: AI|-AI| Connect|-Connect| home)\b)/g, "$1n "];

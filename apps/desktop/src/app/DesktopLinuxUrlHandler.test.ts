@@ -265,11 +265,11 @@ describe("DesktopLinuxUrlHandler", () => {
       const refreshed = emptyRecording();
       yield* runRegister(refreshed, {
         existingHandler: CURRENT_HANDLER,
-        environment: { configuredT3Home: Option.some("/home/alice/T3's $HOME") },
+        environment: { configuredT3Home: Option.some("/home/alice/ARX AI's $HOME") },
       });
       assert.include(
         refreshed.files[0]?.content,
-        `[ -n "$T3CODE_HOME" ] || export T3CODE_HOME='/home/alice/T3'"'"'s $HOME'`,
+        `[ -n "$T3CODE_HOME" ] || export T3CODE_HOME='/home/alice/ARX AI'"'"'s $HOME'`,
       );
       assert.deepEqual(refreshed.renames, [{ from: refreshed.files[0]?.path, to: HANDLER_PATH }]);
     });

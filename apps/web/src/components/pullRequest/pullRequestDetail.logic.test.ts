@@ -812,7 +812,7 @@ describe("pull request panel context beside a thread", () => {
     overrides: Partial<ThreadPullRequestLink> = {},
   ): ThreadPullRequestLink => ({
     host: "github.com",
-    repository: "pingdotgg/t3code",
+    repository: "maddixmhn/arx-ai",
     number,
     url: `https://github.com/pingdotgg/t3code/pull/${number}`,
     source: "manual",
@@ -827,7 +827,7 @@ describe("pull request panel context beside a thread", () => {
   ) => ({
     projectId: "proj-a",
     host: "github.com",
-    repository: "pingdotgg/t3code",
+    repository: "maddixmhn/arx-ai",
     number,
     ...overrides,
   });
@@ -842,7 +842,7 @@ describe("pull request panel context beside a thread", () => {
     ],
     linkedPullRequest: {
       projectId: "proj-a",
-      repository: "pingdotgg/t3code",
+      repository: "maddixmhn/arx-ai",
       number: 10856,
       url: "https://github.com/pingdotgg/t3code/pull/10856",
     },
@@ -865,7 +865,7 @@ describe("pull request panel context beside a thread", () => {
   describe("the Pull request entry's target", () => {
     const legacy = (number: number) => ({
       projectId: ProjectId.make("proj-a"),
-      repository: "pingdotgg/t3code",
+      repository: "maddixmhn/arx-ai",
       number,
       url: `https://github.com/pingdotgg/t3code/pull/${number}`,
     });

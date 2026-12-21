@@ -11,7 +11,7 @@ import {
 } from "./orchestrationInstructions.ts";
 import { buildRuntimeInstructions } from "./runtimeInstructions.ts";
 
-describe("T3 device instructions", () => {
+describe("ARX AI device instructions", () => {
   it.each([
     ["device", "## ARX AI devices"],
     ["browser", "## ARX AI browser"],
@@ -128,7 +128,7 @@ describe("T3 device instructions", () => {
     assert.notInclude(t3AcpPromptWithInstructions({ prompt: "Hi.", state }), "tool_call(");
   });
 
-  it("strips echoed T3 prompt-instruction envelopes without mangling normal prose", () => {
+  it("strips echoed ARX AI prompt-instruction envelopes without mangling normal prose", () => {
     const wrappedAcp = t3AcpPromptWithInstructions({
       prompt: "PR #123 checks failed.\nPlease fix them.",
       state: {

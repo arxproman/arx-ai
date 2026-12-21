@@ -333,7 +333,7 @@ export function storageCleanupPullRequestMerged(
     readonly defaultBranch: string;
     readonly headSha: string;
     readonly integrated: boolean;
-    /** T3 checked this pull request out onto the branch, under a fork-safe name. */
+    /** ARX AI checked this pull request out onto the branch, under a fork-safe name. */
     readonly checkedOut?: boolean;
   },
 ): boolean {

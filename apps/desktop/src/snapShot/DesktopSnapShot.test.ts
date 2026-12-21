@@ -1186,7 +1186,7 @@ it.each([["darwin", "", "value", 650]] as const)(
 it.each([["com.google.Chrome", "Google Chrome – Profile"]])(
   "reads macOS %s page context with an accessibility title suffix",
   async (bundleId, suffix) => {
-    const title = "Issues · pingdotgg/t3code";
+    const title = "Issues · maddixmhn/arx-ai";
     const bounds = { x: 0, y: 33, width: 1470, height: 857 };
     const window = {
       role: "window",

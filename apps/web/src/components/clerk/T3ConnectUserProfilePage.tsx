@@ -164,7 +164,7 @@ function T3ConnectTunnelUsage() {
               {tunnelUpgradeCopy(usage.upgrade, m)}{" "}
               {usage.upgrade === "link" ? (
                 <InlineButton disabled={t3Chat.pending !== null} onClick={() => void t3Chat.link()}>
-                  {t3Chat.pending === "link" ? gt`Opening…` : gt`Link T3 Chat`}
+                  {t3Chat.pending === "link" ? gt`Opening…` : gt`Link ARX Chat`}
                 </InlineButton>
               ) : (
                 <a
@@ -173,7 +173,7 @@ function T3ConnectTunnelUsage() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <T>Upgrade on T3 Chat</T>
+                  <T>Upgrade on ARX Chat</T>
                 </a>
               )}
             </>

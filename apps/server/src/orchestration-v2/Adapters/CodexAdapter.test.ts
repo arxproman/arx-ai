@@ -219,7 +219,7 @@ describe("CodexAdapter runtime policy", () => {
       }),
   );
 
-  it.effect("derives concrete Codex turn policies from every T3 runtime mode", () =>
+  it.effect("derives concrete Codex turn policies from every ARX AI runtime mode", () =>
     Effect.gen(function* () {
       const build = (
         runtimeMode: "approval-required" | "auto-accept-edits" | "auto" | "full-access",
@@ -1358,7 +1358,7 @@ describe("CodexAdapter model, approvals, MCP & steering", () => {
   );
 
   // Pull request watch updates and delegated task results wake the parent this way.
-  it.effect("marks a T3 notification wake as not typed by the user", () =>
+  it.effect("marks an ARX AI notification wake as not typed by the user", () =>
     Effect.gen(function* () {
       const { thread, controller } = yield* openCodexHarness();
       const turn = yield* thread.startTurn("Update on pull request #1", {
@@ -2454,7 +2454,7 @@ describe("CodexAdapter compaction, hooks, audio, effort & thread resume", () => 
     { userAgent: "ARX AI/0.156.1", restores: true },
     { userAgent: "ARX AI/0.171.0", restores: false },
   ])(
-    "handles T3 context restoration after compaction on $userAgent (restores=$restores)",
+    "handles ARX AI context restoration after compaction on $userAgent (restores=$restores)",
     ({ userAgent, restores }) =>
       Effect.gen(function* () {
         const wireOrder: Array<string> = [];
@@ -6890,7 +6890,7 @@ describe("CodexAdapter native goals", () => {
             ),
         );
 
-        // If Codex blocks the goal while the first turn starts, T3 must not overwrite it back to active.
+        // If Codex blocks the goal while the first turn starts, ARX AI must not overwrite it back to active.
         const blocked = yield* openCodexHarness({
           scenario: "goal-blocked-during-start",
           client: {

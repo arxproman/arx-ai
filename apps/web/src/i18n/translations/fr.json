@@ -2885,6 +2885,92 @@
       }
     ]
   ],
+  "a6acc05ba0e737b8": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " rapport de retour ARX AI rédigé"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " rapports de retour ARX AI rédigés"
+        ]
+      }
+    ]
+  ],
+  "8c49a64936812fb9": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          "Tentative de rédaction de ",
+          [
+            "count"
+          ],
+          " rapport de retour T3"
+        ],
+        "other": [
+          "Tentative de rédaction de ",
+          [
+            "count"
+          ],
+          " rapports de retour T3"
+        ]
+      }
+    ]
+  ],
+  "62cf51922a3c336a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          "Outils ARX AI recherchés ",
+          [
+            "count"
+          ],
+          " fois"
+        ],
+        "other": [
+          "Outils ARX AI recherchés ",
+          [
+            "count"
+          ],
+          " fois"
+        ]
+      }
+    ]
+  ],
+  "80e65ed62774b97c": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          "Tentative de recherche d’outils ARX AI ",
+          [
+            "count"
+          ],
+          " fois"
+        ],
+        "other": [
+          "Tentative de recherche d’outils ARX AI ",
+          [
+            "count"
+          ],
+          " fois"
+        ]
+      }
+    ]
+  ],
   "8c1d2bab52241228": [
     [
       "count",
@@ -6312,12 +6398,12 @@
     ],
     ")."
   ],
-  "6d7f6e02c469e835": [
+  "def0caa8bdfe7e52": [
     "Le relais a refusé l’association : ce compte a déjà atteint son maximum de ",
     [
       "maxTunnels"
     ],
-    " tunnels gérés. Dissociez un environnement, ou associez un compte T3 Chat payant dans les paramètres de votre compte ARX Connect sur le web ou sur desktop. Pro relève la limite par défaut à ",
+    " tunnels gérés. Dissociez un environnement, ou associez un compte ARX Chat payant dans les paramètres de votre compte ARX Connect sur le web ou sur desktop. Pro relève la limite par défaut à ",
     [
       "pro"
     ],
@@ -6371,9 +6457,9 @@
   "fb761922741fe1c4": "Délai dépassé pour la désinscription de l’appareil mobile du relais.",
   "3f2f592f75954336": "Délai dépassé pour l’inscription de la Live Activity auprès du relais.",
   "0cf612f686bb2491": "Délai dépassé pour l’instantané d’activité des agents du relais.",
-  "aac81e62cf8cd19b": "Délai dépassé pour la recherche de l’association T3 Chat du relais.",
-  "fd16edb8e14be650": "Délai dépassé pour la demande d’association T3 Chat du relais.",
-  "3757a7e7e6614061": "Délai dépassé pour la dissociation de T3 Chat du relais.",
+  "b1aa11de6c4510a3": "Délai dépassé pour la recherche de l’association ARX Chat du relais.",
+  "fffa968bc910f00b": "Délai dépassé pour la demande d’association ARX Chat du relais.",
+  "25edeb63181da4fc": "Délai dépassé pour la dissociation de ARX Chat du relais.",
   "3972e190f347696f": "L’URL du relais doit être une origine HTTPS absolue et sécurisée.",
   "ea5ada135b0ccf17": "Impossible d’échanger le jeton d’accès DPoP du relais.",
   "737d3906ffff5cc6": "Impossible d’échanger le jeton d’accès DPoP du relais :",
@@ -6399,12 +6485,12 @@
   "ec24a20f52d9a3a9": "Impossible d’inscrire la Live Activity auprès du relais :",
   "3b970dd08cd01ad7": "Impossible de lire l’instantané d’activité des agents du relais.",
   "07e22f29bc10acdc": "Impossible de lire l’instantané d’activité des agents du relais :",
-  "63e5559bcec057a3": "Impossible de lire le compte T3 Chat associé.",
-  "023665709a4a8cce": "Impossible de lire le compte T3 Chat associé :",
-  "95d4efeeb910db27": "Impossible de lancer l’association à T3 Chat.",
-  "2a84feba2a5a0f50": "Impossible de lancer l’association à T3 Chat :",
-  "2574c185a04794cc": "Impossible de dissocier le compte T3 Chat.",
-  "9aede2e3f482a399": "Impossible de dissocier le compte T3 Chat :",
+  "f49d1dbb9994aa19": "Impossible de lire le compte ARX Chat associé.",
+  "899cf9ef316c1b62": "Impossible de lire le compte ARX Chat associé :",
+  "ce302c04acf1f758": "Impossible de lancer l’association à ARX Chat.",
+  "00a08ed5891cd8b4": "Impossible de lancer l’association à ARX Chat :",
+  "2bbd5ca674622a3d": "Impossible de dissocier le compte ARX Chat.",
+  "5729a60aa60284c5": "Impossible de dissocier le compte ARX Chat :",
   "732a89aba392f0e2": "Le relais a accordé des portées inattendues au jeton d’accès DPoP.",
   "5f452876d6f22e93": "Impossible de créer la preuve DPoP du jeton du relais.",
   "5ccb5d6ac62fb4c4": "Impossible de créer la preuve DPoP de la requête au relais.",
@@ -6412,8 +6498,8 @@
   "c6200f8a88d8dde9": "Délai dépassé pour l’obtention du jeton de session ARX Connect.",
   "28c2c11f32b367a1": "Le jeton de session ARX Connect n’est pas disponible.",
   "b3559c95925c018e": "Connectez-vous à ARX Connect avant de désinscrire un environnement.",
-  "7409963c75631855": "Connectez-vous à ARX Connect avant d’associer T3 Chat.",
-  "7e76c27c00b61240": "Connectez-vous à ARX Connect avant de dissocier T3 Chat.",
+  "9439061f06f57681": "Connectez-vous à ARX Connect avant d’associer ARX Chat.",
+  "5f7c30c3914230b7": "Connectez-vous à ARX Connect avant de dissocier ARX Chat.",
   "4b5102fef8a81c7c": "Connectez-vous à ARX Connect avant d'ajouter ou de refuser une machine.",
   "ae7881252254473e": "Connectez-vous à ARX Connect avant de charger les données du relais.",
   "1df0deea42df0a31": "Impossible de charger les données ARX Connect.",
@@ -6603,7 +6689,7 @@
   "805d4132c9755233": "Les versions n’ont pas été vérifiées. Reconnectez l’hôte et vérifiez les versions.",
   "ee8f10f9673d9aa2": "Mise à jour en attente. Les outils requis s’installeront automatiquement à leur prochaine utilisation. L’hôte doit avoir accès au réseau ; une installation plus ancienne n’est pas utilisée en secours.",
   "97ecf466ac79272d": "Les outils requis s’installent automatiquement quand ils sont nécessaires. Vérifier les versions n’installe ni ne lance rien.",
-  "6f99299bcc321604": "Le serveur T3 de cet environnement choisit les versions des outils d’appareil pour lui-même et ses hôtes SSH. Mettez à jour ce serveur pour recevoir des versions plus récentes ; mettre à jour uniquement votre navigateur ou l’app mobile ne met pas à jour un serveur distant.",
+  "6995fdafcf0452a4": "Le serveur ARX AI de cet environnement choisit les versions des outils d’appareil pour lui-même et ses hôtes SSH. Mettez à jour ce serveur pour recevoir des versions plus récentes ; mettre à jour uniquement votre navigateur ou l’app mobile ne met pas à jour un serveur distant.",
   "eb6ece736b73c30b": "Aucun signataire DPoP n’est disponible pour autoriser la requête vers l’environnement.",
   "1cc3606699b32265": "Impossible de créer la preuve d’autorisation de la requête vers l’environnement.",
   "80f2e896f90df81a": "L’environnement n’est pas connecté.",
@@ -8977,12 +9063,12 @@
       }
     ]
   ],
-  "f07ed192005ff2e7": [
+  "9843e4ceef77f95c": [
     [
       "status",
       "select",
       {
-        "completed": "Fils T3 créés",
+        "completed": "Fils ARX AI créés",
         "declined": "Refus de créer des fils T3",
         "failed": "Impossible de créer des fils T3",
         "inProgress": "Création de fils T3",
@@ -8991,12 +9077,12 @@
       }
     ]
   ],
-  "8cba2374c6af2325": [
+  "a161144cc472c7c9": [
     [
       "status",
       "select",
       {
-        "completed": "Fil T3 démarré",
+        "completed": "Fil ARX AI démarré",
         "declined": "Refus de démarrer un fil T3",
         "failed": "Impossible de démarrer un fil T3",
         "inProgress": "Démarrage d’un fil T3",
@@ -9005,12 +9091,12 @@
       }
     ]
   ],
-  "7143e444132a8d5a": [
+  "9bbbc0cbc6d4dde4": [
     [
       "status",
       "select",
       {
-        "completed": "Fils T3 listés",
+        "completed": "Fils ARX AI listés",
         "declined": "Refus de lister les fils T3",
         "failed": "Impossible de lister les fils T3",
         "inProgress": "Liste des fils T3",
@@ -9019,12 +9105,12 @@
       }
     ]
   ],
-  "9361a5a94ab1a281": [
+  "b258097de043b2bb": [
     [
       "status",
       "select",
       {
-        "completed": "Fil T3 lu",
+        "completed": "Fil ARX AI lu",
         "declined": "Refus de lire un fil T3",
         "failed": "Impossible de lire un fil T3",
         "inProgress": "Lecture d’un fil T3",
@@ -9033,7 +9119,7 @@
       }
     ]
   ],
-  "6a0a61799496d235": [
+  "d875eeabdf94c3f7": [
     [
       "status",
       "select",
@@ -9047,12 +9133,12 @@
       }
     ]
   ],
-  "3632732db1ce1416": [
+  "9091dce591fc6234": [
     [
       "status",
       "select",
       {
-        "completed": "Fil T3 attendu",
+        "completed": "Fil ARX AI attendu",
         "declined": "Refus d’attendre un fil T3",
         "failed": "Impossible d’attendre un fil T3",
         "inProgress": "Attente d’un fil T3",
@@ -9089,12 +9175,12 @@
       }
     ]
   ],
-  "0f51af35ebc9e0b0": [
+  "031f3c913ba44949": [
     [
       "status",
       "select",
       {
-        "completed": "Interruption d’un fil T3 demandée",
+        "completed": "Interruption d’un fil ARX AI demandée",
         "declined": "Refus d’interrompre un fil T3",
         "failed": "Impossible d’interrompre un fil T3",
         "inProgress": "Interruption d’un fil T3",
@@ -9747,12 +9833,12 @@
       }
     ]
   ],
-  "8b317df13b514c87": [
+  "7dfd10fe0b33accd": [
     [
       "status",
       "select",
       {
-        "completed": "Métadonnées du fil T3 mises à jour",
+        "completed": "Métadonnées du fil ARX AI mises à jour",
         "declined": "Refus de mettre à jour les métadonnées d’un fil T3",
         "failed": "Impossible de mettre à jour les métadonnées d’un fil T3",
         "inProgress": "Mise à jour des métadonnées d’un fil T3",
@@ -10125,6 +10211,34 @@
       }
     ]
   ],
+  "a65625fefe631606": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Retour ARX AI rédigé",
+        "declined": "Refus de rédiger un retour T3",
+        "failed": "Impossible de rédiger un retour T3",
+        "inProgress": "Rédaction d’un retour T3",
+        "other": "Rédaction d’un retour T3",
+        "stopped": "Arrêt de la rédaction d’un retour T3"
+      }
+    ]
+  ],
+  "84f378afc2dd6e6b": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Outils ARX AI recherchés",
+        "declined": "Refus de rechercher des outils T3",
+        "failed": "Impossible de rechercher des outils T3",
+        "inProgress": "Recherche d’outils T3",
+        "other": "Recherche d’outils T3",
+        "stopped": "Arrêt de la recherche d’outils T3"
+      }
+    ]
+  ],
   "946012c2d263ccd3": "Réflexion",
   "e9425ec49c42b470": "Réflexion",
   "547f96861c267f10": "Fichier lu",
@@ -10164,7 +10278,7 @@
   "dd4c9171aa1932db": "Contexte transféré",
   "93518930036bf744": "Fil dupliqué",
   "680804065f42e3a9": "Fil créé",
-  "40a7e6fe2f6fce24": "Retour pour l'équipe T3",
+  "7a938d231bec5360": "Retour pour l'équipe T3",
   "fd895c390f33d87d": "Déplacer ce fil",
   "804788512db53b4b": [
     "Associer ",
@@ -10396,12 +10510,12 @@
   "bad4e014476cc01a": "Ce lien désigne une pull request que ARX AI ne peut pas lire.",
   "7e2a2a42f64ae9aa": "Ce lien ne contient aucun prompt.",
   "0e98e6978c983daf": "Ce lien désigne un dépôt que ARX AI ne peut pas lire.",
-  "f6dd82054d2c8b75": [
+  "84a385a39be6011e": [
     "Une fois l’enregistrement arrêté, ",
     [
       "environment"
     ],
-    " l’envoie à OpenRouter. OpenRouter choisit qui exécute votre modèle. T3 demande une conservation nulle des données ; votre compte OpenRouter peut autoriser une conservation à des fins de sécurité."
+    " l’envoie à OpenRouter. OpenRouter choisit qui exécute votre modèle. ARX AI demande une conservation nulle des données ; votre compte OpenRouter peut autoriser une conservation à des fins de sécurité."
   ],
   "3dddfb8a85fbfab9": [
     "Une fois l’enregistrement arrêté, ",
@@ -10450,15 +10564,15 @@
   "40c8e225eed10ca7": "Mettre à jour une tâche planifiée",
   "0e50139ae52e8574": "Supprimer une tâche planifiée",
   "426e688beafeafb5": "Demander un secret",
-  "65c6ae1b8c479bd9": "Créer des fils T3",
-  "0bf893cf81f4d690": "Démarrer un fil T3",
-  "991645bf3b64de7e": "Lister les fils T3",
-  "fd3ad10da61be23e": "Lire un fil T3",
-  "a4ec28193a956093": "Envoyer vers un fil T3",
-  "aff5dac41c1f2c66": "Attendre un fil T3",
+  "ae99e230615bd605": "Créer des fils T3",
+  "80f7f7d479cdae86": "Démarrer un fil T3",
+  "4366c33847142876": "Lister les fils T3",
+  "cea6fc5ab24e586f": "Lire un fil T3",
+  "123087d35060120f": "Envoyer vers un fil T3",
+  "ad15611869b63396": "Attendre un fil T3",
   "6c0f36e93d8e8707": "Arrêter un workflow",
   "ad9eee7524568002": "Mettre à jour les attentes en arrière-plan",
-  "19b48fcc52328f1a": "Interrompre un fil T3",
+  "95d86e4fde4da6dc": "Interrompre un fil T3",
   "c2df5bdda884d8bc": "Transférer le fil vers un worktree git",
   "d27ed5407327d529": "Récupérer le statut du worktree du fil",
   "fc504215ae399b8d": "Récupérer le statut du navigateur d’aperçu",
@@ -10505,7 +10619,7 @@
   "b8f026420851a65e": "Rechercher dans le contenu des fils",
   "5f92fd5ae0997594": "Lire les transferts de fil",
   "51dba0dc3fafe4af": "Organiser un fil",
-  "aabc7679b1936396": "Mettre à jour les métadonnées d’un fil T3",
+  "f960f2c19b9ae141": "Mettre à jour les métadonnées d’un fil T3",
   "bfe15d7f26aa7012": "Lister les branches de l’espace de travail",
   "509b376752a0aaac": "Lister les onglets d’aperçu",
   "289a225a6b746ff3": "Fermer un onglet d’aperçu",
@@ -15204,7 +15318,7 @@
     ],
     ", une autre machine. Ajoutez-la plutôt comme environnement à part entière."
   ],
-  "f309f8c5dc4db0ab": [
+  "3b329660a5e3e39d": [
     [
       "label"
     ],
@@ -15216,7 +15330,7 @@
     [
       "appVersion"
     ],
-    ", et ce serveur n’a pas pu accepter l’appairage. Redémarrez le serveur T3 sur ",
+    ", et ce serveur n’a pas pu accepter l’appairage. Redémarrez le serveur ARX AI sur ",
     [
       "label"
     ],
@@ -17330,7 +17444,7 @@
   "2b36dc7c5be8ad4e": "Média suivant",
   "49e543f73bb88d18": "Reconnectez-vous à cet environnement et ouvrez à nouveau le média.",
   "d6b607cda6d4b09c": "L’environnement a renvoyé une URL de média non valide.",
-  "4e0710d19dfc2e7e": "Envoyer ce rapport à l'équipe T3 ?",
+  "63254e677b5fe24b": "Envoyer ce rapport à l'équipe ARX AI ?",
   "87d0ae0723ba75d1": "Voici tout ce qui quitte votre machine. Rien n'est envoyé tant que vous ne cliquez pas sur Envoyer.",
   "bf19826f81484328": "Inclure la conversation",
   "ddb7e6f8ce99e657": "Seule une personne autorisée à exécuter des agents sur cette machine peut l'envoyer ou le refuser.",
@@ -20769,8 +20883,8 @@
     "."
   ],
   "3bd17825c03a079e": "Retirer de cet appareil",
-  "8df603d4877f2358": [
-    "Associez un compte T3 Chat payant pour plus de tunnels ARX Connect : jusqu’à ",
+  "3c032390b2b82a35": [
+    "Associez un compte ARX Chat payant pour plus de tunnels ARX Connect : jusqu’à ",
     [
       "pro"
     ],
@@ -20785,7 +20899,7 @@
   "1cfb37b6d2f91c9e": "Dissociation…",
   "924e0352121dc0b3": "Dissocier",
   "e544353b2d8a5979": "Ouverture…",
-  "7a4db055ee56bc24": "Associer T3 Chat",
+  "d6900a35cab8fd40": "Associer ARX Chat",
   "047c980f665d118c": [
     "Premier · jusqu’à ",
     {
@@ -20794,7 +20908,7 @@
     },
     " tunnels"
   ],
-  "4b8588ed7561704f": [
+  "dff90b33fe7c1d21": [
     "Pro · jusqu’à ",
     {
       "i": 1,
@@ -20805,7 +20919,7 @@
     {
       "t": "a",
       "i": 2,
-      "c": "Passez à Premier sur T3 Chat"
+      "c": "Passez à Premier sur ARX Chat"
     },
     " ",
     "pour en avoir ",
@@ -20815,17 +20929,17 @@
     },
     "."
   ],
-  "b50f44cd6c5c9bfa": [
+  "7c13b60e9b55fc03": [
     {
       "t": "a",
       "i": 1,
-      "c": "Passez à l’offre supérieure sur T3 Chat"
+      "c": "Passez à l’offre supérieure sur ARX Chat"
     },
     " ",
     "pour plus de tunnels"
   ],
-  "c62b030942233a2e": "Impossible de charger l’association T3 Chat",
-  "3f384170e103a598": "Ce serveur ARX Connect ne prend pas en charge l’association à T3 Chat.",
+  "0dd8a4d690756b8a": "Impossible de charger l’association ARX Chat",
+  "768d768f512c3b6f": "Ce serveur ARX Connect ne prend pas en charge l’association à ARX Chat.",
   "ac298836b1483a1a": [
     "Confirmez sur",
     " ",
@@ -20871,13 +20985,13 @@
     " » sera retiré de ce compte."
   ],
   "87d144d3f603f15b": "L’accès ARX Connect sera révoqué, tout tunnel géré sera supprimé et un emplacement d’hôte se libérera. Les connexions locales de vos appareils ne sont pas modifiées.",
-  "7364ee75aca1673d": "Passer à l’offre supérieure sur T3 Chat",
+  "1bf02bb077b2423a": "Passer à l’offre supérieure sur ARX Chat",
   "126ac5f8c36881ce": "Impossible de charger les environnements ARX Connect",
   "6e9c36110fff2893": "Chargement des environnements…",
   "8c13feddfbfe42ff": "Aucun environnement ARX Connect",
   "a781423e2493c002": "Associez un environnement depuis ses Paramètres locaux pour le rendre disponible via ARX Connect.",
   "48beca36dbecf6fa": "Impossible de lancer l’association",
-  "242daa80a976a113": "Impossible de dissocier T3 Chat",
+  "964e64a8644d0655": "Impossible de dissocier ARX Chat",
   "a2778c3cd65bf271": "Route ARX Connect ajoutée",
   "3012aa4f77a3c1cb": "Environnement ajouté",
   "61afd553a98b2260": [
@@ -20965,8 +21079,8 @@
     " en local."
   ],
   "f042fc0f38af7e57": "Télécharger et installer",
-  "07aba5247a9f1d38": [
-    "Associez T3 Chat Pro pour jusqu’à ",
+  "adde70b43f519357": [
+    "Associez ARX Chat Pro pour jusqu’à ",
     [
       "pro"
     ],
@@ -20976,8 +21090,8 @@
     ],
     "."
   ],
-  "7904c3b668421c07": [
-    "Passez à T3 Chat Pro pour jusqu’à ",
+  "985459f67dffe322": [
+    "Passez à ARX Chat Pro pour jusqu’à ",
     [
       "pro"
     ],
@@ -20987,8 +21101,8 @@
     ],
     "."
   ],
-  "7fec460e56c58317": [
-    "Passez à T3 Chat Premier pour jusqu’à ",
+  "d0921d1a50dbe659": [
+    "Passez à ARX Chat Premier pour jusqu’à ",
     [
       "premier"
     ],
@@ -21004,10 +21118,10 @@
     ]
   ],
   "4870bbec80326faa": "Tunnels ARX Connect utilisés",
-  "be7772d0ebb06b2d": "Passez à Tailscale ou obtenez plus de tunnels en associant votre abonnement T3 Chat (désolé !)",
-  "a774184c3c531c9b": "Passez à Tailscale ou obtenez plus de tunnels en améliorant votre abonnement T3 Chat (désolé !)",
+  "7dedbc149d98a702": "Passez à Tailscale ou obtenez plus de tunnels en associant votre abonnement ARX Chat (désolé !)",
+  "df65f507fde04435": "Passez à Tailscale ou obtenez plus de tunnels en améliorant votre abonnement ARX Chat (désolé !)",
   "a9a310f1ecb28055": "Passez à Tailscale ou désinscrivez un environnement que vous n’utilisez plus (désolé !)",
-  "2e8204f5adb9ab51": "Associer T3 Chat",
+  "c046449855f5ac7a": "Associer ARX Chat",
   "15d0b952ce2b6cf7": "Gérer les tunnels",
   "2851d4a61427a90d": "Vous n’avez plus de tunnels (ils nous coûtent de l’argent).",
   "923433741e1c10a2": "Connecté",
@@ -21381,6 +21495,35 @@
   "c3038931a0a9c9a7": "Module ARX",
   "d21f38b8e41920f0": "ARX n'est pas lancé",
   "4646369ca38e9493": "Lancez-le avec node scripts/arx/start.mjs, puis réessayez.",
+  "d7f58c20700faf58": [
+    "Impossible d’installer ",
+    [
+      "plugin"
+    ]
+  ],
+  "0d862f644660240c": [
+    [
+      "plugin"
+    ],
+    " installé"
+  ],
+  "60b330d6c0b5f65c": "Plugins",
+  "9e5cd9f38b5e0796": [
+    [
+      "plugin"
+    ],
+    " est installé"
+  ],
+  "4d6cbd429ae088e7": [
+    "Installer ",
+    [
+      "plugin"
+    ]
+  ],
+  "582e155f909e9bc4": "Chargement des plugins…",
+  "b5b0aa9b4a174875": "Impossible de charger les plugins",
+  "5c174688fdb31c00": "Installé",
+  "b848773fd942cc02": "Installer",
   "b807a3aa7498cd0a": "Photos",
   "4dacb32f99ed46c8": "Contacts",
   "d4891938718928e2": "Calendrier",
@@ -23193,27 +23336,7 @@
   ],
   "e91952ce5869d80c": "maintenant",
   "216ab7514aea1d61": "Commencer sans agent",
-  "0fa5e00c88d239cd": [
-    "ARX AI collecte des données d’utilisation du produit pseudonymisées pour améliorer l’app. Pour vous désinscrire, consultez la",
-    " ",
-    {
-      "t": "a",
-      "i": 1,
-      "c": "politique de confidentialité"
-    },
-    "."
-  ],
   "3ea437f214bc0c1d": "Retour",
-  "b33f35083757b42c": [
-    "Consultez la",
-    " ",
-    {
-      "t": "a",
-      "i": 1,
-      "c": "politique de confidentialité"
-    },
-    "."
-  ],
   "f77d000c0710f066": "Activer",
   "867aad9fa51d58df": "Tout configurer",
   "d45aa3e45e1f98e3": [
@@ -26334,7 +26457,7 @@
   "20f3cb39c1f669d7": "Impossible de désactiver le fournisseur ACP",
   "47d6ece51d3ebbb2": "Impossible de se déconnecter de l’agent ACP",
   "d625821545e3ae43": "Sessions natives",
-  "d92270ccb20ba9fd": "Reprenez les conversations gérées par l’agent sous forme de fils T3.",
+  "085287d7bb34a8e3": "Reprenez les conversations gérées par l’agent sous forme de fils ARX AI.",
   "e516960215bf709e": "Ajoutez un projet avant d’importer des sessions.",
   "8b3cdd5bc557db66": "Déconnexion",
   "5271f62a8c9e39ef": "Se déconnecter",
@@ -27438,7 +27561,7 @@
   "90f46dbf8782cfde": "Se connecter",
   "2c2103f711ffceb5": "Essayer la connexion dans votre navigateur",
   "f2400365e53495c3": "Autres moyens de connexion",
-  "90ad13e5c4703e22": "Utilisez T3 desktop pour un retour automatique",
+  "de6e7ebf3dae6e92": "Utilisez ARX AI desktop pour un retour automatique",
   "ee07cdc25d1562d0": "Mettre à jour Codex",
   "c4e68ca143d1cb28": "Changer de compte",
   "d356add77d113720": "Déconnecter",
@@ -28106,7 +28229,7 @@
     ]
   ],
   "ffdd21efa04271ce": "Le processus est déjà terminé",
-  "9dc8e988e685158a": "Le processus n’est pas un enfant du serveur T3. Il est peut-être déjà terminé.",
+  "c311c9ab0d00a4c2": "Le processus n’est pas un enfant du serveur ARX AI. Il est peut-être déjà terminé.",
   "ed33043f6024489c": "Connectez un environnement pour voir les diagnostics.",
   "09dcfad3da6317c4": "Vérification de l’accès aux diagnostics…",
   "3eb589386105b027": "Processus actifs",
@@ -28121,7 +28244,7 @@
   "d489f6ab9a0ef0cd": "Historique des ressources",
   "2f19f17367b3ab23": "Actualiser l’historique des ressources",
   "cb4cf9fd738f6d4d": "Temps CPU",
-  "4721d7f4ca1f7953": "Temps CPU actif approximatif du processus racine du serveur T3 et de ses descendants pendant la fenêtre choisie. Il n’augmente que lorsque les processus échantillonnés utilisent le CPU, et les anciens échantillons sortent à mesure que la fenêtre avance.",
+  "e3fda0c343da228b": "Temps CPU actif approximatif du processus racine du serveur ARX AI et de ses descendants pendant la fenêtre choisie. Il n’augmente que lorsque les processus échantillonnés utilisent le CPU, et les anciens échantillons sortent à mesure que la fenêtre avance.",
   "683c45c1912cd9de": "Échantillons",
   "c3b9d0afcb711282": "Échantillons de processus conservés en mémoire par le serveur. Le serveur échantillonne seulement quand les diagnostics sont ouverts, et ils sont réinitialisés au redémarrage du serveur.",
   "6fc1033f8bf7f4ed": "Intervalle",
@@ -29349,9 +29472,6 @@
   "30744965b7824336": "Désactivé",
   "67b629d0f2dcabdb": "À ma demande",
   "7649181bd2173f19": "Automatique",
-  "a0027242afc82925": "Les agents n'envoient aucun retour à l'équipe T3.",
-  "307711ff415791df": "À votre demande, les agents vous présentent un court rapport sur ARX AI et l'envoient à l'équipe T3 si vous l'approuvez.",
-  "b7af633ca4d26566": "Les agents signalent aussi spontanément les problèmes qu'ils rencontrent dans ARX AI, comme un outil T3 qui échoue.",
   "9d32746c0e493ffb": "Bêta",
   "305873990baf4738": "Regroupe les fils de la barre latérale dans des dossiers de projet. Les fils épinglés restent en haut, les fils reportés et clos restent sous les dossiers.",
   "36cb362e5532a52c": "Désactiver la barre latérale classique",
@@ -29366,7 +29486,7 @@
   "76d55f86413808ad": "Fond à la couleur du groupe",
   "0fe6e693462795bc": "beta groupe fils teinte couleur fond surlignage barre latérale tint colour background",
   "8d64869059ad6f90": "Liens invités",
-  "39bbba7ed43764e7": "Exécutez des workflows en plusieurs étapes à partir des fichiers du dossier workflows du répertoire T3 de ce serveur. Ouvrez-les depuis la palette de commandes. Tant que c'est désactivé, rien dans ce dossier ne s'exécute ; les exécutions attendent sa réactivation.",
+  "39bbba7ed43764e7": "Exécutez des workflows en plusieurs étapes à partir des fichiers du dossier workflows du répertoire ARX AI de ce serveur. Ouvrez-les depuis la palette de commandes. Tant que c'est désactivé, rien dans ce dossier ne s'exécute ; les exécutions attendent sa réactivation.",
   "1c1929d5704758d3": "Environnements associés",
   "b43641ed4dc3539a": "Workflows",
   "1740c3938dd7faa9": "Nombre d’exécutions ignorées que chaque workflow conserve dans son historique. Les exécutions ignorées plus anciennes sont supprimées ; celles qui ont fait quelque chose sont toujours conservées.",
@@ -30850,7 +30970,7 @@
   "400a0f9306c4cf67": "Renderer",
   "c087e1da0dc9378b": "Utilitaire Electron",
   "3cbac41eddac50a5": "Moniteur",
-  "82d18b1120d49c38": "Processus T3",
+  "02c8fbc16d3c6171": "Processus T3",
   "addc78bb457301d6": "Octets de stockage",
   "dbcb24b060cb8669": "Octets logiques",
   "002cdca641ce0cb6": "Tous les octets d’E/S",
@@ -31075,7 +31195,7 @@
   "cd6fd6913adfa373": "Nombre",
   "4d05417a58dd4fc2": "Aucune E/S applicative instrumentée n’a encore été enregistrée.",
   "ca04162de1fbce83": "Actualiser l’instantané de télémétrie",
-  "2b067fba95e3312b": "Empreinte système de T3",
+  "b0585857178524b5": "Empreinte système de T3",
   "68adbf70a881158a": "Compteurs natifs en direct pour le serveur, les fournisseurs, les terminaux, les processus de bureau et le moniteur lui-même.",
   "d8aa38c63052c605": "Relancer le moniteur",
   "1486685f8451aff4": "État de l’hôte",
@@ -31092,7 +31212,7 @@
     }
   ],
   "e3f32bcf2e8f7f4e": "Octets logiques par opération",
-  "1f9cf5bf4b81c465": "Les compteurs natifs indiquent quel processus lit ou écrit. Ces compteurs applicatifs identifient des opérations T3 connues, pour relier les pics des processus à des chemins de persistance et de journalisation précis.",
+  "08114a78bd964bf7": "Les compteurs natifs indiquent quel processus lit ou écrit. Ces compteurs applicatifs identifient des opérations ARX AI connues, pour relier les pics des processus à des chemins de persistance et de journalisation précis.",
   "a1d9e512b6a732ae": "L’approbation des nouveaux appareils est désactivée : un appareil révoqué connecté à votre compte ARX Connect peut donc se reconnecter de lui-même.",
   "080160002915c666": "Exiger l’approbation des nouveaux appareils",
   "73dd0f86f5363431": "L’appareil doit être approuvé ici avant de pouvoir se reconnecter.",
@@ -31152,7 +31272,7 @@
       }
     ]
   ],
-  "356a351409aa54b5": [
+  "5021b1cb5fd5b25d": [
     "serveur ",
     [
       "label"
@@ -31824,6 +31944,9 @@
   "f3941fb9826ff5bc": "Statut et messages",
   "a6256e93c82bea1a": "Tout",
   "44f0287ad13c4ac1": "Jamais",
+  "d289d57b00bbf0f9": "Les agents n'envoient aucun retour à l'équipe ARX AI.",
+  "6ee98baa59452a49": "À votre demande, les agents vous présentent un court rapport sur ARX AI et l'envoient à l'équipe ARX AI si vous l'approuvez.",
+  "d2e53841ace2666a": "Les agents signalent aussi spontanément les problèmes qu'ils rencontrent dans ARX AI, comme un outil ARX AI qui échoue.",
   "2fcaef7c15ea7ab2": "Impossible de confirmer la mise à jour",
   "a03f1edc7c67a30c": "La confirmation de la mise à jour a échoué.",
   "d37284be709c98cf": "Impossible d’installer la mise à jour",
@@ -38938,120 +39061,6 @@
   "f98a3eced4876b0c": "Loisirs et vie",
   "99787fcc8906b220": "Emoji",
   "9f218771174cc38d": "Monogramme",
-  "d181b3bad4079daa": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          [
-            "count"
-          ],
-          " rapport de retour T3 rédigé"
-        ],
-        "other": [
-          [
-            "count"
-          ],
-          " rapports de retour T3 rédigés"
-        ]
-      }
-    ]
-  ],
-  "e7c9da1231bedb7a": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          "Tentative de rédaction de ",
-          [
-            "count"
-          ],
-          " rapport de retour T3"
-        ],
-        "other": [
-          "Tentative de rédaction de ",
-          [
-            "count"
-          ],
-          " rapports de retour T3"
-        ]
-      }
-    ]
-  ],
-  "99d5c1ebf7b55fa5": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Retour T3 rédigé",
-        "declined": "Refus de rédiger un retour T3",
-        "failed": "Impossible de rédiger un retour T3",
-        "inProgress": "Rédaction d’un retour T3",
-        "other": "Rédaction d’un retour T3",
-        "stopped": "Arrêt de la rédaction d’un retour T3"
-      }
-    ]
-  ],
-  "7691b8f075264bbf": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          "Outils T3 recherchés ",
-          [
-            "count"
-          ],
-          " fois"
-        ],
-        "other": [
-          "Outils T3 recherchés ",
-          [
-            "count"
-          ],
-          " fois"
-        ]
-      }
-    ]
-  ],
-  "8da6d26f2524bdc3": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          "Tentative de recherche d’outils T3 ",
-          [
-            "count"
-          ],
-          " fois"
-        ],
-        "other": [
-          "Tentative de recherche d’outils T3 ",
-          [
-            "count"
-          ],
-          " fois"
-        ]
-      }
-    ]
-  ],
-  "0bbbf11cb77ddc50": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Outils T3 recherchés",
-        "declined": "Refus de rechercher des outils T3",
-        "failed": "Impossible de rechercher des outils T3",
-        "inProgress": "Recherche d’outils T3",
-        "other": "Recherche d’outils T3",
-        "stopped": "Arrêt de la recherche d’outils T3"
-      }
-    ]
-  ],
   "b4ed5e8267765416": [
     [
       "count",

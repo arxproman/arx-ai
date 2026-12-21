@@ -3745,7 +3745,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           commandId: CommandId.make(`restart-${status}-${kind}-continuation`),
           threadId,
           messageId: MessageId.make(`restart-${status}-${kind}-continuation`),
-          text: "Note: the T3 server restarted.",
+          text: "Note: the ARX AI server restarted.",
           attachments: [],
           modelSelection,
           dispatchMode: { type: "start_immediately" },
@@ -5377,7 +5377,7 @@ it.layer(Layer.fresh(layerSharedApplicationDataPlaneTest))("PR link events", (it
         branch: null,
         worktreePath: null,
       });
-      const key = { host: "github.com", repository: "pingdotgg/t3code" };
+      const key = { host: "github.com", repository: "maddixmhn/arx-ai" };
       const repositoryWebUrl = "https://github.com/pingdotgg/t3code/pull/2";
       for (const number of [1, 2]) {
         yield* orchestrator.dispatch({
@@ -5466,7 +5466,7 @@ it.layer(Layer.fresh(layerSharedApplicationDataPlaneTest))("PR link events", (it
     Effect.gen(function* () {
       const orchestrator = yield* Orchestrator.OrchestratorV2;
       const threadId = ThreadId.make("restore-pr-link");
-      const key = { host: "github.com", repository: "pingdotgg/t3code", number: 7 };
+      const key = { host: "github.com", repository: "maddixmhn/arx-ai", number: 7 };
       yield* orchestrator.dispatch({
         type: "thread.create",
         createdBy: "user",
@@ -5514,7 +5514,7 @@ it.layer(Layer.fresh(layerSharedApplicationDataPlaneTest))("PR link events", (it
     Effect.gen(function* () {
       const orchestrator = yield* Orchestrator.OrchestratorV2;
       const threadId = ThreadId.make("stop-pr-watch");
-      const key = { host: "github.com", repository: "pingdotgg/t3code" };
+      const key = { host: "github.com", repository: "maddixmhn/arx-ai" };
       yield* orchestrator.dispatch({
         type: "thread.create",
         createdBy: "user",

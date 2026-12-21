@@ -2894,6 +2894,92 @@
       }
     ]
   ],
+  "a6acc05ba0e737b8": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " T3-Feedbackbericht verfasst"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " T3-Feedbackberichte verfasst"
+        ]
+      }
+    ]
+  ],
+  "8c49a64936812fb9": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          "Versucht, ",
+          [
+            "count"
+          ],
+          " T3-Feedbackbericht zu verfassen"
+        ],
+        "other": [
+          "Versucht, ",
+          [
+            "count"
+          ],
+          " T3-Feedbackberichte zu verfassen"
+        ]
+      }
+    ]
+  ],
+  "62cf51922a3c336a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          "T3-Tools ",
+          [
+            "count"
+          ],
+          "-mal durchsucht"
+        ],
+        "other": [
+          "T3-Tools ",
+          [
+            "count"
+          ],
+          "-mal durchsucht"
+        ]
+      }
+    ]
+  ],
+  "80e65ed62774b97c": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          "Versucht, T3-Tools ",
+          [
+            "count"
+          ],
+          "-mal zu durchsuchen"
+        ],
+        "other": [
+          "Versucht, T3-Tools ",
+          [
+            "count"
+          ],
+          "-mal zu durchsuchen"
+        ]
+      }
+    ]
+  ],
   "8c1d2bab52241228": [
     [
       "count",
@@ -6320,7 +6406,7 @@
     ],
     ")."
   ],
-  "6d7f6e02c469e835": [
+  "def0caa8bdfe7e52": [
     "Das Relay hat die Verknüpfung abgelehnt: Dieses Konto hat bereits das Maximum von ",
     [
       "maxTunnels"
@@ -6379,9 +6465,9 @@
   "fb761922741fe1c4": "Zeitüberschreitung beim Abmelden des Mobilgeräts vom Relay.",
   "3f2f592f75954336": "Zeitüberschreitung bei der Registrierung der Live-Aktivität beim Relay.",
   "0cf612f686bb2491": "Zeitüberschreitung beim Abruf des Agentenaktivitäts-Snapshots vom Relay.",
-  "aac81e62cf8cd19b": "Zeitüberschreitung bei der Suche nach der T3-Chat-Verknüpfung über das Relay.",
-  "fd16edb8e14be650": "Zeitüberschreitung bei der T3-Chat-Verknüpfungsanfrage über das Relay.",
-  "3757a7e7e6614061": "Zeitüberschreitung beim Trennen von T3 Chat über das Relay.",
+  "b1aa11de6c4510a3": "Zeitüberschreitung bei der Suche nach der T3-Chat-Verknüpfung über das Relay.",
+  "fffa968bc910f00b": "Zeitüberschreitung bei der T3-Chat-Verknüpfungsanfrage über das Relay.",
+  "25edeb63181da4fc": "Zeitüberschreitung beim Trennen von ARX Chat über das Relay.",
   "3972e190f347696f": "Die Relay-URL muss ein sicherer, absoluter HTTPS-Origin sein.",
   "ea5ada135b0ccf17": "Das DPoP-Zugriffstoken des Relays konnte nicht ausgetauscht werden.",
   "737d3906ffff5cc6": "Das DPoP-Zugriffstoken des Relays konnte nicht ausgetauscht werden:",
@@ -6407,12 +6493,12 @@
   "ec24a20f52d9a3a9": "Die Live-Aktivität konnte nicht beim Relay registriert werden:",
   "3b970dd08cd01ad7": "Der Agentenaktivitäts-Snapshot des Relays konnte nicht gelesen werden.",
   "07e22f29bc10acdc": "Der Agentenaktivitäts-Snapshot des Relays konnte nicht gelesen werden:",
-  "63e5559bcec057a3": "Das verknüpfte T3-Chat-Konto konnte nicht gelesen werden.",
-  "023665709a4a8cce": "Das verknüpfte T3-Chat-Konto konnte nicht gelesen werden:",
-  "95d4efeeb910db27": "Die Verknüpfung mit T3 Chat konnte nicht gestartet werden.",
-  "2a84feba2a5a0f50": "Die Verknüpfung mit T3 Chat konnte nicht gestartet werden:",
-  "2574c185a04794cc": "Das T3-Chat-Konto konnte nicht getrennt werden.",
-  "9aede2e3f482a399": "Das T3-Chat-Konto konnte nicht getrennt werden:",
+  "f49d1dbb9994aa19": "Das verknüpfte T3-Chat-Konto konnte nicht gelesen werden.",
+  "899cf9ef316c1b62": "Das verknüpfte T3-Chat-Konto konnte nicht gelesen werden:",
+  "ce302c04acf1f758": "Die Verknüpfung mit ARX Chat konnte nicht gestartet werden.",
+  "00a08ed5891cd8b4": "Die Verknüpfung mit ARX Chat konnte nicht gestartet werden:",
+  "2bbd5ca674622a3d": "Das T3-Chat-Konto konnte nicht getrennt werden.",
+  "5729a60aa60284c5": "Das T3-Chat-Konto konnte nicht getrennt werden:",
   "732a89aba392f0e2": "Das Relay hat unerwartete Berechtigungen für das DPoP-Zugriffstoken gewährt.",
   "5f452876d6f22e93": "Der DPoP-Nachweis für das Relay-Token konnte nicht erstellt werden.",
   "5ccb5d6ac62fb4c4": "Der DPoP-Nachweis für die Relay-Anfrage konnte nicht erstellt werden.",
@@ -6420,8 +6506,8 @@
   "c6200f8a88d8dde9": "Zeitüberschreitung beim Abrufen des Sitzungstokens für ARX Connect.",
   "28c2c11f32b367a1": "Das Sitzungstoken für ARX Connect ist nicht verfügbar.",
   "b3559c95925c018e": "Melde dich bei ARX Connect an, bevor du eine Umgebung abmeldest.",
-  "7409963c75631855": "Melde dich bei ARX Connect an, bevor du T3 Chat verknüpfst.",
-  "7e76c27c00b61240": "Melde dich bei ARX Connect an, bevor du T3 Chat trennst.",
+  "9439061f06f57681": "Melde dich bei ARX Connect an, bevor du ARX Chat verknüpfst.",
+  "5f7c30c3914230b7": "Melde dich bei ARX Connect an, bevor du ARX Chat trennst.",
   "4b5102fef8a81c7c": "Melde dich bei ARX Connect an, bevor du einen Rechner hinzufügst oder ablehnst.",
   "ae7881252254473e": "Melde dich bei ARX Connect an, bevor du Relay-Daten lädst.",
   "1df0deea42df0a31": "ARX-Connect-Daten konnten nicht geladen werden.",
@@ -6611,7 +6697,7 @@
   "805d4132c9755233": "Die Versionen wurden nicht geprüft. Verbinde den Host neu und prüfe die Versionen.",
   "ee8f10f9673d9aa2": "Update ausstehend. Die erforderlichen Tools werden bei der nächsten Verwendung automatisch installiert. Der Host braucht Netzwerkzugriff; eine ältere Installation wird nicht als Ersatz verwendet.",
   "97ecf466ac79272d": "Erforderliche Tools werden bei Bedarf automatisch installiert. Das Prüfen der Versionen installiert oder startet nichts.",
-  "6f99299bcc321604": "Der T3-Server dieser Umgebung wählt die Versionen der Geräte-Tools für sich und seine SSH-Hosts selbst. Aktualisiere diesen Server, um neuere Tool-Versionen zu erhalten; ein Update nur deines Browsers oder der mobilen App aktualisiert keinen Remote-Server.",
+  "6995fdafcf0452a4": "Der T3-Server dieser Umgebung wählt die Versionen der Geräte-Tools für sich und seine SSH-Hosts selbst. Aktualisiere diesen Server, um neuere Tool-Versionen zu erhalten; ein Update nur deines Browsers oder der mobilen App aktualisiert keinen Remote-Server.",
   "eb6ece736b73c30b": "Kein DPoP-Signierer verfügbar, um die Anfrage an die Umgebung zu autorisieren.",
   "1cc3606699b32265": "Der Autorisierungsnachweis für die Anfrage an die Umgebung konnte nicht erstellt werden.",
   "80f2e896f90df81a": "Die Umgebung ist nicht verbunden.",
@@ -8996,7 +9082,7 @@
       }
     ]
   ],
-  "f07ed192005ff2e7": [
+  "9843e4ceef77f95c": [
     [
       "status",
       "select",
@@ -9010,7 +9096,7 @@
       }
     ]
   ],
-  "8cba2374c6af2325": [
+  "a161144cc472c7c9": [
     [
       "status",
       "select",
@@ -9024,7 +9110,7 @@
       }
     ]
   ],
-  "7143e444132a8d5a": [
+  "9bbbc0cbc6d4dde4": [
     [
       "status",
       "select",
@@ -9038,7 +9124,7 @@
       }
     ]
   ],
-  "9361a5a94ab1a281": [
+  "b258097de043b2bb": [
     [
       "status",
       "select",
@@ -9052,7 +9138,7 @@
       }
     ]
   ],
-  "6a0a61799496d235": [
+  "d875eeabdf94c3f7": [
     [
       "status",
       "select",
@@ -9066,7 +9152,7 @@
       }
     ]
   ],
-  "3632732db1ce1416": [
+  "9091dce591fc6234": [
     [
       "status",
       "select",
@@ -9108,7 +9194,7 @@
       }
     ]
   ],
-  "0f51af35ebc9e0b0": [
+  "031f3c913ba44949": [
     [
       "status",
       "select",
@@ -9766,7 +9852,7 @@
       }
     ]
   ],
-  "8b317df13b514c87": [
+  "7dfd10fe0b33accd": [
     [
       "status",
       "select",
@@ -10144,6 +10230,34 @@
       }
     ]
   ],
+  "a65625fefe631606": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "T3-Feedback verfasst",
+        "declined": "Verfassen von T3-Feedback abgelehnt",
+        "failed": "T3-Feedback konnte nicht verfasst werden",
+        "inProgress": "T3-Feedback wird verfasst",
+        "other": "T3-Feedback wird verfasst",
+        "stopped": "Verfassen von T3-Feedback abgebrochen"
+      }
+    ]
+  ],
+  "84f378afc2dd6e6b": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "T3-Tools durchsucht",
+        "declined": "Durchsuchen von T3-Tools abgelehnt",
+        "failed": "T3-Tools konnten nicht durchsucht werden",
+        "inProgress": "T3-Tools werden durchsucht",
+        "other": "T3-Tools werden durchsucht",
+        "stopped": "Durchsuchen von T3-Tools abgebrochen"
+      }
+    ]
+  ],
   "946012c2d263ccd3": "Denkt nach",
   "e9425ec49c42b470": "Gedanke",
   "547f96861c267f10": "Datei gelesen",
@@ -10183,7 +10297,7 @@
   "dd4c9171aa1932db": "Kontext übergeben",
   "93518930036bf744": "Thread geforkt",
   "680804065f42e3a9": "Thread erstellt",
-  "40a7e6fe2f6fce24": "Feedback für das T3-Team",
+  "7a938d231bec5360": "Feedback für das T3-Team",
   "fd895c390f33d87d": "Diesen Thread verschieben",
   "804788512db53b4b": [
     [
@@ -10416,12 +10530,12 @@
   "bad4e014476cc01a": "Dieser Link verweist auf einen Pull Request, den ARX AI nicht lesen kann.",
   "7e2a2a42f64ae9aa": "Dieser Link enthält keinen Prompt.",
   "0e98e6978c983daf": "Dieser Link verweist auf ein Repository, das ARX AI nicht lesen kann.",
-  "f6dd82054d2c8b75": [
+  "84a385a39be6011e": [
     "Wenn du stoppst, sendet ",
     [
       "environment"
     ],
-    " die Aufnahme an OpenRouter. OpenRouter wählt aus, wer dein Modell ausführt. T3 fordert keine Datenspeicherung an; dein OpenRouter-Konto erlaubt möglicherweise eine Speicherung aus Sicherheitsgründen."
+    " die Aufnahme an OpenRouter. OpenRouter wählt aus, wer dein Modell ausführt. ARX AI fordert keine Datenspeicherung an; dein OpenRouter-Konto erlaubt möglicherweise eine Speicherung aus Sicherheitsgründen."
   ],
   "3dddfb8a85fbfab9": [
     "Wenn du stoppst, sendet ",
@@ -10470,15 +10584,15 @@
   "40c8e225eed10ca7": "Geplante Aufgabe aktualisieren",
   "0e50139ae52e8574": "Geplante Aufgabe löschen",
   "426e688beafeafb5": "Nach einem Geheimnis fragen",
-  "65c6ae1b8c479bd9": "T3-Threads erstellen",
-  "0bf893cf81f4d690": "T3-Thread starten",
-  "991645bf3b64de7e": "T3-Threads auflisten",
-  "fd3ad10da61be23e": "T3-Thread lesen",
-  "a4ec28193a956093": "An einen T3-Thread senden",
-  "aff5dac41c1f2c66": "Auf einen T3-Thread warten",
+  "ae99e230615bd605": "T3-Threads erstellen",
+  "80f7f7d479cdae86": "T3-Thread starten",
+  "4366c33847142876": "T3-Threads auflisten",
+  "cea6fc5ab24e586f": "T3-Thread lesen",
+  "123087d35060120f": "An einen T3-Thread senden",
+  "ad15611869b63396": "Auf einen T3-Thread warten",
   "6c0f36e93d8e8707": "Workflow stoppen",
   "ad9eee7524568002": "Hintergrund-Wartevorgänge aktualisieren",
-  "19b48fcc52328f1a": "T3-Thread unterbrechen",
+  "95d86e4fde4da6dc": "T3-Thread unterbrechen",
   "c2df5bdda884d8bc": "Thread an einen Git-Worktree übergeben",
   "d27ed5407327d529": "Worktree-Status des Threads abrufen",
   "fc504215ae399b8d": "Status des Vorschaubrowsers abrufen",
@@ -10525,7 +10639,7 @@
   "b8f026420851a65e": "Thread-Inhalte durchsuchen",
   "5f92fd5ae0997594": "Thread-Übertragungen lesen",
   "51dba0dc3fafe4af": "Thread organisieren",
-  "aabc7679b1936396": "Metadaten des T3-Threads aktualisieren",
+  "f960f2c19b9ae141": "Metadaten des T3-Threads aktualisieren",
   "bfe15d7f26aa7012": "Branches des Arbeitsbereichs auflisten",
   "509b376752a0aaac": "Vorschau-Tabs auflisten",
   "289a225a6b746ff3": "Vorschau-Tab schließen",
@@ -15322,7 +15436,7 @@
     ],
     ", einen anderen Rechner. Füge ihn stattdessen als eigene Umgebung hinzu."
   ],
-  "f309f8c5dc4db0ab": [
+  "3b329660a5e3e39d": [
     [
       "label"
     ],
@@ -17451,7 +17565,7 @@
   "2b36dc7c5be8ad4e": "Nächstes Medium",
   "49e543f73bb88d18": "Verbinde dich erneut mit dieser Umgebung und öffne das Medium noch einmal.",
   "d6b607cda6d4b09c": "Die Umgebung hat eine ungültige Medien-URL zurückgegeben.",
-  "4e0710d19dfc2e7e": "Diesen Bericht an das T3-Team senden?",
+  "63254e677b5fe24b": "Diesen Bericht an das T3-Team senden?",
   "87d0ae0723ba75d1": "Das ist alles, was deinen Rechner verlässt. Erst wenn du auf Senden klickst, wird etwas gesendet.",
   "bf19826f81484328": "Unterhaltung mitsenden",
   "ddb7e6f8ce99e657": "Nur wer auf diesem Rechner Agenten ausführen kann, kann den Bericht senden oder ablehnen.",
@@ -20945,7 +21059,7 @@
     "."
   ],
   "3bd17825c03a079e": "Von diesem Gerät entfernen",
-  "8df603d4877f2358": [
+  "3c032390b2b82a35": [
     "Verknüpfe ein kostenpflichtiges T3-Chat-Konto für mehr ARX-Connect-Tunnel: bis zu ",
     [
       "pro"
@@ -20961,7 +21075,7 @@
   "1cfb37b6d2f91c9e": "Verknüpfung wird gelöst…",
   "924e0352121dc0b3": "Verknüpfung lösen",
   "e544353b2d8a5979": "Wird geöffnet…",
-  "7a4db055ee56bc24": "T3 Chat verknüpfen",
+  "d6900a35cab8fd40": "ARX Chat verknüpfen",
   "047c980f665d118c": [
     "Premier · bis zu ",
     {
@@ -20970,7 +21084,7 @@
     },
     " Tunnel"
   ],
-  "4b8588ed7561704f": [
+  "dff90b33fe7c1d21": [
     "Pro · bis zu ",
     {
       "i": 1,
@@ -20981,7 +21095,7 @@
     {
       "t": "a",
       "i": 2,
-      "c": "Auf T3 Chat upgraden"
+      "c": "Auf ARX Chat upgraden"
     },
     " ",
     "auf Premier für ",
@@ -20991,17 +21105,17 @@
     },
     "."
   ],
-  "b50f44cd6c5c9bfa": [
+  "7c13b60e9b55fc03": [
     {
       "t": "a",
       "i": 1,
-      "c": "Auf T3 Chat upgraden"
+      "c": "Auf ARX Chat upgraden"
     },
     " ",
     "für mehr Tunnel"
   ],
-  "c62b030942233a2e": "T3-Chat-Verknüpfung konnte nicht geladen werden",
-  "3f384170e103a598": "Dieser ARX-Connect-Server unterstützt keine T3-Chat-Verknüpfung.",
+  "0dd8a4d690756b8a": "T3-Chat-Verknüpfung konnte nicht geladen werden",
+  "768d768f512c3b6f": "Dieser ARX-Connect-Server unterstützt keine T3-Chat-Verknüpfung.",
   "ac298836b1483a1a": [
     "Bestätige auf",
     " ",
@@ -21048,13 +21162,13 @@
     "“ wird aus diesem Konto entfernt."
   ],
   "87d144d3f603f15b": "Der ARX-Connect-Zugriff wird widerrufen, ein verwalteter Tunnel wird entfernt, und ein Host-Platz wird frei. Lokale Verbindungen auf deinen Geräten bleiben unverändert.",
-  "7364ee75aca1673d": "Auf T3 Chat upgraden",
+  "1bf02bb077b2423a": "Auf ARX Chat upgraden",
   "126ac5f8c36881ce": "ARX-Connect-Umgebungen konnten nicht geladen werden",
   "6e9c36110fff2893": "Umgebungen werden geladen…",
   "8c13feddfbfe42ff": "Keine ARX-Connect-Umgebungen",
   "a781423e2493c002": "Verknüpfe eine Umgebung in ihren lokalen Einstellungen, um sie über ARX Connect verfügbar zu machen.",
   "48beca36dbecf6fa": "Verknüpfung konnte nicht gestartet werden",
-  "242daa80a976a113": "Verknüpfung mit T3 Chat konnte nicht gelöst werden",
+  "964e64a8644d0655": "Verknüpfung mit ARX Chat konnte nicht gelöst werden",
   "a2778c3cd65bf271": "ARX-Connect-Route hinzugefügt",
   "3012aa4f77a3c1cb": "Umgebung hinzugefügt",
   "61afd553a98b2260": [
@@ -21142,8 +21256,8 @@
     " herunter und installiert sie lokal."
   ],
   "f042fc0f38af7e57": "Herunterladen und installieren",
-  "07aba5247a9f1d38": [
-    "Verknüpfe T3 Chat Pro für bis zu ",
+  "adde70b43f519357": [
+    "Verknüpfe ARX Chat Pro für bis zu ",
     [
       "pro"
     ],
@@ -21153,8 +21267,8 @@
     ],
     "."
   ],
-  "7904c3b668421c07": [
-    "Upgrade auf T3 Chat Pro für bis zu ",
+  "985459f67dffe322": [
+    "Upgrade auf ARX Chat Pro für bis zu ",
     [
       "pro"
     ],
@@ -21164,8 +21278,8 @@
     ],
     "."
   ],
-  "7fec460e56c58317": [
-    "Upgrade auf T3 Chat Premier für bis zu ",
+  "d0921d1a50dbe659": [
+    "Upgrade auf ARX Chat Premier für bis zu ",
     [
       "premier"
     ],
@@ -21182,10 +21296,10 @@
     " Tunneln in Gebrauch"
   ],
   "4870bbec80326faa": "ARX-Connect-Tunnel in Gebrauch",
-  "be7772d0ebb06b2d": "Wechsle zu Tailscale oder hol dir mehr Tunnel, indem du dein T3-Chat-Abo verknüpfst (sorry!)",
-  "a774184c3c531c9b": "Wechsle zu Tailscale oder hol dir mehr Tunnel mit einem Upgrade deines T3-Chat-Abos (sorry!)",
+  "7dedbc149d98a702": "Wechsle zu Tailscale oder hol dir mehr Tunnel, indem du dein T3-Chat-Abo verknüpfst (sorry!)",
+  "df65f507fde04435": "Wechsle zu Tailscale oder hol dir mehr Tunnel mit einem Upgrade deines T3-Chat-Abos (sorry!)",
   "a9a310f1ecb28055": "Wechsle zu Tailscale oder melde eine Umgebung ab, die du nicht mehr nutzt (sorry!)",
-  "2e8204f5adb9ab51": "T3 Chat verknüpfen",
+  "c046449855f5ac7a": "ARX Chat verknüpfen",
   "15d0b952ce2b6cf7": "Tunnel verwalten",
   "2851d4a61427a90d": "Du hast keine Tunnel mehr (sie kosten uns Geld).",
   "923433741e1c10a2": "Verbunden",
@@ -21559,6 +21673,35 @@
   "c3038931a0a9c9a7": "ARX-Modul",
   "d21f38b8e41920f0": "ARX läuft nicht",
   "4646369ca38e9493": "Starte es mit node scripts/arx/start.mjs und versuche es dann erneut.",
+  "d7f58c20700faf58": [
+    [
+      "plugin"
+    ],
+    " konnte nicht installiert werden"
+  ],
+  "0d862f644660240c": [
+    [
+      "plugin"
+    ],
+    " installiert"
+  ],
+  "60b330d6c0b5f65c": "Plugins",
+  "9e5cd9f38b5e0796": [
+    [
+      "plugin"
+    ],
+    " ist installiert"
+  ],
+  "4d6cbd429ae088e7": [
+    [
+      "plugin"
+    ],
+    " installieren"
+  ],
+  "582e155f909e9bc4": "Plugins werden geladen…",
+  "b5b0aa9b4a174875": "Plugins konnten nicht geladen werden",
+  "5c174688fdb31c00": "Installiert",
+  "b848773fd942cc02": "Installieren",
   "b807a3aa7498cd0a": "Fotos",
   "4dacb32f99ed46c8": "Kontakte",
   "d4891938718928e2": "Kalender",
@@ -23383,27 +23526,7 @@
   ],
   "e91952ce5869d80c": "jetzt",
   "216ab7514aea1d61": "Ohne Agenten starten",
-  "0fa5e00c88d239cd": [
-    "ARX AI erfasst pseudonyme Produktnutzungsdaten, um die App zu verbessern. Wie du widersprichst, steht in der",
-    " ",
-    {
-      "t": "a",
-      "i": 1,
-      "c": "Datenschutzerklärung"
-    },
-    "."
-  ],
   "3ea437f214bc0c1d": "Zurück",
-  "b33f35083757b42c": [
-    "Siehe",
-    " ",
-    {
-      "t": "a",
-      "i": 1,
-      "c": "Datenschutzerklärung"
-    },
-    "."
-  ],
   "f77d000c0710f066": "Aktivieren",
   "867aad9fa51d58df": "Alle einrichten",
   "d45aa3e45e1f98e3": [
@@ -26534,7 +26657,7 @@
   "20f3cb39c1f669d7": "ACP-Anbieter konnte nicht deaktiviert werden",
   "47d6ece51d3ebbb2": "Abmelden vom ACP-Agenten fehlgeschlagen",
   "d625821545e3ae43": "Native Sitzungen",
-  "d92270ccb20ba9fd": "Unterhaltungen des Agenten als T3-Threads fortsetzen.",
+  "085287d7bb34a8e3": "Unterhaltungen des Agenten als T3-Threads fortsetzen.",
   "e516960215bf709e": "Füge ein Projekt hinzu, bevor du Sitzungen importierst.",
   "8b3cdd5bc557db66": "Wird abgemeldet",
   "5271f62a8c9e39ef": "Abmelden",
@@ -27640,7 +27763,7 @@
   "90f46dbf8782cfde": "Verbinden",
   "2c2103f711ffceb5": "Anmeldung im Browser versuchen",
   "f2400365e53495c3": "Andere Verbindungswege",
-  "90ad13e5c4703e22": "T3 Desktop für automatische Rückkehr verwenden",
+  "de6e7ebf3dae6e92": "ARX AI Desktop für automatische Rückkehr verwenden",
   "ee07cdc25d1562d0": "Codex aktualisieren",
   "c4e68ca143d1cb28": "Konto wechseln",
   "d356add77d113720": "Trennen",
@@ -28308,7 +28431,7 @@
     " konnte nicht gesendet werden"
   ],
   "ffdd21efa04271ce": "Prozess wurde bereits beendet",
-  "9dc8e988e685158a": "Der Prozess ist kein Unterprozess des T3-Servers. Er wurde möglicherweise bereits beendet.",
+  "c311c9ab0d00a4c2": "Der Prozess ist kein Unterprozess des T3-Servers. Er wurde möglicherweise bereits beendet.",
   "ed33043f6024489c": "Verbinde eine Umgebung, um die Diagnose zu sehen.",
   "09dcfad3da6317c4": "Diagnosezugriff wird geprüft…",
   "3eb589386105b027": "Laufende Prozesse",
@@ -28323,7 +28446,7 @@
   "d489f6ab9a0ef0cd": "Ressourcenverlauf",
   "2f19f17367b3ab23": "Ressourcenverlauf aktualisieren",
   "cb4cf9fd738f6d4d": "CPU-Zeit",
-  "4721d7f4ca1f7953": "Ungefähre aktive CPU-Zeit des T3-Server-Stammprozesses und seiner Unterprozesse im gewählten Zeitraum. Sie wächst nur, solange erfasste Prozesse CPU nutzen, und ältere Messwerte fallen heraus, wenn sich das Zeitfenster verschiebt.",
+  "e3fda0c343da228b": "Ungefähre aktive CPU-Zeit des T3-Server-Stammprozesses und seiner Unterprozesse im gewählten Zeitraum. Sie wächst nur, solange erfasste Prozesse CPU nutzen, und ältere Messwerte fallen heraus, wenn sich das Zeitfenster verschiebt.",
   "683c45c1912cd9de": "Messwerte",
   "c3b9d0afcb711282": "Vom Server im Speicher gehaltene Prozessmesswerte. Der Server misst nur, solange die Diagnose geöffnet ist, und die Werte werden beim Neustart des Servers zurückgesetzt.",
   "6fc1033f8bf7f4ed": "Intervall",
@@ -29553,9 +29676,6 @@
   "30744965b7824336": "Aus",
   "67b629d0f2dcabdb": "Wenn ich darum bitte",
   "7649181bd2173f19": "Automatisch",
-  "a0027242afc82925": "Agenten senden kein Feedback an das T3-Team.",
-  "307711ff415791df": "Wenn du darum bittest, zeigen Agenten dir einen kurzen Bericht über ARX AI und senden ihn mit deiner Zustimmung an das T3-Team.",
-  "b7af633ca4d26566": "Agenten melden auch selbstständig Probleme mit ARX AI, auf die sie stoßen, etwa ein fehlgeschlagenes T3-Tool.",
   "9d32746c0e493ffb": "Beta",
   "305873990baf4738": "Threads in der Seitenleiste in Projektordnern gruppieren. Angeheftete Threads bleiben oben, Zurückgestellte und Erledigte bleiben unter den Ordnern.",
   "36cb362e5532a52c": "Schlichte Seitenleiste ausschalten",
@@ -31061,7 +31181,7 @@
   "400a0f9306c4cf67": "Renderer",
   "c087e1da0dc9378b": "Electron Utility",
   "3cbac41eddac50a5": "Monitor",
-  "82d18b1120d49c38": "T3-Prozess",
+  "02c8fbc16d3c6171": "T3-Prozess",
   "addc78bb457301d6": "Speicher-Bytes",
   "dbcb24b060cb8669": "Logische Bytes",
   "002cdca641ce0cb6": "Alle I/O-Bytes",
@@ -31258,7 +31378,7 @@
   "cd6fd6913adfa373": "Anzahl",
   "4d05417a58dd4fc2": "Es wurden noch keine instrumentierten Anwendungs-I/O erfasst.",
   "ca04162de1fbce83": "Telemetrie-Snapshot aktualisieren",
-  "2b067fba95e3312b": "Systembedarf von T3",
+  "b0585857178524b5": "Systembedarf von T3",
   "68adbf70a881158a": "Native Live-Zähler für den Server, Anbieter, Terminals, Desktop-Prozesse und den Monitor selbst.",
   "d8aa38c63052c605": "Monitor erneut versuchen",
   "1486685f8451aff4": "Host-Zustand",
@@ -31275,7 +31395,7 @@
     }
   ],
   "e3f32bcf2e8f7f4e": "Logische Bytes nach Vorgang",
-  "1f9cf5bf4b81c465": "Native Zähler zeigen, welcher Prozess liest oder schreibt. Diese Zähler auf Anwendungsebene identifizieren bekannte T3-Vorgänge, sodass sich Prozessspitzen bestimmten Persistenz- und Logging-Pfaden zuordnen lassen.",
+  "08114a78bd964bf7": "Native Zähler zeigen, welcher Prozess liest oder schreibt. Diese Zähler auf Anwendungsebene identifizieren bekannte T3-Vorgänge, sodass sich Prozessspitzen bestimmten Persistenz- und Logging-Pfaden zuordnen lassen.",
   "a1d9e512b6a732ae": "Die Genehmigung neuer Geräte ist aus, daher kann sich ein widerrufenes Gerät, das bei deinem ARX-Connect-Konto angemeldet ist, von selbst wieder verbinden.",
   "080160002915c666": "Genehmigung für neue Geräte verlangen",
   "73dd0f86f5363431": "Das Gerät muss hier genehmigt werden, bevor es sich erneut verbinden kann.",
@@ -31335,7 +31455,7 @@
       }
     ]
   ],
-  "356a351409aa54b5": [
+  "5021b1cb5fd5b25d": [
     "Server ",
     [
       "label"
@@ -32008,6 +32128,9 @@
   "f3941fb9826ff5bc": "Status und Nachrichten",
   "a6256e93c82bea1a": "Alles",
   "44f0287ad13c4ac1": "Nie",
+  "d289d57b00bbf0f9": "Agenten senden kein Feedback an das T3-Team.",
+  "6ee98baa59452a49": "Wenn du darum bittest, zeigen Agenten dir einen kurzen Bericht über ARX AI und senden ihn mit deiner Zustimmung an das T3-Team.",
+  "d2e53841ace2666a": "Agenten melden auch selbstständig Probleme mit ARX AI, auf die sie stoßen, etwa ein fehlgeschlagenes T3-Tool.",
   "2fcaef7c15ea7ab2": "Update konnte nicht bestätigt werden",
   "a03f1edc7c67a30c": "Bestätigung des Updates fehlgeschlagen.",
   "d37284be709c98cf": "Update konnte nicht installiert werden",
@@ -39125,120 +39248,6 @@
   "f98a3eced4876b0c": "Freizeit und Leben",
   "99787fcc8906b220": "Emoji",
   "9f218771174cc38d": "Monogramm",
-  "d181b3bad4079daa": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          [
-            "count"
-          ],
-          " T3-Feedbackbericht verfasst"
-        ],
-        "other": [
-          [
-            "count"
-          ],
-          " T3-Feedbackberichte verfasst"
-        ]
-      }
-    ]
-  ],
-  "e7c9da1231bedb7a": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          "Versucht, ",
-          [
-            "count"
-          ],
-          " T3-Feedbackbericht zu verfassen"
-        ],
-        "other": [
-          "Versucht, ",
-          [
-            "count"
-          ],
-          " T3-Feedbackberichte zu verfassen"
-        ]
-      }
-    ]
-  ],
-  "99d5c1ebf7b55fa5": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "T3-Feedback verfasst",
-        "declined": "Verfassen von T3-Feedback abgelehnt",
-        "failed": "T3-Feedback konnte nicht verfasst werden",
-        "inProgress": "T3-Feedback wird verfasst",
-        "other": "T3-Feedback wird verfasst",
-        "stopped": "Verfassen von T3-Feedback abgebrochen"
-      }
-    ]
-  ],
-  "7691b8f075264bbf": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          "T3-Tools ",
-          [
-            "count"
-          ],
-          "-mal durchsucht"
-        ],
-        "other": [
-          "T3-Tools ",
-          [
-            "count"
-          ],
-          "-mal durchsucht"
-        ]
-      }
-    ]
-  ],
-  "8da6d26f2524bdc3": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          "Versucht, T3-Tools ",
-          [
-            "count"
-          ],
-          "-mal zu durchsuchen"
-        ],
-        "other": [
-          "Versucht, T3-Tools ",
-          [
-            "count"
-          ],
-          "-mal zu durchsuchen"
-        ]
-      }
-    ]
-  ],
-  "0bbbf11cb77ddc50": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "T3-Tools durchsucht",
-        "declined": "Durchsuchen von T3-Tools abgelehnt",
-        "failed": "T3-Tools konnten nicht durchsucht werden",
-        "inProgress": "T3-Tools werden durchsucht",
-        "other": "T3-Tools werden durchsucht",
-        "stopped": "Durchsuchen von T3-Tools abgebrochen"
-      }
-    ]
-  ],
   "b4ed5e8267765416": [
     [
       "count",

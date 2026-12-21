@@ -187,7 +187,7 @@ const formatSetup = (setup: Setup, hints: Hints) => {
           [
             "ARX Connect",
             setup.connect
-              ? "on · your T3 account"
+              ? "on · your ARX AI account"
               : setup.connectRevoked
                 ? `off · link revoked. Run \`${hints.connect}\`.`
                 : "off",
@@ -485,7 +485,7 @@ export const upCommand = Command.make("up", {
   ...projectLocationFlags,
   connect: Flag.Boolean("connect").pipe(
     Flag.withDescription(
-      "Allow access through ARX Connect with your T3 account. Turn off with --no-connect.",
+      "Allow access through ARX Connect with your ARX AI account. Turn off with --no-connect.",
     ),
     Flag.optional,
   ),

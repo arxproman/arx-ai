@@ -131,7 +131,7 @@ const makeTestInstallation = (
 const makeHarness = Effect.fn("makeAntigravityDriverHarness")(function* (
   options: {
     readonly config?: Partial<AntigravitySettings>;
-    /** Extra instance variables, such as ones a parent T3 turn already exported. */
+    /** Extra instance variables, such as ones a parent ARX AI turn already exported. */
     readonly environment?: ReadonlyArray<{ readonly name: string; readonly value: string }>;
     readonly installState?: ProviderInstallState;
     /** The states an install started by `start` passes through, the first one included. */
@@ -570,7 +570,7 @@ it.layer(layerTest)("AntigravityDriver", (it) => {
         const workspace = yield* fs.makeTempDirectoryScoped();
         const modelSelection = { instanceId: h.instance.instanceId, model: "gemini-test-low" };
         const decodeJson = Schema.decodeUnknownEffect(Schema.fromJsonString(Schema.Unknown));
-        // The agy CLI rejects `yolo` and `auto_edit`; it stays in `default` and T3 answers its requests.
+        // The agy CLI rejects `yolo` and `auto_edit`; it stays in `default` and ARX AI answers its requests.
         h.controls.selected = yield* h.makeExecutable("runtime cli", { initialMode: "auto_edit" });
         for (const runtimeMode of [
           "full-access",
@@ -635,7 +635,7 @@ it.layer(layerTest)("AntigravityDriver", (it) => {
   );
 
   it.effect.skipIf(windowsHost)(
-    "gives a thread session its own T3 thread and MCP fallback environment",
+    "gives a thread session its own ARX AI thread and MCP fallback environment",
     () =>
       Effect.gen(function* () {
         const h = yield* makeHarness({

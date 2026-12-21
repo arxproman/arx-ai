@@ -22,7 +22,7 @@ export const T3_CONNECT_ACCOUNT_PAGES = [
     content: <T3ConnectUserProfilePage />,
   },
   {
-    label: "T3 Chat",
+    label: "ARX Chat",
     url: "t3-chat",
     icon: <MessageSquareIcon className="size-4" />,
     content: <T3ChatUserProfilePage />,

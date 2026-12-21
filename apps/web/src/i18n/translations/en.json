@@ -2940,6 +2940,94 @@
       }
     ]
   ],
+  "a6acc05ba0e737b8": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          "Wrote ",
+          [
+            "count"
+          ],
+          " ARX AI feedback report"
+        ],
+        "other": [
+          "Wrote ",
+          [
+            "count"
+          ],
+          " ARX AI feedback reports"
+        ]
+      }
+    ]
+  ],
+  "8c49a64936812fb9": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          "Tried to write ",
+          [
+            "count"
+          ],
+          " ARX AI feedback report"
+        ],
+        "other": [
+          "Tried to write ",
+          [
+            "count"
+          ],
+          " ARX AI feedback reports"
+        ]
+      }
+    ]
+  ],
+  "62cf51922a3c336a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          "Searched ARX AI tools ",
+          [
+            "count"
+          ],
+          " time"
+        ],
+        "other": [
+          "Searched ARX AI tools ",
+          [
+            "count"
+          ],
+          " times"
+        ]
+      }
+    ]
+  ],
+  "80e65ed62774b97c": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          "Tried to search ARX AI tools ",
+          [
+            "count"
+          ],
+          " time"
+        ],
+        "other": [
+          "Tried to search ARX AI tools ",
+          [
+            "count"
+          ],
+          " times"
+        ]
+      }
+    ]
+  ],
   "8c1d2bab52241228": [
     [
       "count",
@@ -6403,12 +6491,12 @@
     ],
     ")."
   ],
-  "6d7f6e02c469e835": [
+  "def0caa8bdfe7e52": [
     "Relay refused the link: this account already has its maximum of ",
     [
       "maxTunnels"
     ],
-    " managed tunnels. Unlink an environment, or link a paid T3 Chat account in your ARX Connect account settings on web or desktop. Pro raises the default limit to ",
+    " managed tunnels. Unlink an environment, or link a paid ARX Chat account in your ARX Connect account settings on web or desktop. Pro raises the default limit to ",
     [
       "pro"
     ],
@@ -6462,9 +6550,9 @@
   "fb761922741fe1c4": "Relay mobile device unregistration timed out.",
   "3f2f592f75954336": "Relay Live Activity registration timed out.",
   "0cf612f686bb2491": "Relay agent activity snapshot timed out.",
-  "aac81e62cf8cd19b": "Relay T3 Chat link lookup timed out.",
-  "fd16edb8e14be650": "Relay T3 Chat link request timed out.",
-  "3757a7e7e6614061": "Relay T3 Chat unlinking timed out.",
+  "b1aa11de6c4510a3": "Relay ARX Chat link lookup timed out.",
+  "fffa968bc910f00b": "Relay ARX Chat link request timed out.",
+  "25edeb63181da4fc": "Relay ARX Chat unlinking timed out.",
   "3972e190f347696f": "Relay URL must be a secure absolute HTTPS origin.",
   "ea5ada135b0ccf17": "Could not exchange relay DPoP access token.",
   "737d3906ffff5cc6": "Could not exchange relay DPoP access token:",
@@ -6490,12 +6578,12 @@
   "ec24a20f52d9a3a9": "Could not register relay live activity:",
   "3b970dd08cd01ad7": "Could not read relay agent activity snapshot.",
   "07e22f29bc10acdc": "Could not read relay agent activity snapshot:",
-  "63e5559bcec057a3": "Could not read linked T3 Chat account.",
-  "023665709a4a8cce": "Could not read linked T3 Chat account:",
-  "95d4efeeb910db27": "Could not start T3 Chat linking.",
-  "2a84feba2a5a0f50": "Could not start T3 Chat linking:",
-  "2574c185a04794cc": "Could not unlink T3 Chat account.",
-  "9aede2e3f482a399": "Could not unlink T3 Chat account:",
+  "f49d1dbb9994aa19": "Could not read linked ARX Chat account.",
+  "899cf9ef316c1b62": "Could not read linked ARX Chat account:",
+  "ce302c04acf1f758": "Could not start ARX Chat linking.",
+  "00a08ed5891cd8b4": "Could not start ARX Chat linking:",
+  "2bbd5ca674622a3d": "Could not unlink ARX Chat account.",
+  "5729a60aa60284c5": "Could not unlink ARX Chat account:",
   "732a89aba392f0e2": "Relay granted unexpected DPoP access token scopes.",
   "5f452876d6f22e93": "Could not create relay token DPoP proof.",
   "5ccb5d6ac62fb4c4": "Could not create relay request DPoP proof.",
@@ -6503,8 +6591,8 @@
   "c6200f8a88d8dde9": "Timed out obtaining the ARX Connect session token.",
   "28c2c11f32b367a1": "The ARX Connect session token is unavailable.",
   "b3559c95925c018e": "Sign in to ARX Connect before deregistering an environment.",
-  "7409963c75631855": "Sign in to ARX Connect before linking T3 Chat.",
-  "7e76c27c00b61240": "Sign in to ARX Connect before unlinking T3 Chat.",
+  "9439061f06f57681": "Sign in to ARX Connect before linking ARX Chat.",
+  "5f7c30c3914230b7": "Sign in to ARX Connect before unlinking ARX Chat.",
   "4b5102fef8a81c7c": "Sign in to ARX Connect before adding or rejecting a machine.",
   "ae7881252254473e": "Sign in to ARX Connect before loading relay data.",
   "1df0deea42df0a31": "Could not load ARX Connect data.",
@@ -6694,7 +6782,7 @@
   "805d4132c9755233": "Versions have not been checked. Reconnect the host and check versions.",
   "ee8f10f9673d9aa2": "Update pending. Required tools will install automatically when next used. The host needs network access; an older install is not used as a fallback.",
   "97ecf466ac79272d": "Required tools are installed automatically when needed. Checking versions does not install or start anything.",
-  "6f99299bcc321604": "This environment's T3 server chooses device tool versions for itself and its SSH hosts. Update that server to receive newer tool versions; updating only your browser or mobile app does not update a remote server.",
+  "6995fdafcf0452a4": "This environment's ARX AI server chooses device tool versions for itself and its SSH hosts. Update that server to receive newer tool versions; updating only your browser or mobile app does not update a remote server.",
   "eb6ece736b73c30b": "No DPoP signer is available to authorize the environment request.",
   "1cc3606699b32265": "Could not create the environment request authorization proof.",
   "80f2e896f90df81a": "The environment is not connected.",
@@ -9088,87 +9176,87 @@
       }
     ]
   ],
-  "f07ed192005ff2e7": [
+  "9843e4ceef77f95c": [
     [
       "status",
       "select",
       {
-        "completed": "Created T3 threads",
-        "declined": "Declined to create T3 threads",
-        "failed": "Failed to create T3 threads",
-        "inProgress": "Creating T3 threads",
-        "other": "Creating T3 threads",
-        "stopped": "Stopped creating T3 threads"
+        "completed": "Created ARX AI threads",
+        "declined": "Declined to create ARX AI threads",
+        "failed": "Failed to create ARX AI threads",
+        "inProgress": "Creating ARX AI threads",
+        "other": "Creating ARX AI threads",
+        "stopped": "Stopped creating ARX AI threads"
       }
     ]
   ],
-  "8cba2374c6af2325": [
+  "a161144cc472c7c9": [
     [
       "status",
       "select",
       {
-        "completed": "Started a T3 thread",
-        "declined": "Declined to start a T3 thread",
-        "failed": "Failed to start a T3 thread",
-        "inProgress": "Starting a T3 thread",
-        "other": "Starting a T3 thread",
-        "stopped": "Stopped starting a T3 thread"
+        "completed": "Started an ARX AI thread",
+        "declined": "Declined to start an ARX AI thread",
+        "failed": "Failed to start an ARX AI thread",
+        "inProgress": "Starting an ARX AI thread",
+        "other": "Starting an ARX AI thread",
+        "stopped": "Stopped starting an ARX AI thread"
       }
     ]
   ],
-  "7143e444132a8d5a": [
+  "9bbbc0cbc6d4dde4": [
     [
       "status",
       "select",
       {
-        "completed": "Listed T3 threads",
-        "declined": "Declined to list T3 threads",
-        "failed": "Failed to list T3 threads",
-        "inProgress": "Listing T3 threads",
-        "other": "Listing T3 threads",
-        "stopped": "Stopped listing T3 threads"
+        "completed": "Listed ARX AI threads",
+        "declined": "Declined to list ARX AI threads",
+        "failed": "Failed to list ARX AI threads",
+        "inProgress": "Listing ARX AI threads",
+        "other": "Listing ARX AI threads",
+        "stopped": "Stopped listing ARX AI threads"
       }
     ]
   ],
-  "9361a5a94ab1a281": [
+  "b258097de043b2bb": [
     [
       "status",
       "select",
       {
-        "completed": "Read a T3 thread",
-        "declined": "Declined to read a T3 thread",
-        "failed": "Failed to read a T3 thread",
-        "inProgress": "Reading a T3 thread",
-        "other": "Reading a T3 thread",
-        "stopped": "Stopped reading a T3 thread"
+        "completed": "Read an ARX AI thread",
+        "declined": "Declined to read an ARX AI thread",
+        "failed": "Failed to read an ARX AI thread",
+        "inProgress": "Reading an ARX AI thread",
+        "other": "Reading an ARX AI thread",
+        "stopped": "Stopped reading an ARX AI thread"
       }
     ]
   ],
-  "6a0a61799496d235": [
+  "d875eeabdf94c3f7": [
     [
       "status",
       "select",
       {
-        "completed": "Sent to a T3 thread",
-        "declined": "Declined to send to a T3 thread",
-        "failed": "Failed to send to a T3 thread",
-        "inProgress": "Sending to a T3 thread",
-        "other": "Sending to a T3 thread",
-        "stopped": "Stopped sending to a T3 thread"
+        "completed": "Sent to an ARX AI thread",
+        "declined": "Declined to send to an ARX AI thread",
+        "failed": "Failed to send to an ARX AI thread",
+        "inProgress": "Sending to an ARX AI thread",
+        "other": "Sending to an ARX AI thread",
+        "stopped": "Stopped sending to an ARX AI thread"
       }
     ]
   ],
-  "3632732db1ce1416": [
+  "9091dce591fc6234": [
     [
       "status",
       "select",
       {
-        "completed": "Waited for a T3 thread",
-        "declined": "Declined to wait for a T3 thread",
-        "failed": "Failed to wait for a T3 thread",
-        "inProgress": "Waiting for a T3 thread",
-        "other": "Waiting for a T3 thread",
-        "stopped": "Stopped waiting for a T3 thread"
+        "completed": "Waited for an ARX AI thread",
+        "declined": "Declined to wait for an ARX AI thread",
+        "failed": "Failed to wait for an ARX AI thread",
+        "inProgress": "Waiting for an ARX AI thread",
+        "other": "Waiting for an ARX AI thread",
+        "stopped": "Stopped waiting for an ARX AI thread"
       }
     ]
   ],
@@ -9200,17 +9288,17 @@
       }
     ]
   ],
-  "0f51af35ebc9e0b0": [
+  "031f3c913ba44949": [
     [
       "status",
       "select",
       {
-        "completed": "Requested an interrupt of a T3 thread",
-        "declined": "Declined to interrupt a T3 thread",
-        "failed": "Failed to interrupt a T3 thread",
-        "inProgress": "Interrupting a T3 thread",
-        "other": "Interrupting a T3 thread",
-        "stopped": "Stopped interrupting a T3 thread"
+        "completed": "Requested an interrupt of an ARX AI thread",
+        "declined": "Declined to interrupt an ARX AI thread",
+        "failed": "Failed to interrupt an ARX AI thread",
+        "inProgress": "Interrupting an ARX AI thread",
+        "other": "Interrupting an ARX AI thread",
+        "stopped": "Stopped interrupting an ARX AI thread"
       }
     ]
   ],
@@ -9858,17 +9946,17 @@
       }
     ]
   ],
-  "8b317df13b514c87": [
+  "7dfd10fe0b33accd": [
     [
       "status",
       "select",
       {
-        "completed": "Updated T3 thread metadata",
-        "declined": "Declined to update T3 thread metadata",
-        "failed": "Failed to update T3 thread metadata",
-        "inProgress": "Updating T3 thread metadata",
-        "other": "Updating T3 thread metadata",
-        "stopped": "Stopped updating T3 thread metadata"
+        "completed": "Updated ARX AI thread metadata",
+        "declined": "Declined to update ARX AI thread metadata",
+        "failed": "Failed to update ARX AI thread metadata",
+        "inProgress": "Updating ARX AI thread metadata",
+        "other": "Updating ARX AI thread metadata",
+        "stopped": "Stopped updating ARX AI thread metadata"
       }
     ]
   ],
@@ -10236,6 +10324,34 @@
       }
     ]
   ],
+  "a65625fefe631606": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Wrote ARX AI feedback",
+        "declined": "Declined to write ARX AI feedback",
+        "failed": "Failed to write ARX AI feedback",
+        "inProgress": "Writing ARX AI feedback",
+        "other": "Writing ARX AI feedback",
+        "stopped": "Stopped writing ARX AI feedback"
+      }
+    ]
+  ],
+  "84f378afc2dd6e6b": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Searched ARX AI tools",
+        "declined": "Declined to search ARX AI tools",
+        "failed": "Failed to search ARX AI tools",
+        "inProgress": "Searching ARX AI tools",
+        "other": "Searching ARX AI tools",
+        "stopped": "Stopped searching ARX AI tools"
+      }
+    ]
+  ],
   "946012c2d263ccd3": "Thinking",
   "e9425ec49c42b470": "Thought",
   "547f96861c267f10": "Read file",
@@ -10275,7 +10391,7 @@
   "dd4c9171aa1932db": "Context handed off",
   "93518930036bf744": "Thread forked",
   "680804065f42e3a9": "Thread created",
-  "40a7e6fe2f6fce24": "Feedback for the T3 team",
+  "7a938d231bec5360": "Feedback for the ARX AI team",
   "fd895c390f33d87d": "Move this thread",
   "804788512db53b4b": [
     "Link ",
@@ -10507,12 +10623,12 @@
   "bad4e014476cc01a": "This link names a pull request ARX AI cannot read.",
   "7e2a2a42f64ae9aa": "This link has no prompt.",
   "0e98e6978c983daf": "This link names a repository ARX AI cannot read.",
-  "f6dd82054d2c8b75": [
+  "84a385a39be6011e": [
     "After you stop, ",
     [
       "environment"
     ],
-    " sends the recording to OpenRouter. OpenRouter chooses who runs your model. T3 requests zero data retention; your OpenRouter account may allow safety retention."
+    " sends the recording to OpenRouter. OpenRouter chooses who runs your model. ARX AI requests zero data retention; your OpenRouter account may allow safety retention."
   ],
   "3dddfb8a85fbfab9": [
     "After you stop, ",
@@ -10561,15 +10677,15 @@
   "40c8e225eed10ca7": "Update a scheduled task",
   "0e50139ae52e8574": "Delete a scheduled task",
   "426e688beafeafb5": "Ask for a secret",
-  "65c6ae1b8c479bd9": "Create T3 threads",
-  "0bf893cf81f4d690": "Start a T3 thread",
-  "991645bf3b64de7e": "List T3 threads",
-  "fd3ad10da61be23e": "Read a T3 thread",
-  "a4ec28193a956093": "Send to a T3 thread",
-  "aff5dac41c1f2c66": "Wait for a T3 thread",
+  "ae99e230615bd605": "Create ARX AI threads",
+  "80f7f7d479cdae86": "Start an ARX AI thread",
+  "4366c33847142876": "List ARX AI threads",
+  "cea6fc5ab24e586f": "Read an ARX AI thread",
+  "123087d35060120f": "Send to an ARX AI thread",
+  "ad15611869b63396": "Wait for an ARX AI thread",
   "6c0f36e93d8e8707": "Stop a workflow",
   "ad9eee7524568002": "Update background waits",
-  "19b48fcc52328f1a": "Interrupt a T3 thread",
+  "95d86e4fde4da6dc": "Interrupt an ARX AI thread",
   "c2df5bdda884d8bc": "Hand off thread to a git worktree",
   "d27ed5407327d529": "Get thread worktree status",
   "fc504215ae399b8d": "Get preview browser status",
@@ -10616,7 +10732,7 @@
   "b8f026420851a65e": "Search thread content",
   "5f92fd5ae0997594": "Read thread transfers",
   "51dba0dc3fafe4af": "Organize a thread",
-  "aabc7679b1936396": "Update T3 thread metadata",
+  "f960f2c19b9ae141": "Update ARX AI thread metadata",
   "bfe15d7f26aa7012": "List workspace branches",
   "509b376752a0aaac": "List preview tabs",
   "289a225a6b746ff3": "Close a preview tab",
@@ -15335,7 +15451,7 @@
     ],
     ", a different machine. Add it as its own environment instead."
   ],
-  "f309f8c5dc4db0ab": [
+  "3b329660a5e3e39d": [
     [
       "label"
     ],
@@ -15347,7 +15463,7 @@
     [
       "appVersion"
     ],
-    ", and that server could not accept its pairing. Restart the T3 server on ",
+    ", and that server could not accept its pairing. Restart the ARX AI server on ",
     [
       "label"
     ],
@@ -17469,7 +17585,7 @@
   "2b36dc7c5be8ad4e": "Next media",
   "49e543f73bb88d18": "Reconnect to this environment and open the media again.",
   "d6b607cda6d4b09c": "The environment returned an invalid media URL.",
-  "4e0710d19dfc2e7e": "Send this report to the T3 team?",
+  "63254e677b5fe24b": "Send this report to the ARX AI team?",
   "87d0ae0723ba75d1": "This is everything that leaves your machine. Nothing is sent unless you press Send.",
   "bf19826f81484328": "Include the conversation",
   "ddb7e6f8ce99e657": "Only someone who can run agents on this machine can send or decline it.",
@@ -20926,8 +21042,8 @@
     "."
   ],
   "3bd17825c03a079e": "Remove from this device",
-  "8df603d4877f2358": [
-    "Link a paid T3 Chat account for more ARX Connect tunnels: up to ",
+  "3c032390b2b82a35": [
+    "Link a paid ARX Chat account for more ARX Connect tunnels: up to ",
     [
       "pro"
     ],
@@ -20942,7 +21058,7 @@
   "1cfb37b6d2f91c9e": "Unlinking…",
   "924e0352121dc0b3": "Unlink",
   "e544353b2d8a5979": "Opening…",
-  "7a4db055ee56bc24": "Link T3 Chat",
+  "d6900a35cab8fd40": "Link ARX Chat",
   "047c980f665d118c": [
     "Premier · up to ",
     {
@@ -20951,7 +21067,7 @@
     },
     " tunnels"
   ],
-  "4b8588ed7561704f": [
+  "dff90b33fe7c1d21": [
     "Pro · up to ",
     {
       "i": 1,
@@ -20962,7 +21078,7 @@
     {
       "t": "a",
       "i": 2,
-      "c": "Upgrade on T3 Chat"
+      "c": "Upgrade on ARX Chat"
     },
     " ",
     "to Premier for ",
@@ -20972,17 +21088,17 @@
     },
     "."
   ],
-  "b50f44cd6c5c9bfa": [
+  "7c13b60e9b55fc03": [
     {
       "t": "a",
       "i": 1,
-      "c": "Upgrade on T3 Chat"
+      "c": "Upgrade on ARX Chat"
     },
     " ",
     "for more tunnels"
   ],
-  "c62b030942233a2e": "Could not load T3 Chat link",
-  "3f384170e103a598": "This ARX Connect server does not support T3 Chat linking.",
+  "0dd8a4d690756b8a": "Could not load ARX Chat link",
+  "768d768f512c3b6f": "This ARX Connect server does not support ARX Chat linking.",
   "ac298836b1483a1a": [
     "Confirm on",
     " ",
@@ -21028,13 +21144,13 @@
     "” will be removed from this account."
   ],
   "87d144d3f603f15b": "ARX Connect access will be revoked, any managed tunnel will be removed, and a host space will become available. Local connections on your devices are not changed.",
-  "7364ee75aca1673d": "Upgrade on T3 Chat",
+  "1bf02bb077b2423a": "Upgrade on ARX Chat",
   "126ac5f8c36881ce": "Could not load ARX Connect environments",
   "6e9c36110fff2893": "Loading environments…",
   "8c13feddfbfe42ff": "No ARX Connect environments",
   "a781423e2493c002": "Link an environment from its local Settings to make it available through T3 Connect.",
   "48beca36dbecf6fa": "Could not start linking",
-  "242daa80a976a113": "Could not unlink T3 Chat",
+  "964e64a8644d0655": "Could not unlink ARX Chat",
   "a2778c3cd65bf271": "ARX Connect route added",
   "3012aa4f77a3c1cb": "Environment added",
   "61afd553a98b2260": [
@@ -21122,8 +21238,8 @@
     " locally."
   ],
   "f042fc0f38af7e57": "Download and install",
-  "07aba5247a9f1d38": [
-    "Link T3 Chat Pro for up to ",
+  "adde70b43f519357": [
+    "Link ARX Chat Pro for up to ",
     [
       "pro"
     ],
@@ -21133,8 +21249,8 @@
     ],
     "."
   ],
-  "7904c3b668421c07": [
-    "Upgrade to T3 Chat Pro for up to ",
+  "985459f67dffe322": [
+    "Upgrade to ARX Chat Pro for up to ",
     [
       "pro"
     ],
@@ -21144,8 +21260,8 @@
     ],
     "."
   ],
-  "7fec460e56c58317": [
-    "Upgrade to T3 Chat Premier for up to ",
+  "d0921d1a50dbe659": [
+    "Upgrade to ARX Chat Premier for up to ",
     [
       "premier"
     ],
@@ -21162,10 +21278,10 @@
     " tunnels in use"
   ],
   "4870bbec80326faa": "ARX Connect tunnels in use",
-  "be7772d0ebb06b2d": "Switch to Tailscale or get more tunnels by linking your T3 Chat sub (sorry!)",
-  "a774184c3c531c9b": "Switch to Tailscale or get more tunnels by upgrading your T3 Chat sub (sorry!)",
+  "7dedbc149d98a702": "Switch to Tailscale or get more tunnels by linking your ARX Chat sub (sorry!)",
+  "df65f507fde04435": "Switch to Tailscale or get more tunnels by upgrading your ARX Chat sub (sorry!)",
   "a9a310f1ecb28055": "Switch to Tailscale or deregister an environment you no longer use (sorry!)",
-  "2e8204f5adb9ab51": "Link T3 Chat",
+  "c046449855f5ac7a": "Link ARX Chat",
   "15d0b952ce2b6cf7": "Manage tunnels",
   "2851d4a61427a90d": "You're out of tunnels (they cost us money).",
   "923433741e1c10a2": "Connected",
@@ -21536,6 +21652,35 @@
   "c3038931a0a9c9a7": "ARX module",
   "d21f38b8e41920f0": "ARX is not running",
   "4646369ca38e9493": "Start it with node scripts/arx/start.mjs, then try again.",
+  "d7f58c20700faf58": [
+    "Couldn't install ",
+    [
+      "plugin"
+    ]
+  ],
+  "0d862f644660240c": [
+    "Installed ",
+    [
+      "plugin"
+    ]
+  ],
+  "60b330d6c0b5f65c": "Plugins",
+  "9e5cd9f38b5e0796": [
+    [
+      "plugin"
+    ],
+    " is installed"
+  ],
+  "4d6cbd429ae088e7": [
+    "Install ",
+    [
+      "plugin"
+    ]
+  ],
+  "582e155f909e9bc4": "Loading plugins…",
+  "b5b0aa9b4a174875": "Couldn't load plugins",
+  "5c174688fdb31c00": "Installed",
+  "b848773fd942cc02": "Install",
   "b807a3aa7498cd0a": "Photos",
   "4dacb32f99ed46c8": "Contacts",
   "d4891938718928e2": "Calendar",
@@ -23355,27 +23500,7 @@
   ],
   "e91952ce5869d80c": "now",
   "216ab7514aea1d61": "Start without an agent",
-  "0fa5e00c88d239cd": [
-    "ARX AI collects pseudonymous product usage data to improve the app. To opt out, see the",
-    " ",
-    {
-      "t": "a",
-      "i": 1,
-      "c": "privacy policy"
-    },
-    "."
-  ],
   "3ea437f214bc0c1d": "Back",
-  "b33f35083757b42c": [
-    "See the",
-    " ",
-    {
-      "t": "a",
-      "i": 1,
-      "c": "privacy policy"
-    },
-    "."
-  ],
   "f77d000c0710f066": "Turn on",
   "867aad9fa51d58df": "Set up all",
   "d45aa3e45e1f98e3": [
@@ -26526,7 +26651,7 @@
   "20f3cb39c1f669d7": "Could not disable ACP provider",
   "47d6ece51d3ebbb2": "Could not log out of ACP agent",
   "d625821545e3ae43": "Native sessions",
-  "d92270ccb20ba9fd": "Resume agent-owned conversations as T3 threads.",
+  "085287d7bb34a8e3": "Resume agent-owned conversations as ARX AI threads.",
   "e516960215bf709e": "Add a project before importing sessions.",
   "8b3cdd5bc557db66": "Logging out",
   "5271f62a8c9e39ef": "Log out",
@@ -27635,7 +27760,7 @@
   "90f46dbf8782cfde": "Connect",
   "2c2103f711ffceb5": "Try sign-in in your browser",
   "f2400365e53495c3": "Other ways to connect",
-  "90ad13e5c4703e22": "Use T3 desktop for automatic return",
+  "de6e7ebf3dae6e92": "Use ARX AI desktop for automatic return",
   "ee07cdc25d1562d0": "Update Codex",
   "c4e68ca143d1cb28": "Change account",
   "d356add77d113720": "Disconnect",
@@ -28291,7 +28416,7 @@
     ]
   ],
   "ffdd21efa04271ce": "Process already exited",
-  "9dc8e988e685158a": "The process is not a child of the T3 Server. It might already have exited.",
+  "c311c9ab0d00a4c2": "The process is not a child of the ARX AI Server. It might already have exited.",
   "ed33043f6024489c": "Connect an environment to see diagnostics.",
   "09dcfad3da6317c4": "Checking diagnostics access…",
   "3eb589386105b027": "Live Processes",
@@ -28306,7 +28431,7 @@
   "d489f6ab9a0ef0cd": "Resource History",
   "2f19f17367b3ab23": "Refresh resource history",
   "cb4cf9fd738f6d4d": "CPU Time",
-  "4721d7f4ca1f7953": "Approximate active CPU time for the T3 server root process and its descendants during the selected window. It grows only while sampled processes use CPU and older samples leave as the window moves.",
+  "e3fda0c343da228b": "Approximate active CPU time for the ARX AI server root process and its descendants during the selected window. It grows only while sampled processes use CPU and older samples leave as the window moves.",
   "683c45c1912cd9de": "Samples",
   "c3b9d0afcb711282": "In-memory process samples retained by the server. The server samples only while diagnostics is open, and this resets when the server restarts.",
   "6fc1033f8bf7f4ed": "Interval",
@@ -29535,9 +29660,6 @@
   "30744965b7824336": "Off",
   "67b629d0f2dcabdb": "When I ask",
   "7649181bd2173f19": "Automatic",
-  "a0027242afc82925": "Agents send no feedback to the T3 team.",
-  "307711ff415791df": "When you ask, agents show you a short report about ARX AI and send it to the T3 team if you approve.",
-  "b7af633ca4d26566": "Agents also report ARX AI problems they hit on their own, such as a T3 tool that failed.",
   "9d32746c0e493ffb": "Beta",
   "305873990baf4738": "Group sidebar threads into project folders. Pinned threads stay on top, and Snoozed and Settled stay below the folders.",
   "36cb362e5532a52c": "Turn off boring sidebar",
@@ -31036,7 +31158,7 @@
   "400a0f9306c4cf67": "Renderer",
   "c087e1da0dc9378b": "Electron utility",
   "3cbac41eddac50a5": "Monitor",
-  "82d18b1120d49c38": "T3 process",
+  "02c8fbc16d3c6171": "ARX AI process",
   "addc78bb457301d6": "Storage bytes",
   "dbcb24b060cb8669": "Logical bytes",
   "002cdca641ce0cb6": "All I/O bytes",
@@ -31263,7 +31385,7 @@
   "cd6fd6913adfa373": "Count",
   "4d05417a58dd4fc2": "No instrumented application I/O has been recorded yet.",
   "ca04162de1fbce83": "Refresh telemetry snapshot",
-  "2b067fba95e3312b": "T3 system footprint",
+  "b0585857178524b5": "ARX AI system footprint",
   "68adbf70a881158a": "Live native counters for the server, providers, terminals, desktop processes, and the monitor itself.",
   "d8aa38c63052c605": "Retry monitor",
   "1486685f8451aff4": "Host state",
@@ -31280,7 +31402,7 @@
     }
   ],
   "e3f32bcf2e8f7f4e": "Logical bytes by operation",
-  "1f9cf5bf4b81c465": "Native counters identify which process is reading or writing. These application-level counters identify known T3 operations so process spikes can be correlated with specific persistence and logging paths.",
+  "08114a78bd964bf7": "Native counters identify which process is reading or writing. These application-level counters identify known ARX AI operations so process spikes can be correlated with specific persistence and logging paths.",
   "a1d9e512b6a732ae": "Approval for new devices is off, so a revoked device signed in to your ARX Connect account can connect again on its own.",
   "080160002915c666": "Require approval for new devices",
   "73dd0f86f5363431": "The device has to be approved here before it can connect again.",
@@ -31340,7 +31462,7 @@
       }
     ]
   ],
-  "356a351409aa54b5": [
+  "5021b1cb5fd5b25d": [
     [
       "label"
     ],
@@ -32015,6 +32137,9 @@
   "f3941fb9826ff5bc": "Status and messages",
   "a6256e93c82bea1a": "Everything",
   "44f0287ad13c4ac1": "Never",
+  "d289d57b00bbf0f9": "Agents send no feedback to the ARX AI team.",
+  "6ee98baa59452a49": "When you ask, agents show you a short report about ARX AI and send it to the ARX AI team if you approve.",
+  "d2e53841ace2666a": "Agents also report ARX AI problems they hit on their own, such as an ARX AI tool that failed.",
   "2fcaef7c15ea7ab2": "Could not confirm update",
   "a03f1edc7c67a30c": "Update confirmation failed.",
   "d37284be709c98cf": "Could not install update",
@@ -39157,122 +39282,6 @@
   "f98a3eced4876b0c": "Fun and life",
   "99787fcc8906b220": "Emoji",
   "9f218771174cc38d": "Monogram",
-  "d181b3bad4079daa": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          "Wrote ",
-          [
-            "count"
-          ],
-          " T3 feedback report"
-        ],
-        "other": [
-          "Wrote ",
-          [
-            "count"
-          ],
-          " T3 feedback reports"
-        ]
-      }
-    ]
-  ],
-  "e7c9da1231bedb7a": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          "Tried to write ",
-          [
-            "count"
-          ],
-          " T3 feedback report"
-        ],
-        "other": [
-          "Tried to write ",
-          [
-            "count"
-          ],
-          " T3 feedback reports"
-        ]
-      }
-    ]
-  ],
-  "99d5c1ebf7b55fa5": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Wrote T3 feedback",
-        "declined": "Declined to write T3 feedback",
-        "failed": "Failed to write T3 feedback",
-        "inProgress": "Writing T3 feedback",
-        "other": "Writing T3 feedback",
-        "stopped": "Stopped writing T3 feedback"
-      }
-    ]
-  ],
-  "7691b8f075264bbf": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          "Searched T3 tools ",
-          [
-            "count"
-          ],
-          " time"
-        ],
-        "other": [
-          "Searched T3 tools ",
-          [
-            "count"
-          ],
-          " times"
-        ]
-      }
-    ]
-  ],
-  "8da6d26f2524bdc3": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          "Tried to search T3 tools ",
-          [
-            "count"
-          ],
-          " time"
-        ],
-        "other": [
-          "Tried to search T3 tools ",
-          [
-            "count"
-          ],
-          " times"
-        ]
-      }
-    ]
-  ],
-  "0bbbf11cb77ddc50": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Searched T3 tools",
-        "declined": "Declined to search T3 tools",
-        "failed": "Failed to search T3 tools",
-        "inProgress": "Searching T3 tools",
-        "other": "Searching T3 tools",
-        "stopped": "Stopped searching T3 tools"
-      }
-    ]
-  ],
   "b4ed5e8267765416": [
     [
       "count",

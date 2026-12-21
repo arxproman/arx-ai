@@ -362,7 +362,7 @@ it.each(["#10839", "https://github.com/pingdotgg/t3code/pull/10839"])(
           pullRequests: [
             {
               host: "github.com",
-              repository: "pingdotgg/t3code",
+              repository: "maddixmhn/arx-ai",
               number: 10839,
               url: "https://github.com/pingdotgg/t3code/pull/10839",
               source: "manual",

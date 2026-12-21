@@ -523,7 +523,7 @@ describe("scoreThreadSearch with heavy use and loose input", () => {
       pullRequests: [
         {
           number: 22889,
-          references: ["pingdotgg/t3code#22889", "https://github.com/pingdotgg/t3code/pull/22889"],
+          references: ["maddixmhn/arx-ai#22889", "https://github.com/pingdotgg/t3code/pull/22889"],
         },
       ],
     });
@@ -557,17 +557,17 @@ describe("scoreThreadSearch with heavy use and loose input", () => {
     const issue = (displayKey: string, url: string) => ({
       displayKey,
       title: "Crash on start",
-      scope: "pingdotgg/t3code",
+      scope: "maddixmhn/arx-ai",
       url,
     });
     const linked = [
       thread("Shipped it", {
-        pullRequests: [pullRequest("pingdotgg/t3code", 22889, `${url}/files`)],
+        pullRequests: [pullRequest("maddixmhn/arx-ai", 22889, `${url}/files`)],
       }),
       thread("Crash report", { issues: [issue("#22889", `${issueUrl}#top`)] }),
     ];
     const others = [
-      thread("Longer number", { ...busy, pullRequests: [pullRequest("pingdotgg/t3code", 228890)] }),
+      thread("Longer number", { ...busy, pullRequests: [pullRequest("maddixmhn/arx-ai", 228890)] }),
       thread("Repo named issues", { pullRequests: [pullRequest("acme/issues", 7)] }),
       thread("Linear work", {
         issues: [issue("ENG-41", "https://linear.app/acme/issue/ENG-41/x")],
@@ -587,7 +587,7 @@ describe("scoreThreadSearch with heavy use and loose input", () => {
         ...linked,
       ]);
     };
-    for (const query of ["22889", "#22889", "pingdotgg/t3code#22889"]) {
+    for (const query of ["22889", "#22889", "maddixmhn/arx-ai#22889"]) {
       expect(rankWith(query).slice(0, 2), query).toEqual(["Shipped it", "Crash report"]);
     }
     for (const query of ["pr 22889", url, `${url}/files?w=1`]) {
@@ -603,7 +603,7 @@ describe("scoreThreadSearch with heavy use and loose input", () => {
     const unlinked = ["Shipped it", "Crash report", "Repo named issues"];
     for (const query of [
       `${url}abc`,
-      "pingdotgg/t3code#22889 notes",
+      "maddixmhn/arx-ai#22889 notes",
       "2288",
       "https://github.com/acme/issues/pull/8",
     ]) {

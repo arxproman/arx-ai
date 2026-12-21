@@ -25,7 +25,7 @@ describe("sourceControlClients.parseChangeRequestUrl", () => {
       const url = `https://git.cafe/PingDotGG/T3Code/${path}/23897`;
       expect(parse(url), path).toEqual({
         host: "git.cafe",
-        repository: "pingdotgg/t3code",
+        repository: "maddixmhn/arx-ai",
         number: 23897,
       });
       expect(kindOf(url), path).toBe("gitcafe");
@@ -133,7 +133,7 @@ describe("sourceControlClients.parseChangeRequestUrl", () => {
       "https://github.com/t3tools/t3code/issues/123",
       "https://git.cafe/pingdotgg/t3code/issues/23897",
       "https://git.cafe/pingdotgg/t3code/pull/abc",
-      "https://git.cafe/pingdotgg/t3code",
+      "https://git.cafe/maddixmhn/arx-ai",
       "https://github.com/t3tools/t3code/commit/0a1b2c3",
       "https://github.com/t3tools/t3code",
       "https://github.com/t3tools/t3code/pull/abc",

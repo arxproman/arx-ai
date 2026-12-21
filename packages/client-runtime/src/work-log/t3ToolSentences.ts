@@ -1,7 +1,7 @@
 import { msg, select, part, type Msg } from "gt-i18n";
 
 /**
- * Whole sentences for each T3 MCP tool row, keyed by the tool's labels from
+ * Whole sentences for each ARX AI MCP tool row, keyed by the tool's labels from
  * `@t3tools/shared/t3McpToolPresentation`.
  */
 export interface T3ToolSentence {
@@ -604,29 +604,29 @@ const T3_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<string, T
         msg`${select(
           { status },
           {
-            inProgress: "Creating T3 threads",
-            completed: "Created T3 threads",
-            failed: "Failed to create T3 threads",
-            declined: "Declined to create T3 threads",
-            stopped: "Stopped creating T3 threads",
-            other: "Creating T3 threads",
+            inProgress: "Creating ARX AI threads",
+            completed: "Created ARX AI threads",
+            failed: "Failed to create ARX AI threads",
+            declined: "Declined to create ARX AI threads",
+            stopped: "Stopped creating ARX AI threads",
+            other: "Creating ARX AI threads",
           },
         )}`,
     },
   ],
   [
-    "Start\nStarting\nStarted\na T3 thread",
+    "Start\nStarting\nStarted\nan ARX AI thread",
     {
       detail: ({ status }: { status: string }) =>
         msg`${select(
           { status },
           {
-            inProgress: "Starting a T3 thread",
-            completed: "Started a T3 thread",
-            failed: "Failed to start a T3 thread",
-            declined: "Declined to start a T3 thread",
-            stopped: "Stopped starting a T3 thread",
-            other: "Starting a T3 thread",
+            inProgress: "Starting an ARX AI thread",
+            completed: "Started an ARX AI thread",
+            failed: "Failed to start an ARX AI thread",
+            declined: "Declined to start an ARX AI thread",
+            stopped: "Stopped starting an ARX AI thread",
+            other: "Starting an ARX AI thread",
           },
         )}`,
     },
@@ -638,63 +638,63 @@ const T3_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<string, T
         msg`${select(
           { status },
           {
-            inProgress: "Listing T3 threads",
-            completed: "Listed T3 threads",
-            failed: "Failed to list T3 threads",
-            declined: "Declined to list T3 threads",
-            stopped: "Stopped listing T3 threads",
-            other: "Listing T3 threads",
+            inProgress: "Listing ARX AI threads",
+            completed: "Listed ARX AI threads",
+            failed: "Failed to list ARX AI threads",
+            declined: "Declined to list ARX AI threads",
+            stopped: "Stopped listing ARX AI threads",
+            other: "Listing ARX AI threads",
           },
         )}`,
     },
   ],
   [
-    "Read\nReading\nRead\na T3 thread",
+    "Read\nReading\nRead\nan ARX AI thread",
     {
       detail: ({ status }: { status: string }) =>
         msg`${select(
           { status },
           {
-            inProgress: "Reading a T3 thread",
-            completed: "Read a T3 thread",
-            failed: "Failed to read a T3 thread",
-            declined: "Declined to read a T3 thread",
-            stopped: "Stopped reading a T3 thread",
-            other: "Reading a T3 thread",
+            inProgress: "Reading an ARX AI thread",
+            completed: "Read an ARX AI thread",
+            failed: "Failed to read an ARX AI thread",
+            declined: "Declined to read an ARX AI thread",
+            stopped: "Stopped reading an ARX AI thread",
+            other: "Reading an ARX AI thread",
           },
         )}`,
     },
   ],
   [
-    "Send\nSending\nSent\nto a T3 thread",
+    "Send\nSending\nSent\nto an ARX AI thread",
     {
       detail: ({ status }: { status: string }) =>
         msg`${select(
           { status },
           {
-            inProgress: "Sending to a T3 thread",
-            completed: "Sent to a T3 thread",
-            failed: "Failed to send to a T3 thread",
-            declined: "Declined to send to a T3 thread",
-            stopped: "Stopped sending to a T3 thread",
-            other: "Sending to a T3 thread",
+            inProgress: "Sending to an ARX AI thread",
+            completed: "Sent to an ARX AI thread",
+            failed: "Failed to send to an ARX AI thread",
+            declined: "Declined to send to an ARX AI thread",
+            stopped: "Stopped sending to an ARX AI thread",
+            other: "Sending to an ARX AI thread",
           },
         )}`,
     },
   ],
   [
-    "Wait\nWaiting\nWaited\nfor a T3 thread",
+    "Wait\nWaiting\nWaited\nfor an ARX AI thread",
     {
       detail: ({ status }: { status: string }) =>
         msg`${select(
           { status },
           {
-            inProgress: "Waiting for a T3 thread",
-            completed: "Waited for a T3 thread",
-            failed: "Failed to wait for a T3 thread",
-            declined: "Declined to wait for a T3 thread",
-            stopped: "Stopped waiting for a T3 thread",
-            other: "Waiting for a T3 thread",
+            inProgress: "Waiting for an ARX AI thread",
+            completed: "Waited for an ARX AI thread",
+            failed: "Failed to wait for an ARX AI thread",
+            declined: "Declined to wait for an ARX AI thread",
+            stopped: "Stopped waiting for an ARX AI thread",
+            other: "Waiting for an ARX AI thread",
           },
         )}`,
     },
@@ -734,18 +734,18 @@ const T3_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<string, T
     },
   ],
   [
-    "Interrupt\nInterrupting\nRequested an interrupt of\na T3 thread",
+    "Interrupt\nInterrupting\nRequested an interrupt of\nan ARX AI thread",
     {
       detail: ({ status }: { status: string }) =>
         msg`${select(
           { status },
           {
-            inProgress: "Interrupting a T3 thread",
-            completed: "Requested an interrupt of a T3 thread",
-            failed: "Failed to interrupt a T3 thread",
-            declined: "Declined to interrupt a T3 thread",
-            stopped: "Stopped interrupting a T3 thread",
-            other: "Interrupting a T3 thread",
+            inProgress: "Interrupting an ARX AI thread",
+            completed: "Requested an interrupt of an ARX AI thread",
+            failed: "Failed to interrupt an ARX AI thread",
+            declined: "Declined to interrupt an ARX AI thread",
+            stopped: "Stopped interrupting an ARX AI thread",
+            other: "Interrupting an ARX AI thread",
           },
         )}`,
     },
@@ -1539,12 +1539,12 @@ const T3_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<string, T
         msg`${select(
           { status },
           {
-            inProgress: "Updating T3 thread metadata",
-            completed: "Updated T3 thread metadata",
-            failed: "Failed to update T3 thread metadata",
-            declined: "Declined to update T3 thread metadata",
-            stopped: "Stopped updating T3 thread metadata",
-            other: "Updating T3 thread metadata",
+            inProgress: "Updating ARX AI thread metadata",
+            completed: "Updated ARX AI thread metadata",
+            failed: "Failed to update ARX AI thread metadata",
+            declined: "Declined to update ARX AI thread metadata",
+            stopped: "Stopped updating ARX AI thread metadata",
+            other: "Updating ARX AI thread metadata",
           },
         )}`,
     },
@@ -1998,12 +1998,12 @@ const T3_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<string, T
         msg`${select(
           { status },
           {
-            inProgress: "Writing T3 feedback",
-            completed: "Wrote T3 feedback",
-            failed: "Failed to write T3 feedback",
-            declined: "Declined to write T3 feedback",
-            stopped: "Stopped writing T3 feedback",
-            other: "Writing T3 feedback",
+            inProgress: "Writing ARX AI feedback",
+            completed: "Wrote ARX AI feedback",
+            failed: "Failed to write ARX AI feedback",
+            declined: "Declined to write ARX AI feedback",
+            stopped: "Stopped writing ARX AI feedback",
+            other: "Writing ARX AI feedback",
           },
         )}`,
     },
@@ -2015,12 +2015,12 @@ const T3_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<string, T
         msg`${select(
           { status },
           {
-            inProgress: "Searching T3 tools",
-            completed: "Searched T3 tools",
-            failed: "Failed to search T3 tools",
-            declined: "Declined to search T3 tools",
-            stopped: "Stopped searching T3 tools",
-            other: "Searching T3 tools",
+            inProgress: "Searching ARX AI tools",
+            completed: "Searched ARX AI tools",
+            failed: "Failed to search ARX AI tools",
+            declined: "Declined to search ARX AI tools",
+            stopped: "Stopped searching ARX AI tools",
+            other: "Searching ARX AI tools",
           },
         )}`,
     },

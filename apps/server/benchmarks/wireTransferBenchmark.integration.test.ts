@@ -2278,7 +2278,7 @@ const runModeBenchmark = Effect.fn("wireBench.runModeBenchmark")(function* (
       // Real PullRequestHttp.layer POST /api/pull-requests/diff.
       const prDiffPayload: PullRequestDiffInput = {
         projectId: BENCH_PROJECT_ID,
-        repository: "pingdotgg/t3code",
+        repository: "maddixmhn/arx-ai",
         number: 48500,
       };
       const prDiffHttp = yield* measureHttpPost({

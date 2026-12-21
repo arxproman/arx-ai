@@ -57,7 +57,7 @@ function link(
 ): ThreadPullRequestLink {
   return {
     host: "github.com",
-    repository: "pingdotgg/t3code",
+    repository: "maddixmhn/arx-ai",
     number,
     url: `https://github.com/pingdotgg/t3code/pull/${number}`,
     source: "manual",
@@ -76,11 +76,11 @@ describe("applyThreadPullRequestLinkUpdate", () => {
         repository,
         url: `https://source.tanstack.com/@${repository}/pull/49038`,
       });
-    const companion = source("pingdotgg/t3code.private");
-    expect(threadPullRequestKeysEqual(companion, source("pingdotgg/t3code"))).toBe(true);
-    const updated = { ...source("pingdotgg/t3code"), snapshot: snapshot() };
+    const companion = source("maddixmhn/arx-ai.private");
+    expect(threadPullRequestKeysEqual(companion, source("maddixmhn/arx-ai"))).toBe(true);
+    const updated = { ...source("maddixmhn/arx-ai"), snapshot: snapshot() };
     const thread = {
-      pullRequests: [link(1), companion, source("pingdotgg/t3code")],
+      pullRequests: [link(1), companion, source("maddixmhn/arx-ai")],
     } as unknown as Parameters<typeof applyThreadPullRequestLinkUpdate>[0];
     expect(applyThreadPullRequestLinkUpdate(thread, updated).pullRequests).toEqual([
       link(1),
@@ -118,7 +118,7 @@ describe("resolveThreadCurrentPullRequest", () => {
       kind: "native" as const,
       id: "s1",
       number: 1,
-      url: "https://github.com/pingdotgg/t3code/stacks/1",
+      url: "https://github.com/maddixmhn/arx-ai/stacks/1",
       base: "main",
       layers: [
         { number: 10, headBranch: "a", state: "open" as const },
@@ -155,7 +155,7 @@ describe("resolveThreadPullRequestChains", () => {
       kind: "native" as const,
       id: "s1",
       number: 1,
-      url: "https://github.com/pingdotgg/t3code/stacks/1",
+      url: "https://github.com/maddixmhn/arx-ai/stacks/1",
       base: "main",
       layers: [
         { number: 5, headBranch: "a", state: "merged" as const },
@@ -265,7 +265,7 @@ describe("threadSearchPullRequests", () => {
       {
         number: 42,
         title: "Fix login crash",
-        references: ["pingdotgg/t3code#42", "https://github.com/pingdotgg/t3code/pull/42"],
+        references: ["maddixmhn/arx-ai#42", "https://github.com/pingdotgg/t3code/pull/42"],
       },
     ]);
   });
@@ -320,7 +320,7 @@ describe("threadPullRequestSearchTerms", () => {
       ],
     });
     expect(terms).toContain("#12");
-    expect(terms).toContain("pingdotgg/t3code#12");
+    expect(terms).toContain("maddixmhn/arx-ai#12");
     expect(terms).toContain("https://github.com/pingdotgg/t3code/pull/12");
     expect(terms).toContain("Fix login");
     expect(terms).toContain("#34");

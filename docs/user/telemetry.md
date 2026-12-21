@@ -19,7 +19,7 @@ ARX Connect sends connection timings, request paths, environment/thread IDs, and
 
 ## Agent feedback
 
-Ask your agent to report an ARX AI bug or missing capability to the T3 team. Choose how reports are sent in **Settings → Maintenance → Agent feedback**.
+Ask your agent to report an ARX AI bug or missing capability to the ARX AI team. Choose how reports are sent in **Settings → Maintenance → Agent feedback**.
 
 - **When I ask** (default) shows you a report when you ask for one. Nothing is sent until you approve it.
 - **Off** disables feedback tools and `t3 feedback`.

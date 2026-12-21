@@ -19,7 +19,7 @@ import * as ProcessRunner from "../processRunner.ts";
 import { hostShellWord } from "./invocation.ts";
 
 // Remote and local updates pass the same arguments. Only the server's own request runs here
-// with its launcher's context and no agent thread. T3 terminals and most agents name their thread.
+// with its launcher's context and no agent thread. ARX AI terminals and most agents name their thread.
 // CLIs that clear the context for a local update need no thread id; older ones pass it on.
 export const trialUnderLauncher = Effect.fn("cli.service_preflight.trial")(function* (
   databasePath: string,

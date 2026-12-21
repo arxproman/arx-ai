@@ -193,7 +193,7 @@ describe("pull request list answers across a reload", () => {
       host: "github.com",
       projectId: ProjectId.make("project-1"),
       projectTitle: "t3code",
-      repository: "pingdotgg/t3code",
+      repository: "maddixmhn/arx-ai",
       number,
       title: `Pull request ${number}`,
       url: `https://github.com/pingdotgg/t3code/pull/${number}`,
@@ -226,7 +226,7 @@ describe("pull request list answers across a reload", () => {
       ],
       errors: [{ projectId: ProjectId.make("project-1"), projectTitle: "t3code", message: "boom" }],
       truncated: true,
-      nextCursors: { "pingdotgg/t3code": "cursor-1" },
+      nextCursors: { "maddixmhn/arx-ai": "cursor-1" },
     }) as PullRequestListResult;
   const local = EnvironmentId.make("env-local");
   const remote = EnvironmentId.make("env-remote");
@@ -237,7 +237,7 @@ describe("pull request list answers across a reload", () => {
     ...listEntry(7),
     provider: SourceControlProviderKind.make("gitlab"),
     host: "gitlab.com",
-    url: "https://gitlab.com/pingdotgg/t3code/-/merge_requests/7",
+    url: "https://gitlab.com/maddixmhn/arx-ai/-/merge_requests/7",
     workspaceRoot: "/repo",
     body: "",
     changedFiles: 1,
@@ -283,11 +283,11 @@ describe("pull request list answers across a reload", () => {
     title: "t3code",
     workspaceRoot: "/repo",
     repositoryIdentity: {
-      canonicalKey: "gitlab.com/pingdotgg/t3code",
+      canonicalKey: "gitlab.com/maddixmhn/arx-ai",
       locator: {
         source: "git-remote",
         remoteName: "origin",
-        remoteUrl: "https://gitlab.com/pingdotgg/t3code.git",
+        remoteUrl: "https://gitlab.com/maddixmhn/arx-ai.git",
       },
       provider: openMergeRequest.provider,
     },

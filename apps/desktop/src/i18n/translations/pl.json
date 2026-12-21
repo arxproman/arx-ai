@@ -1,6 +1,6 @@
 {
   "cb4277f8f36a0058": "Nie udało się uruchomić ARX AI",
-  "5d7b28618f687209": "Ten katalog domowy T3 jest niedostępny",
+  "5d7b28618f687209": "Ten katalog domowy ARX AI jest niedostępny",
   "a296e790f9a214aa": [
     "Przełączyć na ",
     [
@@ -107,7 +107,7 @@
   "8feba49dd7aa1fab": "Przy tym uruchomieniu ARX AI użyje backendu Windows i spróbuje ponownie z WSL przy następnym starcie aplikacji.",
   "1d2cdba7f33a334f": "Nie udało się uruchomić backendu WSL",
   "9f0db8dddfec00a7": "Przechodzimy na backend Windows, aby ARX AI mógł się otworzyć. Po naprawieniu dystrybucji WSL włącz ponownie backend WSL w Ustawienia > Udostępnianie i dostęp.",
-  "c6f0dd8e10a58ca0": "Inny serwer ARX AI, na przykład usługa w tle, korzysta z tego katalogu danych albo jest dla niego skonfigurowana starsza usługa w tle. Zatrzymaj ten serwer lub wykonaj `t3 update`. Jeśli starszy program uruchamiający nie może się zaktualizować, wykonaj `t3 service uninstall`, a opcjonalnie zainstaluj ponownie poleceniem `t3 service install` z aktualnego interfejsu CLI. Użyj `npx t3@latest`, jeśli polecenie `t3` nie istnieje lub jest nieaktualne, i do każdego polecenia przekaż `--base-dir` z katalogiem domowym T3 usługi. Następnie otwórz ARX AI ponownie. Możesz też ustawić oddzielne T3CODE_HOME i sparować się z uruchomionym serwerem.",
+  "c6f0dd8e10a58ca0": "Inny serwer ARX AI, na przykład usługa w tle, korzysta z tego katalogu danych albo jest dla niego skonfigurowana starsza usługa w tle. Zatrzymaj ten serwer lub wykonaj `t3 update`. Jeśli starszy program uruchamiający nie może się zaktualizować, wykonaj `t3 service uninstall`, a opcjonalnie zainstaluj ponownie poleceniem `t3 service install` z aktualnego interfejsu CLI. Użyj `npx t3@latest`, jeśli polecenie `t3` nie istnieje lub jest nieaktualne, i do każdego polecenia przekaż `--base-dir` z katalogiem domowym ARX AI usługi. Następnie otwórz ARX AI ponownie. Możesz też ustawić oddzielne T3CODE_HOME i sparować się z uruchomionym serwerem.",
   "19a7e1ad60131659": [
     "Inny serwer ARX AI, na przykład usługa w tle, korzysta z tego katalogu danych albo jest dla niego skonfigurowana starsza usługa w tle. Zatrzymaj ten serwer lub wykonaj `t3 update`. Jeśli starszy program uruchamiający nie może się zaktualizować, wykonaj `t3 service uninstall`, a opcjonalnie zainstaluj ponownie poleceniem `t3 service install` z aktualnego interfejsu CLI. Użyj `npx t3@latest`, jeśli polecenie `t3` nie istnieje lub jest nieaktualne, i do każdego polecenia przekaż `",
     [
@@ -116,7 +116,7 @@
     "`. Następnie otwórz ARX AI ponownie. Możesz też ustawić oddzielne T3CODE_HOME i sparować się z uruchomionym serwerem."
   ],
   "ec2b46571e90c990": [
-    "Usługa w tle ARX AI korzysta z tego katalogu domowego T3 (PID ",
+    "Usługa w tle ARX AI korzysta z tego katalogu domowego ARX AI (PID ",
     [
       "pid"
     ],
@@ -135,7 +135,7 @@
     "`, a następnie otwórz ARX AI ponownie. Możesz też ustawić oddzielne T3CODE_HOME i sparować się z uruchomionym serwerem."
   ],
   "a2a4ca1ac6238c0c": [
-    "Usługa w tle ARX AI korzysta z tego katalogu domowego T3 (PID ",
+    "Usługa w tle ARX AI korzysta z tego katalogu domowego ARX AI (PID ",
     [
       "pid"
     ],
@@ -150,7 +150,7 @@
     "`, a następnie otwórz ARX AI ponownie. Możesz też ustawić oddzielne T3CODE_HOME i sparować się z uruchomionym serwerem."
   ],
   "9d6aa0154dac6bae": [
-    "Inny serwer ARX AI (na przykład `t3 serve` albo serwer uruchomiony przez SSH) korzysta z tego katalogu domowego T3 (PID ",
+    "Inny serwer ARX AI (na przykład `t3 serve` albo serwer uruchomiony przez SSH) korzysta z tego katalogu domowego ARX AI (PID ",
     [
       "pid"
     ],
@@ -165,7 +165,7 @@
     "). Jeśli aplikacja ARX AI na innym komputerze uruchomiła go przez SSH, ta aplikacja zrestartuje go ponownie: usuń lub rozłącz tam to środowisko SSH albo zamknij tę aplikację. Następnie zatrzymaj serwer i otwórz ARX AI ponownie. Możesz też ustawić oddzielne T3CODE_HOME i sparować się z uruchomionym serwerem."
   ],
   "80ab3190cda6ae2d": [
-    "Inny serwer ARX AI (na przykład `t3 serve` albo serwer uruchomiony przez SSH) korzysta z tego katalogu domowego T3 (PID ",
+    "Inny serwer ARX AI (na przykład `t3 serve` albo serwer uruchomiony przez SSH) korzysta z tego katalogu domowego ARX AI (PID ",
     [
       "pid"
     ],
@@ -426,7 +426,7 @@
   "d0e24bc088b596e9": "Przeglądaj…",
   "823f1de841139edb": "Używaj tylko zaufanego kodu.",
   "bcc8af7701664bbc": "Ten interfejs i jego przyszłe wersje mogą uzyskiwać dostęp do połączonych środowisk i uruchamiać polecenia z Twoimi uprawnieniami.",
-  "913be9aaf7c9ef7c": "Używasz na własne ryzyko. Odpowiedzialność T3 Tools jest ograniczona.",
+  "c876cdbd00e065e2": "Używasz na własne ryzyko. Odpowiedzialność ARX AI Tools jest ograniczona.",
   "5b9857a9cd0e7a6f": "Warunki korzystania z usługi",
   "da5fddb339325f89": "Przewodnik po własnych interfejsach",
   "cb27bf7770f47446": "Zaufaj i użyj",

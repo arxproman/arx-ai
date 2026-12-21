@@ -325,7 +325,7 @@ function previewThread(
       ? [
           {
             host: "github.com",
-            repository: "pingdotgg/t3code",
+            repository: "maddixmhn/arx-ai",
             number: spec.pullRequest.number,
             url: `https://github.com/pingdotgg/t3code/pull/${spec.pullRequest.number}`,
             source: "manual",
@@ -346,7 +346,7 @@ function previewThread(
     issues: Array.from({ length: spec.issues }, (_, issue) => ({
       tracker: IssueTrackerKind.make("github"),
       host: "github.com",
-      scope: "pingdotgg/t3code",
+      scope: "maddixmhn/arx-ai",
       key: String(41 + issue),
       projectId: project.id,
       url: `https://github.com/pingdotgg/t3code/issues/${41 + issue}`,

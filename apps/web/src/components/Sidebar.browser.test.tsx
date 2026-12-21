@@ -1290,7 +1290,7 @@ describe("sidebar thread card layout", () => {
           pullRequests: [
             {
               host: "github.com",
-              repository: "pingdotgg/t3code",
+              repository: "maddixmhn/arx-ai",
               number: 4242,
               url: "https://github.com/pingdotgg/t3code/pull/4242",
               source: "manual" as const,

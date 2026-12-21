@@ -111,7 +111,7 @@ const WHOLE_TEXT_NAMES = new Set([
 const PROPER_NOUNS = [
   "ARX AI",
   "ARX Connect",
-  "T3 Chat",
+  "ARX Chat",
   "GitHub",
   "GitLab",
   "Bitbucket",

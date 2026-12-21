@@ -206,7 +206,7 @@ function namedProjectReadme(name: string): string {
     "",
     `# ${name}`,
     "",
-    "Created in [ARX AI](https://t3.codes).",
+    "Created in [ARX AI](https://github.com/maddixmhn/arx-ai).",
     "",
   ].join("\n");
 }

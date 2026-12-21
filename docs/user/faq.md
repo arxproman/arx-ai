@@ -23,11 +23,11 @@ Nothing. You pay your own model/agent providers. ARX Connect is free for up to 3
 
 ## Can I fork or redistribute ARX AI?
 
-Yes, for the source code. The [MIT License](https://github.com/pingdotgg/t3code/blob/main/LICENSE) covers source code only—not ARX AI's trademarks, name, wordmark, logos, or icons. Any public fork or build must use its own branding and clearly state that it is unofficial and not affiliated with T3 Tools, Inc. See [TRADEMARK.md](https://github.com/pingdotgg/t3code/blob/main/TRADEMARK.md).
+Yes, for the source code. The [MIT License](https://github.com/maddixmhn/arx-ai/blob/main/LICENSE) covers source code only—not ARX AI's trademarks, name, wordmark, logos, or icons. Any public fork or build must use its own branding and clearly state that it is unofficial and not affiliated with ARX AI Tools, Inc. See [TRADEMARK.md](https://github.com/maddixmhn/arx-ai/blob/main/TRADEMARK.md).
 
 ## Can I connect more than 3 machines with ARX Connect?
 
-Yes. Link a paid T3 Chat account from your account menu → **T3 Chat → Link T3 Chat**: T3 Chat Pro raises the limit to 10 machines, and Premier raises it to 100. See [More machines with T3 Chat](./remote-access.md#more-machines-with-t3-chat).
+Yes. Link a paid ARX Chat account from your account menu → **ARX Chat → Link ARX Chat**: ARX Chat Pro raises the limit to 10 machines, and Premier raises it to 100. See [More machines with ARX Chat](./remote-access.md#more-machines-with-t3-chat).
 
 ## Why is my Claude 5-hour limit draining so fast?
 
@@ -61,9 +61,9 @@ Yes. Add another provider instance in **Settings → Providers** with its own en
 
 No. ARX AI focuses on frontier coding agents.
 
-## Does my code go to T3 servers?
+## Does my code go to ARX AI servers?
 
-No. Code and prompts go directly from your machine to your chosen provider. With ARX Connect, traffic travels over a Cloudflare tunnel (`cloudflared` on your machine); T3's relay coordinates the link without proxying your HTTP/WebSocket sessions.
+No. Code and prompts go directly from your machine to your chosen provider. With ARX Connect, traffic travels over a Cloudflare tunnel (`cloudflared` on your machine); ARX AI's relay coordinates the link without proxying your HTTP/WebSocket sessions.
 
 ARX AI sends basic product usage events (provider, model, token totals—no prompts or file contents). Disable with `T3CODE_TELEMETRY_ENABLED=false` or `DO_NOT_TRACK=1`. See [Product usage data](./telemetry.md).
 

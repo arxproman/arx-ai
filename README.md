@@ -2,7 +2,7 @@
 
 One window for coding agents, local models and the ARX screens.
 
-ARX AI runs the agents installed on your computer (Claude Code, Codex, OpenCode and any ACP agent), keeps their threads, diffs, terminals and approvals together, and works in a browser or as a desktop app. The [ARX](https://github.com/arxproman/ARXOS) app plugs into it: agents can open its anatomy, globe, blueprint and science screens and point at things while you talk.
+ARX AI runs the agents installed on your computer (Claude Code, Codex, OpenCode and any ACP agent), keeps their threads, diffs, terminals and approvals together, and works in a browser or as a desktop app. The ARX app plugs into it: agents can open its anatomy, globe, blueprint and science screens and point at things while you talk.
 
 ## Run it
 
@@ -25,6 +25,14 @@ The ARX button at the bottom of the sidebar opens every ARX screen. Models and A
 - An ARX page, command and MCP server
 
 `node scripts/arx/rebrand.mjs` applies the naming again after merging a new upstream version.
+
+## Plugins
+
+Settings → Tools lists plugins from [arx-plugins](https://github.com/maddixmhn/arx-plugins) and installs them with one click. They need Node.js 22 or newer.
+
+## Privacy
+
+ARX AI sends no usage data. Your prompts go to the agents and models you connect, under their terms. The app downloads its model list and plugin list from GitHub.
 
 ## Licence
 

@@ -2778,9 +2778,9 @@ describe("AcpAdapter", () => {
                     type: "search",
                     query: "t3 code",
                     sources: [
-                      { type: "url", url: "https://t3.codes" },
-                      { type: "url", url: "https://t3.codes" },
-                      { type: "url", url: "https://github.com/pingdotgg/t3code" },
+                      { type: "url", url: "https://github.com/maddixmhn/arx-ai" },
+                      { type: "url", url: "https://github.com/maddixmhn/arx-ai" },
+                      { type: "url", url: "https://github.com/maddixmhn/arx-ai" },
                     ],
                   },
                   id: "grok-web-search",
@@ -2788,12 +2788,12 @@ describe("AcpAdapter", () => {
                 },
               }),
               u.done("grok-web-fetch", {
-                title: "Fetch: https://t3.codes",
+                title: "Fetch: https://github.com/maddixmhn/arx-ai",
                 kind: "fetch",
-                rawInput: { variant: "WebFetch", url: "https://t3.codes" },
+                rawInput: { variant: "WebFetch", url: "https://github.com/maddixmhn/arx-ai" },
                 rawOutput: {
                   type: "WebFetch",
-                  Content: { url: "https://t3.codes", content: "ARX AI page" },
+                  Content: { url: "https://github.com/maddixmhn/arx-ai", content: "ARX AI page" },
                 },
                 content: [{ type: "content", content: { type: "text", text: "ARX AI page" } }],
               }),
@@ -2957,7 +2957,7 @@ describe("AcpAdapter", () => {
           "completed",
           "Web search: t3 code",
           ["t3 code"],
-          [{ url: "https://t3.codes" }, { url: "https://github.com/pingdotgg/t3code" }],
+          [{ url: "https://github.com/maddixmhn/arx-ai" }, { url: "https://github.com/maddixmhn/arx-ai" }],
         ],
         [
           "antigravity-web-search",
@@ -2997,9 +2997,9 @@ describe("AcpAdapter", () => {
         (c) => c.type === "web_search" && c.nativeItemRef?.nativeId?.endsWith("grok-web-fetch"),
       );
       assert.deepEqual(fetchItem?.type === "web_search" ? fetchItem.results : null, [
-        { url: "https://t3.codes", snippet: "ARX AI page" },
+        { url: "https://github.com/maddixmhn/arx-ai", snippet: "ARX AI page" },
       ]);
-      assert.equal(fetchItem?.title, "Fetch: https://t3.codes");
+      assert.equal(fetchItem?.title, "Fetch: https://github.com/maddixmhn/arx-ai");
 
       const completedCompaction = items.find(
         (i) =>
@@ -3082,14 +3082,14 @@ describe("AcpAdapter", () => {
     }).pipe(Effect.provide(layerTest)),
   );
 
-  it.effect("strips T3 instructions from a replayed long prompt before the display limit", () =>
+  it.effect("strips ARX AI instructions from a replayed long prompt before the display limit", () =>
     Effect.gen(function* () {
       const prompt = `Summarize this log.\n${"x".repeat(70_000)}`;
       const acp = yield* openAcpHarness({
         initialNativeThreadId: "persisted-session",
         runtime: {
           sessionId: "persisted-session",
-          // agy 1.6 replays T3's whole prompt envelope as one user_message_chunk on session/load.
+          // agy 1.6 replays ARX AI's whole prompt envelope as one user_message_chunk on session/load.
           onStart: Effect.fn("longReplay.onStart")(function* (ctrl) {
             const target = ctrl.attachedInput().resumeSessionId ?? "fresh";
             const envelope = t3AcpPromptWithInstructions({
@@ -3118,7 +3118,7 @@ describe("AcpAdapter", () => {
     }).pipe(Effect.provide(layerTest)),
   );
 
-  it.effect("unwraps long T3 prompts replayed in chunks and echoed live", () =>
+  it.effect("unwraps long ARX AI prompts replayed in chunks and echoed live", () =>
     Effect.gen(function* () {
       const state = {
         interactionMode: "default",

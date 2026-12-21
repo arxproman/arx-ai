@@ -911,7 +911,7 @@ it.layer(layerTest)("ThreadSearch.searchOlderSettled", (it) => {
               {
                 tracker: IssueTrackerKind.make("github"),
                 host: "github.com",
-                scope: "pingdotgg/t3code",
+                scope: "maddixmhn/arx-ai",
                 key: "41",
                 projectId: project,
                 url: "https://github.com/pingdotgg/t3code/issues/41",
