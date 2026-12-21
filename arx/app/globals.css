@@ -1,0 +1,284 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --arx-dark: 4 6 10;
+    --arx-panel: 11 16 25;
+    --arx-line: 34 48 69;
+    --arx-text: 232 238 245;
+    --arx-muted: 142 163 184;
+    --arx-accent: 79 209 197;
+    --arx-accent2: 124 157 255;
+    --arx-warn: 255 107 107;
+    --arx-ok: 52 211 153;
+    --arx-glass: rgba(10, 16, 26, 0.72);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-arx-dark text-arx-text;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    @apply bg-arx-accent/30 text-arx-dark;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-arx-panel/80 backdrop-blur-glass border border-arx-line/60 rounded-2xl shadow-[0_25px_50px_-12px_rgba(0,0,0,0.5)];
+  }
+
+  .glass-card {
+    @apply bg-arx-panel/60 backdrop-blur-xs border border-arx-line/40 rounded-xl shadow-sm transition-all duration-300;
+  }
+
+  .glass-input {
+    @apply w-full px-4 py-3 bg-arx-dark/50 border border-arx-line rounded-xl text-arx-text placeholder-arx-muted focus:outline-none focus:border-arx-accent2/50 focus:ring-1 focus:ring-arx-accent2/50 transition-all duration-200;
+  }
+
+  .btn-arx {
+    @apply inline-flex items-center justify-center px-5 py-2.5 rounded-xl border border-arx-line bg-arx-panel/70 text-arx-text text-sm font-medium transition-all duration-200 hover:bg-arx-panel/90 hover:border-arx-accent2/60 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-arx-primary {
+    @apply btn-arx bg-gradient-to-r from-arx-accent2 to-arx-accent text-white border-transparent shadow-[0_0_20px_rgba(124,157,255,0.35)] hover:shadow-[0_0_30px_rgba(124,157,255,0.5)] hover:from-arx-accent hover:to-arx-accent2;
+  }
+
+  .btn-arx-ghost {
+    @apply btn-arx bg-transparent border-transparent text-arx-muted hover:text-arx-text hover:bg-arx-panel/40;
+  }
+
+  .orb {
+    @apply relative flex items-center justify-center rounded-full border border-arx-line bg-arx-panel/80 overflow-hidden;
+  }
+
+  .orb-core {
+    @apply absolute rounded-full bg-arx-accent shadow-[0_0_16px_rgba(79,209,197,0.6)] animate-pulse;
+  }
+
+  .scan-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(79,209,197,0.6), transparent);
+    animation: scan 2s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .scanline {
+    position: absolute;
+    left: 4%;
+    right: 4%;
+    height: 2px;
+    top: 8%;
+    background: rgba(53, 208, 127, 0.45);
+    box-shadow: 0 0 18px rgba(53, 208, 127, 0.9);
+    animation: hamscan 3.2s linear infinite;
+    pointer-events: none;
+    z-index: 6;
+  }
+
+  @keyframes hamscan {
+    from { top: 6%; }
+    to { top: 94%; }
+  }
+
+  @keyframes scan {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* ---- Cockpit HUD primitives ---- */
+  .hud-label {
+    @apply rounded-lg border border-white/10 bg-black/45 px-3 py-1.5 font-mono text-[10px] font-semibold tracking-[0.14em] text-arx-accent backdrop-blur-md;
+  }
+
+  .hud-chip {
+    @apply inline-flex items-center gap-1 rounded-lg border border-white/10 bg-black/45 px-2.5 py-1.5 font-mono text-[10px] tracking-wider text-arx-muted backdrop-blur-md transition-colors;
+  }
+  .hud-chip.is-ok {
+    @apply border-arx-ok/30 bg-arx-ok/10 text-arx-ok;
+  }
+  .hud-chip.is-warn {
+    @apply border-arx-warn/30 bg-arx-warn/10 text-arx-warn;
+  }
+
+  .icon-action {
+    @apply flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-black/50 text-arx-muted backdrop-blur-md transition-all hover:border-arx-accent2/50 hover:text-arx-accent;
+  }
+  .icon-action.is-on {
+    @apply border-arx-accent/50 bg-arx-accent/15 text-arx-accent shadow-[0_0_14px_rgba(79,209,197,.2)];
+  }
+
+  .side-action {
+    @apply flex w-full items-center gap-3 rounded-lg border border-arx-line/50 bg-transparent px-3 py-2 text-sm text-arx-text transition-all hover:border-arx-accent2/50 hover:bg-arx-panel/40;
+  }
+  .side-action.is-active {
+    @apply border-arx-accent2/60 bg-arx-accent2/10 text-arx-accent2;
+  }
+
+  .gesture-ring {
+    @apply relative h-[104px] w-[104px] rounded-full border-2 border-arx-accent/25 bg-black/50 backdrop-blur-lg transition-all duration-300;
+    box-shadow: inset 0 0 24px rgba(79, 209, 197, 0.08), 0 0 20px rgba(79, 209, 197, 0.08);
+  }
+  .gesture-ring.is-drawing {
+    @apply border-arx-accent/70;
+    box-shadow: 0 0 28px rgba(79, 209, 197, 0.35), inset 0 0 28px rgba(79, 209, 197, 0.15);
+  }
+  .gesture-ring.is-erase {
+    @apply border-arx-warn/70;
+    box-shadow: 0 0 28px rgba(255, 107, 107, 0.3);
+  }
+  .gesture-ring-inner {
+    @apply absolute inset-0 flex items-center justify-center text-arx-accent;
+  }
+
+  .blackboard-grid {
+    background-color: #04080d;
+    background-image:
+      linear-gradient(rgba(79, 209, 197, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(79, 209, 197, 0.055) 1px, transparent 1px),
+      linear-gradient(rgba(124, 157, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124, 157, 255, 0.035) 1px, transparent 1px);
+    background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+    background-position: center center;
+  }
+
+  .camera-frame {
+    border: 1px solid rgba(79, 209, 197, 0.22);
+    background: #02060a;
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.7), inset 0 0 40px rgba(79, 209, 197, 0.04);
+  }
+  .camera-corners::before,
+  .camera-corners::after {
+    content: '';
+    position: absolute;
+    width: 42px;
+    height: 42px;
+    border-color: rgba(79, 209, 197, 0.65);
+    pointer-events: none;
+  }
+  .camera-corners::before {
+    top: 12px; left: 12px;
+    border-top: 2px solid; border-left: 2px solid;
+  }
+  .camera-corners::after {
+    bottom: 12px; right: 12px;
+    border-bottom: 2px solid; border-right: 2px solid;
+  }
+
+  .scan-sweep {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 3px;
+    top: 0;
+    z-index: 5;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(79, 209, 197, 0.85), transparent);
+    box-shadow: 0 0 22px rgba(79, 209, 197, 0.8);
+    animation: sweep 3.4s linear infinite;
+  }
+  @keyframes sweep {
+    0% { top: 4%; opacity: 0; }
+    8% { opacity: 1; }
+    92% { opacity: 1; }
+    100% { top: 96%; opacity: 0; }
+  }
+
+  .radar {
+    position: relative;
+    height: 200px;
+    width: 200px;
+    border-radius: 9999px;
+    border: 1px solid rgba(79, 209, 197, 0.25);
+    background: radial-gradient(circle, rgba(79, 209, 197, 0.08), transparent 70%);
+    overflow: hidden;
+  }
+  .radar-sweep {
+    position: absolute;
+    inset: 0;
+    background: conic-gradient(from 0deg, transparent 0deg, rgba(79, 209, 197, 0.28) 40deg, transparent 80deg);
+    animation: radarspin 3s linear infinite;
+  }
+  @keyframes radarspin { to { transform: rotate(360deg); } }
+  .radar-ring {
+    position: absolute;
+    border-radius: 9999px;
+    border: 1px solid rgba(79, 209, 197, 0.16);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .radar-ring-1 { width: 66px; height: 66px; }
+  .radar-ring-2 { width: 120px; height: 120px; }
+  .radar-ring-3 { width: 172px; height: 172px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scanline, .scan-sweep, .radar-sweep, .animate-ring { animation: none !important; }
+}
+
+/* Slim cockpit scrollbars */
+*::-webkit-scrollbar { width: 6px; height: 6px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: rgba(79, 209, 197, 0.18); border-radius: 9999px; }
+*::-webkit-scrollbar-thumb:hover { background: rgba(79, 209, 197, 0.35); }
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+  }
+  .text-shadow-lg {
+    text-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  }
+}
+
+
+/* Full-screen ARX camera cockpit with compact glass icon rails. */
+.app > .relative.z-20 { position: absolute; inset: 0; }
+.arx-topbar,.arx-rail>aside,.tool-tray,.voice-caption{
+ background:linear-gradient(120deg,#162534dc,#071320df);border:1px solid #cee8ff35;
+ box-shadow:inset 0 1px 1px #ffffff14,0 10px 28px #0003;backdrop-filter:blur(22px);color:#e2edf6
+}
+.arx-topbar{position:absolute;top:12px;left:50%;transform:translateX(-50%);padding:6px 12px;border-radius:36px;white-space:nowrap}
+.arx-topbar strong{color:#7cf4e5;font:700 12px monospace;letter-spacing:.16em;padding:0 6px}
+.arx-mode{font-size:12px;margin-left:10px}
+.arx-rail{position:absolute;z-index:45;top:50%;transform:translateY(-50%)}
+.arx-rail-left{left:12px}.arx-rail-right{right:12px}
+.arx-rail>aside{border-radius:32px;max-height:calc(100dvh - 130px);overflow-y:auto;scrollbar-width:thin;padding:6px}
+.arx-rail nav{display:flex;flex-direction:column;gap:6px}
+.arx-rail nav button,.arx-topbar button{display:grid;place-items:center;position:relative;width:40px;height:40px;border-radius:50%;border:1px solid #fff2;background:#030b165e;transition:background .17s,color .17s}
+.arx-topbar button{height:36px;width:36px}
+.arx-rail button:hover,.arx-topbar button:hover,.tool-tray button:hover,.arx-topbar button[aria-pressed=true]{color:#8effee;background:#46c9c52e}
+.pending-dot{position:absolute;top:2px;right:2px;width:9px;height:9px;border-radius:50%;background:#ffcb68}
+.tool-tray{position:absolute;right:78px;top:50%;transform:translateY(-50%);width:min(285px,calc(100% - 144px));max-height:calc(100dvh - 150px);overflow:auto;z-index:55;border-radius:22px;padding:16px;display:grid;gap:10px;font-size:13px;line-height:1.75;overflow-wrap:anywhere}
+.tool-tray.status{right:auto;left:78px}
+.tool-tray :is(header,footer,p){display:flex;align-items:center;justify-content:space-between;gap:6px}
+.tool-tray button{display:flex;justify-content:center;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:#fff1}
+.tool-tray b,.tool-tray strong{color:#8ce9df}
+.tool-tray li{padding:8px 0;border-bottom:1px solid #fff1}.tool-tray time{color:#9bb6ce;font-size:11px}
+.shape-menu{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.voice-caption{position:absolute;bottom:65px;left:50%;transform:translateX(-50%);z-index:38;border-radius:24px;padding:8px 15px;font-size:12px;pointer-events:none}
+@media(max-width:640px){
+ .arx-rail-left{left:4px}.arx-rail-right{right:4px}.arx-rail>aside{padding:4px}.arx-rail nav button{height:36px;width:36px}
+ .arx-topbar{top:7px;padding:5px 8px;gap:4px}.arx-topbar button{height:32px;width:32px}.arx-mode{max-width:27vw;overflow:hidden;text-overflow:ellipsis;margin-left:3px}
+ .tool-tray,.tool-tray.status{left:54px;right:54px;width:auto;padding:12px}
+}
+
+/* ARX local Persian font (migrated from hamzad-laptop; OFL licensed) */
+@font-face{font-family:'Vazirmatn';src:url('/fonts/Vazirmatn-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Vazirmatn';src:url('/fonts/Vazirmatn-Bold.ttf') format('truetype');font-weight:700;font-display:swap}

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARX Face 3D</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#071018;color:#e7f3ff;font-family:Vazirmatn,Tahoma,sans-serif}
+.wrap{display:grid;grid-template-columns:360px 1fr;gap:16px;padding:16px;min-height:100vh}
+.panel{background:#101d2b;border:1px solid #1e3448;border-radius:14px;padding:14px}
+h1{margin:0 0 8px;font-size:20px;color:#9fe8ff}
+label{display:block;font-size:12px;color:#9ab2c7;margin:10px 0 4px}
+input[type=range]{width:100%}
+video{width:100%;border-radius:10px;background:#000;transform:scaleX(-1)}
+#c{width:100%;height:72vh;display:block;background:#050b12;border-radius:10px}
+.small{font-size:12px;color:#8aa3b8;line-height:1.8}
+button{background:#123a52;color:#dff7ff;border:1px solid #2d7ea0;padding:10px 14px;border-radius:10px;cursor:pointer;font:inherit}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="panel">
+    <h1>ARX Face 3D</h1>
+    <div class="small">دوربین را روشن کن؛ چند چهره و دست/انگشت‌ها به صورت زنده شناسایی و به مش 3D نمایش داده می‌شوند. اسلایدرها شکل چهره اصلی را تغییر می‌دهند.</div>
+    <video id="video" autoplay playsinline muted></video>
+    <div class="row">
+      <button id="start">روشن کردن دوربین</button>
+      <button id="snap">فریز/ادامه</button>
+    </div>
+    <label>لبخند <input id="smile" type="range" min="-1" max="1" step="0.01" value="0"></label>
+    <label>ابرو <input id="brow" type="range" min="-1" max="1" step="0.01" value="0"></label>
+    <label>فک/عرض صورت <input id="jaw" type="range" min="-1" max="1" step="0.01" value="0"></label>
+    <label>چین/ریزجزئیات <input id="wrinkle" type="range" min="0" max="1" step="0.01" value="0.2"></label>
+    <label>عمق 3D <input id="depth" type="range" min="0.2" max="2" step="0.01" value="1"></label>
+    <div id="status" class="small">وضعیت: آماده</div>
+  </div>
+  <div class="panel">
+    <canvas id="c"></canvas>
+  </div>
+</div>
+
+<script type="module">
+import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
+import { FaceLandmarker, HandLandmarker, FilesetResolver } from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+
+const video = document.getElementById('video');
+const canvas = document.getElementById('c');
+const statusEl = document.getElementById('status');
+const smileEl = document.getElementById('smile');
+const browEl = document.getElementById('brow');
+const jawEl = document.getElementById('jaw');
+const wrinkleEl = document.getElementById('wrinkle');
+const depthEl = document.getElementById('depth');
+let frozen=false;
+
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x050b12);
+const camera = new THREE.PerspectiveCamera(35, 1, 0.01, 10);
+camera.position.set(0,0,1.8);
+scene.add(new THREE.AmbientLight(0xffffff, 0.8));
+const light = new THREE.DirectionalLight(0x88ccff, 1.2); light.position.set(0.5,0.5,1); scene.add(light);
+
+let faceMeshes=[], handMeshes=[], landmarker=null, handLandmarker=null;
+let lastVideoTime=-1;
+
+function resize(){
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  renderer.setSize(w,h,false);
+  camera.aspect = w/h; camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resize);
+
+
+function clearGroup(arr){ arr.forEach(o=>scene.remove(o)); arr.length=0; }
+
+function makePointCloud(pts, color, size=0.006){
+  const pos = new Float32Array(pts.length*3);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos,3));
+  const m = new THREE.Points(g, new THREE.PointsMaterial({color, size}));
+  scene.add(m);
+  // line
+  const idx=[]; for(let i=0;i<pts.length-1;i++){ idx.push(i,i+1); }
+  const lg = new THREE.BufferGeometry(); lg.setAttribute('position', g.getAttribute('position')); lg.setIndex(idx);
+  const line = new THREE.LineSegments(lg, new THREE.LineBasicMaterial({color, transparent:true, opacity:0.35}));
+  scene.add(line);
+  m.userData.line=line;
+  return m;
+}
+
+function updatePointCloud(meshObj, pts, opts={}){
+  const pos = meshObj.geometry.getAttribute('position').array;
+  const smile = parseFloat(smileEl.value);
+  const brow = parseFloat(browEl.value);
+  const jaw = parseFloat(jawEl.value);
+  const wrinkle = parseFloat(wrinkleEl.value);
+  const depth = parseFloat(depthEl.value);
+  const ox = opts.ox||0;
+  for(let i=0;i<pts.length;i++){
+    let x = (pts[i].x-0.5)*-1.2 + ox;
+    let y = (pts[i].y-0.5)*-1.4;
+    let z = (pts[i].z||0)*-1.2*depth;
+    if(opts.morph){
+      if(i>=61 && i<=291){ y += smile*0.015 * (i%2?1:-1); x += smile*0.01; }
+      if(i>=65 && i<=295){ y += brow*0.02; }
+      if(i>=0 && i<=17){ x *= (1 + jaw*0.08); y += jaw*0.01; }
+    }
+    const n = Math.sin(i*12.9898 + (opts.seed||0))*43758.5453;
+    z += (n - Math.floor(n) - 0.5) * wrinkle * 0.003;
+    pos[i*3]=x; pos[i*3+1]=y; pos[i*3+2]=z;
+  }
+  meshObj.geometry.attributes.position.needsUpdate = true;
+  if(meshObj.userData.line) meshObj.userData.line.geometry.attributes.position.needsUpdate = true;
+}
+
+function ensureFaceMeshes(count){
+  const colors=[0x7fe7ff,0xff9ad5,0x9dffb0,0xffd37a];
+  while(faceMeshes.length < count){
+    faceMeshes.push(makePointCloud({length:478}, colors[faceMeshes.length%colors.length], 0.0055));
+  }
+  while(faceMeshes.length > count){
+    const m=faceMeshes.pop(); scene.remove(m); if(m.userData.line) scene.remove(m.userData.line);
+  }
+}
+function ensureHandMeshes(count){
+  const colors=[0x7dffb2,0xffb86b,0x7fe7ff,0xff9ad5];
+  while(handMeshes.length < count){
+    handMeshes.push(makePointCloud({length:21}, colors[handMeshes.length%colors.length], 0.01));
+  }
+  while(handMeshes.length > count){
+    const m=handMeshes.pop(); scene.remove(m); if(m.userData.line) scene.remove(m.userData.line);
+  }
+}
+
+async function setup(){
+  statusEl.textContent='وضعیت: در حال بارگذاری مدل‌ها...';
+  const fileset = await FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
+  landmarker = await FaceLandmarker.createFromOptions(fileset, {
+    baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task'},
+    runningMode:'VIDEO', numFaces:4
+  });
+  handLandmarker = await HandLandmarker.createFromOptions(fileset, {
+    baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task'},
+    runningMode:'VIDEO', numHands:4
+  });
+  statusEl.textContent='وضعیت: مدل‌ها آماده. دوربین را روشن کن.';
+}
+
+async function startCam(){
+  const stream = await navigator.mediaDevices.getUserMedia({video:{width:640,height:480}, audio:false});
+  video.srcObject = stream; await video.play();
+  statusEl.textContent='وضعیت: دوربین روشن';
+  requestAnimationFrame(loop);
+}
+
+function loop(){
+  resize();
+  if(landmarker && video.readyState>=2 && !frozen){
+    if(video.currentTime !== lastVideoTime){
+      lastVideoTime = video.currentTime;
+      const now = performance.now();
+      const res = landmarker.detectForVideo(video, now);
+      const faces = res.faceLandmarks || [];
+      ensureFaceMeshes(faces.length);
+      faces.forEach((face,i)=> updatePointCloud(faceMeshes[i], face, {morph:i===0, seed:i*10, ox:0}));
+
+      let hands=[];
+      if(handLandmarker){
+        const hr = handLandmarker.detectForVideo(video, now);
+        hands = hr.landmarks || [];
+      }
+      ensureHandMeshes(hands.length);
+      hands.forEach((hand,i)=> updatePointCloud(handMeshes[i], hand, {morph:false, seed:100+i*10, ox:0}));
+
+      statusEl.textContent = `وضعیت: صورت=${faces.length} | دست=${hands.length}`;
+    }
+  }
+  renderer.render(scene,camera);
+  requestAnimationFrame(loop);
+}
+
+document.getElementById('start').onclick = startCam;
+document.getElementById('snap').onclick = ()=>{ frozen=!frozen; };
+setup().catch(e=>{ statusEl.textContent='خطا: '+e.message; console.error(e); });
+</script>
+</body>
+</html>

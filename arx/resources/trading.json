@@ -1,0 +1,22 @@
+[
+  "HKUDS/Vibe-Trading",
+  "marian2js/trading-skills",
+  "staskh/trading_skills",
+  "Seminko/TSM-Data-Sharing-App",
+  "oopslink/trading-skills",
+  "shiyu-coder/Kronos",
+  "tradermonty/claude-trading-skills",
+  "gary23w/f-ck_data_brokers",
+  "BigBodyCobain/Shadowbroker",
+  "freqtrade/freqtrade",
+  "QuantConnect/Lean",
+  "mementum/backtrader",
+  "polakowo/vectorbt",
+  "kernc/backtesting.py",
+  "OpenBB-finance/OpenBB",
+  "TA-Lib/ta-lib-python",
+  "ccxt/ccxt",
+  "quantopian/pyfolio",
+  "ranaroussi/yfinance",
+  "microsoft/qlib"
+]

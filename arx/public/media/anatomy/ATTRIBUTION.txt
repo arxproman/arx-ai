@@ -1,0 +1,16 @@
+kimia-anatomy.glb / kimia-anatomy.json
+
+Anatomical meshes derived from BodyParts3D, (c) The Database Center for Life
+Science (DBCLS), licensed under Creative Commons Attribution-Share Alike 2.1
+Japan (https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en).
+Source mirror: https://github.com/Kevin-Mattheus-Moerman/BodyParts3D
+
+Modifications: skin rebuilt as a closed voxel remesh with a neutral pelvis,
+parts decimated and merged per system, region indices baked into skin vertex
+colours, glTF meshopt compression. Peripheral nerve and limb artery paths are
+schematic curves generated from bone landmarks and are not dissection data.
+This derived model is shared under the same CC BY-SA 2.1 JP licence.
+2026-09-30: inner systems (skeleton, muscles, brain, vessels, organs) rebuilt with welded
+source meshes so each part stays one connected surface; scalp and pubic hair left out.
+Build scripts: scripts/anatomy/ (build_anatomy.py, remesh_skin.py, optimize.mjs,
+rebuild_inner.py, graft_inner.mjs).

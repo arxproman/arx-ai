@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "lastRefreshed": null,
+  "policy": "Metadata only. Review licenses, security, APIs and model cards before downloading code, skills or prompts.",
+  "publicData": [
+    {
+      "id": "openstreetmap",
+      "name": "OpenStreetMap",
+      "domain": "maps",
+      "url": "https://www.openstreetmap.org/",
+      "terms": "Follow tile usage policy and attribution requirements."
+    },
+    {
+      "id": "adsb-lol",
+      "name": "ADS-B.lol",
+      "domain": "aviation",
+      "url": "https://www.adsb.lol/docs/open-data/api",
+      "terms": "ODbL 1.0; public tier is rate-limited; current map view uses a regional query."
+    },
+    {
+      "id": "flightradar24",
+      "name": "Flightradar24",
+      "domain": "aviation",
+      "url": "https://fr24api.flightradar24.com/docs/getting-started",
+      "terms": "Official API requires an account and an active plan; app links to public tracker."
+    },
+    {
+      "id": "mit-ocw",
+      "name": "MIT OpenCourseWare",
+      "domain": "open-courses",
+      "url": "https://ocw.mit.edu/",
+      "terms": "Open course materials; honor per-item licensing and attribution."
+    },
+    {
+      "id": "usgs-earthquake",
+      "name": "USGS Earthquake Catalog",
+      "domain": "earth-science",
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/",
+      "terms": "Public event API; use appropriate query limits."
+    },
+    {
+      "id": "nasa-eonet",
+      "name": "NASA EONET",
+      "domain": "earth-science",
+      "url": "https://eonet.gsfc.nasa.gov/docs/v3",
+      "terms": "Open natural-event data; check dataset update and attribution requirements."
+    },
+    {
+      "id": "openalex",
+      "name": "OpenAlex",
+      "domain": "research",
+      "url": "https://docs.openalex.org/",
+      "terms": "Scholarly metadata API; follow documented rate limits."
+    }
+  ],
+  "githubProjects": [
+    {
+      "id": "google-ai-edge/mediapipe",
+      "domain": "vision",
+      "role": "On-device face, pose and hand landmark models"
+    },
+    {
+      "id": "opencv/opencv",
+      "domain": "vision",
+      "role": "Computer vision primitives and camera/image processing"
+    },
+    {
+      "id": "ultralytics/ultralytics",
+      "domain": "vision",
+      "role": "Detection and tracking research; verify license and deployment terms"
+    },
+    {
+      "id": "openai/openai-agents-python",
+      "domain": "agents",
+      "role": "Agent orchestration patterns"
+    },
+    {
+      "id": "OpenHands/OpenHands",
+      "domain": "agents",
+      "role": "Software engineering agent platform"
+    },
+    {
+      "id": "browser-use/browser-use",
+      "domain": "browser-agents",
+      "role": "Browser interaction and agent automation"
+    },
+    {
+      "id": "punkpeye/awesome-mcp-servers",
+      "domain": "mcp",
+      "role": "MCP server discovery list"
+    },
+    {
+      "id": "modelcontextprotocol/servers",
+      "domain": "mcp",
+      "role": "Reference MCP servers and protocol patterns"
+    },
+    {
+      "id": "mitocw/openlearninglibrary-theme",
+      "domain": "open-courses",
+      "role": "Official MIT Open Learning Library project"
+    },
+    {
+      "id": "edwardtay/awesome-robotics",
+      "domain": "robotics",
+      "role": "Curated robotics frameworks, simulators and datasets"
+    },
+    {
+      "id": "jbhuang0604/awesome-computer-vision",
+      "domain": "vision",
+      "role": "Curated computer vision research and software"
+    },
+    {
+      "id": "VrushankPatel/godseye",
+      "domain": "flight-globe",
+      "role": "Reference architecture for a Cesium-based globe with live aircraft and public geospatial layers; adapt interfaces and verify every source's terms"
+    }
+  ]
+}

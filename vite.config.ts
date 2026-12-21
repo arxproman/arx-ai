@@ -269,6 +269,8 @@ const EFFECT_RULES = {
 } as const;
 
 export const lintIgnorePatterns = [
+  // The ARX screens have their own npm project and checks.
+  "arx/**",
   ".repos",
   ".repos/**",
   "infra/task-cache/vendor/**",
@@ -386,6 +388,7 @@ export default defineConfig({
   },
   fmt: {
     ignorePatterns: [
+      "arx/**",
       ".repos/**",
       "infra/task-cache/vendor/**",
       // Macroscope requires one glob per line; Markdown formatting corrupts it.

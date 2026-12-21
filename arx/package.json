@@ -1,0 +1,43 @@
+{
+  "name": "arx-ai-screens",
+  "version": "0.3.4-alpha.6",
+  "private": true,
+  "description": "The ARX screens of ARX AI: anatomy, live globe, board, camera, engineering and science",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/postprocessing": "^3.2.2",
+    "clsx": "^2.1.1",
+    "framer-motion": "^11.2.10",
+    "gsap": "^3.12.5",
+    "hls.js": "^1.7.5",
+    "lucide-react": "^0.562.0",
+    "next": "15.5.29",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^2.3.0",
+    "three": "^0.184.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.184.1",
+    "autoprefixer": "^10.4.19",
+    "eslint": "^8.57.0",
+    "eslint-config-next": "15.5.28",
+    "rimraf": "^6.1.5",
+    "tailwindcss": "^3.4.4",
+    "typescript": "^5.5.2"
+  },
+  "overrides": {
+    "glob": "15.0.5",
+    "postcss": "8.5.23"
+  }
+}

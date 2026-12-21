@@ -1,0 +1,24 @@
+{
+ "format": "uint16x8: ax ay az bx by bz radius pathDist",
+ "bboxMin": [
+  -0.325124,
+  0.001648,
+  -0.141536
+ ],
+ "bboxMax": [
+  0.324175,
+  1.655877,
+  0.139368
+ ],
+ "radiusMax": 0.004,
+ "distMax": 1.52509,
+ "vascular": {
+  "offset": 0,
+  "count": 16464
+ },
+ "neural": {
+  "offset": 16464,
+  "count": 9858
+ },
+ "source": "Grown by space colonisation inside the BodyParts3D-derived body volume; schematic, not dissection data."
+}
