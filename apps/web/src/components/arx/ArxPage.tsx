@@ -71,6 +71,7 @@ function ArxFrame({ module, onRetry }: { readonly module: string; readonly onRet
     <iframe
       key={module}
       title="ARX"
+      // oxlint-disable-next-line react/iframe-missing-sandbox -- ARX is served from another origin, so it cannot reach this page or lift its own sandbox.
       sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads"
       src={`${ARX_URL}/?module=${module}&embed=1`}
       allow="camera; microphone; fullscreen"
