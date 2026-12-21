@@ -1,0 +1,14 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "ARK85ZXQ4Z.com.arxproman.arxai",
+          "ARK85ZXQ4Z.com.arxproman.arxai.preview",
+          "ARK85ZXQ4Z.com.arxproman.arxai.dev"
+        ],
+        "components": [{ "/": "/threads/*" }]
+      }
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+import { T, msg, useGT, useMessages } from "gt-react";
+import { useEffect, useState } from "react";
+
+import { AppRouteModal, AppRouteModalClose } from "../AppRouteModal";
+import { Button } from "../ui/button";
+import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "../ui/empty";
+import { ScrollArea } from "../ui/scroll-area";
+import { Toggle, ToggleGroup } from "../ui/toggle-group";
+
+const ARX_URL = import.meta.env.VITE_ARX_URL || "http://127.0.0.1:3000";
+
+// Ids match lib/modules.ts in the ARX repository.
+const MODULES = [
+  { id: "anatomy", label: msg("Anatomy") },
+  { id: "globe", label: msg("Globe") },
+  { id: "board", label: msg("Board") },
+  { id: "camera", label: msg("Camera") },
+  { id: "engineering", label: msg("Engineering") },
+  { id: "science", label: msg("Science") },
+  { id: "mindlab", label: msg("MindLab") },
+];
+
+export function ArxPage() {
+  const gt = useGT();
+  const m = useMessages();
+  const [module, setModule] = useState("anatomy");
+  const [attempt, setAttempt] = useState(0);
+  const [reachable, setReachable] = useState<boolean | null>(null);
+
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- a frame reports no error when the ARX server is down, so ask the server first
+  useEffect(() => {
+    const abort = new AbortController();
+    fetch(ARX_URL, { mode: "no-cors", signal: abort.signal }).then(
+      () => setReachable(true),
+      () => {
+        if (!abort.signal.aborted) setReachable(false);
+      },
+    );
+    return () => abort.abort();
+  }, [attempt]);
+
+  return (
+    <AppRouteModal label="ARX">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+        <header className="flex min-h-12 shrink-0 items-center gap-1 border-b ps-5 pe-2">
+          <ScrollArea className="min-w-0 flex-1">
+            <ToggleGroup
+              aria-label={gt`ARX module`}
+              value={[module]}
+              onValueChange={(next) => {
+                if (next[0]) setModule(next[0]);
+              }}
+            >
+              {MODULES.map((entry) => (
+                <Toggle key={entry.id} value={entry.id}>
+                  {m(entry.label)}
+                </Toggle>
+              ))}
+            </ToggleGroup>
+          </ScrollArea>
+          <AppRouteModalClose />
+        </header>
+        {reachable ? (
+          <iframe
+            key={module}
+            title="ARX"
+            src={`${ARX_URL}/?module=${module}&embed=1`}
+            allow="camera; microphone; fullscreen"
+            className="min-h-0 w-full flex-1"
+          />
+        ) : reachable === false ? (
+          <Empty>
+            <EmptyHeader>
+              <EmptyTitle>
+                <T>ARX is not running</T>
+              </EmptyTitle>
+              <EmptyDescription>
+                <T>Start it with node scripts/arx/start.mjs, then try again.</T>
+              </EmptyDescription>
+            </EmptyHeader>
+            <Button onClick={() => setAttempt((count) => count + 1)}>
+              <T>Try again</T>
+            </Button>
+          </Empty>
+        ) : null}
+      </div>
+    </AppRouteModal>
+  );
+}

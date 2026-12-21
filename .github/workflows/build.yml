@@ -1,0 +1,93 @@
+name: Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      targets:
+        description: Which systems to build
+        type: choice
+        default: all
+        options: [all, linux, windows, macos]
+  push:
+    tags: ["v*"]
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - id: matrix
+        env:
+          TARGETS: ${{ inputs.targets || 'all' }}
+        run: |
+          jq -nc --arg want "$TARGETS" '{include: ([
+            {name: "linux",   runner: "ubuntu-24.04",   platform: "linux", target: "AppImage", arch: "x64"},
+            {name: "windows", runner: "windows-2025",   platform: "win",   target: "nsis",     arch: "x64"},
+            {name: "macos",   runner: "macos-15",       platform: "mac",   target: "dmg",      arch: "arm64"},
+            {name: "macos",   runner: "macos-15-intel", platform: "mac",   target: "dmg",      arch: "x64"}
+          ] | map(select($want == "all" or .name == $want)))}' | sed 's/^/matrix=/' >> "$GITHUB_OUTPUT"
+
+  desktop:
+    name: ${{ matrix.name }} ${{ matrix.arch }}
+    needs: plan
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    env:
+      T3CODE_TELEMETRY_ENABLED: "false"
+      NODE_OPTIONS: --max-old-space-size=6144
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - name: Install Linux build tools
+        if: matrix.platform == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential libsecret-1-dev pkg-config imagemagick libgtk-3-0t64 libnss3 libasound2t64 libgbm1
+
+      - uses: ./.github/actions/setup-ci-deps
+        with:
+          install-args: --filter=@t3tools/desktop... --filter=t3... --filter=@t3tools/scripts...
+
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
+        with:
+          toolchain: stable
+
+      - name: Build installer
+        shell: bash
+        run: >-
+          node scripts/build-desktop-artifact.ts
+          --platform ${{ matrix.platform }} --target ${{ matrix.target }} --arch ${{ matrix.arch }}
+          --output-dir release --verbose
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: arx-ai-${{ matrix.platform }}-${{ matrix.arch }}
+          path: release/*
+          if-no-files-found: error
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: desktop
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: release
+          merge-multiple: true
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" release/* --repo "$GITHUB_REPOSITORY" --draft --generate-notes
