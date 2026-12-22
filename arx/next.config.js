@@ -15,6 +15,12 @@ const nextConfig = {
     if (process.env.VERCEL !== '1') return [];
     return {
       beforeFiles: [
+        // arxproman.com shows the maddix site.
+        {
+          source: '/:path*',
+          has: [{ type: 'host', value: '(www\\.)?arxproman\\.com' }],
+          destination: 'https://maddixmhn.vercel.app/:path*',
+        },
         {
           source: '/',
           missing: [
