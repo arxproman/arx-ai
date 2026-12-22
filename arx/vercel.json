@@ -2,12 +2,5 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
   "installCommand": "npm ci --replace-registry-host=always",
-  "buildCommand": "npm run build",
-  "rewrites": [
-    {
-      "source": "/",
-      "missing": [{ "type": "query", "key": "app" }, { "type": "query", "key": "module" }],
-      "destination": "/showcase/index.html"
-    }
-  ]
+  "buildCommand": "npm run build"
 }

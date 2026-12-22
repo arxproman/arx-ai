@@ -9,6 +9,23 @@ const nextConfig = {
     domains: ['localhost', '127.0.0.1'],
     unoptimized: true,
   },
+  // On the web (Vercel) the bare address shows the showcase page; ?app=1 or
+  // ?module=... opens the app. The desktop bundle keeps the app at the root.
+  async rewrites() {
+    if (process.env.VERCEL !== '1') return [];
+    return {
+      beforeFiles: [
+        {
+          source: '/',
+          missing: [
+            { type: 'query', key: 'app' },
+            { type: 'query', key: 'module' },
+          ],
+          destination: '/showcase/index.html',
+        },
+      ],
+    };
+  },
   webpack: (config, { isServer }) => {
     if (!isServer) {
       config.resolve.fallback = {
