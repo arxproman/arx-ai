@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-look="poster">
+<html lang="en" data-look="earth">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -67,7 +67,6 @@
   .reveal.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
   /* 3D block cube behind the page, on dark purple. */
-  html { background: radial-gradient(80% 60% at 60% 25%, #23124a 0%, #0b0718 60%, #000 100%) fixed #000; }
   body { background: transparent !important; }
   .cube3d { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
   .cube3d::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(0 0 0 / 0.7) 0%, rgb(0 0 0 / 0.15) 55%, transparent 100%); }
@@ -80,26 +79,47 @@
   nav { background: rgb(0 0 0 / 0.55); backdrop-filter: blur(18px); box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.55); clip-path: inset(0 -100vmax); }
   .nav-right { display: flex; gap: 0.6rem; align-items: center; }
   .look-btn { cursor: pointer; font: inherit; }
-  html[data-look="poster"] .look-world, html[data-look="cube"] .look-world, html[data-look="cube"] .look-poster, html[data-look="world"] .look-poster { display: none; }
-  html:not([data-look="cube"]) .cube3d { display: none; }
-  html[data-look="poster"] { background: radial-gradient(70% 50% at 25% 10%, #2a1260 0%, transparent 60%), radial-gradient(70% 50% at 80% 10%, #0d2a5a 0%, transparent 60%), #05040c fixed; }
-  .poster { margin: 1.5rem 0 0; border-radius: 24px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 40px 120px rgb(80 60 200 / 0.35); }
+  /* Two worlds: earth = 3D technology, sky = space fantasy. */
+  html[data-look="earth"] .sky-only, html[data-look="sky"] .earth-only { display: none; }
+  html[data-look="sky"] .cube3d { opacity: 0 !important; }
+  .cube3d { transition: opacity 0.8s; }
+  html[data-look="earth"] { background: radial-gradient(80% 60% at 60% 25%, #0f2a4a 0%, #07101f 60%, #000 100%) fixed #000; }
+  html[data-look="earth"] .eyebrow { color: #46d8e6; }
+  html[data-look="earth"] .card { border-radius: 6px; background: rgb(4 14 26 / 0.7); }
+  html[data-look="earth"] .card .num { color: #46d8e6; }
+  html[data-look="sky"] { background: #090418; }
+  html[data-look="sky"] .eyebrow { color: #e6b8ff; letter-spacing: 0.25em; }
+  html[data-look="sky"] h1 em, html[data-look="sky"] h2 { text-shadow: 0 0 30px rgb(200 140 255 / 0.55); }
+  html[data-look="sky"] .card { border-radius: 26px; background: rgb(40 16 80 / 0.38); border-color: rgb(220 180 255 / 0.25); }
+  html[data-look="sky"] .card .num { color: #ffc7f2; }
+  html[data-look="sky"] .btn-solid { background: linear-gradient(120deg, #f3d9ff, #b9d4ff); }
+  .sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; opacity: 0; transition: opacity 0.8s; pointer-events: none; }
+  html[data-look="sky"] .sky { opacity: 1; }
+  .nebula { position: absolute; border-radius: 50%; filter: blur(70px); mix-blend-mode: screen; animation: float 22s ease-in-out infinite alternate; }
+  .n1 { width: 60vw; height: 50vw; left: -10vw; top: -10vw; background: radial-gradient(circle, #7b2ff7 0%, transparent 65%); }
+  .n2 { width: 55vw; height: 45vw; right: -12vw; top: 10vh; background: radial-gradient(circle, #ff4fd8 0%, transparent 65%); opacity: 0.6; animation-duration: 28s; }
+  .n3 { width: 70vw; height: 40vw; left: 15vw; bottom: -15vw; background: radial-gradient(circle, #2f7bff 0%, transparent 65%); opacity: 0.7; animation-duration: 34s; }
+  .stars { position: absolute; inset: -50%; background-repeat: repeat; }
+  .s1 { background-image: radial-gradient(1.4px 1.4px at 10% 20%, #fff, transparent), radial-gradient(1px 1px at 60% 70%, #fff, transparent), radial-gradient(1.6px 1.6px at 80% 10%, #ffe9ff, transparent), radial-gradient(1px 1px at 30% 80%, #dfe9ff, transparent); background-size: 260px 260px; animation: twinkle 5s ease-in-out infinite alternate, spin 400s linear infinite; }
+  .s2 { background-image: radial-gradient(2px 2px at 40% 40%, #fff, transparent), radial-gradient(1.2px 1.2px at 90% 60%, #fff, transparent); background-size: 420px 420px; animation: twinkle 7s ease-in-out infinite alternate-reverse, spin 600s linear infinite reverse; }
+  .spiral { position: absolute; width: 46vmin; height: 46vmin; right: 8vw; top: 14vh; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0 10%, rgb(255 200 140 / 0.8) 14%, transparent 22% 45%, rgb(200 150 255 / 0.7) 50%, transparent 58% 80%, rgb(140 190 255 / 0.6) 86%, transparent 92%); -webkit-mask: radial-gradient(circle, #000 8%, rgb(0 0 0 / 0.6) 30%, transparent 70%); mask: radial-gradient(circle, #000 8%, rgb(0 0 0 / 0.6) 30%, transparent 70%); filter: blur(6px); transform: rotateX(60deg); animation: spin 60s linear infinite; }
+  .spiral::after { content: ""; position: absolute; inset: 44%; border-radius: 50%; background: #fff3d6; box-shadow: 0 0 40px 20px #ffcf8a; }
+  .planet { position: absolute; border-radius: 50%; animation: float 18s ease-in-out infinite alternate; }
+  .p1 { width: 12vmin; height: 12vmin; left: 52vw; top: 66vh; background: radial-gradient(circle at 30% 30%, #ffd2a8, #c2569b 55%, #2a0c3e 100%); box-shadow: 0 0 60px rgb(255 120 200 / 0.35); }
+  .p2 { width: 7vmin; height: 7vmin; left: 44vw; top: 12vh; background: radial-gradient(circle at 30% 30%, #d9f2ff, #4a7bd6 60%, #0c1433 100%); animation-duration: 24s; }
+  .p3 { width: 26vmin; height: 26vmin; right: -6vmin; bottom: -8vmin; background: radial-gradient(circle at 35% 30%, #b8a2ff, #4b2c9e 55%, #12062b 100%); box-shadow: 0 0 80px rgb(150 110 255 / 0.4); }
+  @keyframes float { from { transform: translateY(0); } to { transform: translateY(-3vh); } }
+  @keyframes spin { to { rotate: 360deg; } }
+  @keyframes twinkle { from { opacity: 0.4; } to { opacity: 1; } }
+  .look-btn { background: rgb(255 255 255 / 0.08) !important; color: #fff !important; border: 1px solid rgb(255 255 255 / 0.3) !important; backdrop-filter: blur(10px); }
+  html[data-look="sky"] .grid { background: rgb(220 180 255 / 0.18); border-color: rgb(220 180 255 / 0.25); border-radius: 26px; }
+  html[data-look="sky"] .cell { background: rgb(30 12 60 / 0.55); backdrop-filter: blur(10px); }
+  html[data-look="earth"] .cell { background: rgb(4 14 26 / 0.75); }
+  #flight { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 50; pointer-events: none; display: none; }
+  .motto { text-align: center; letter-spacing: 0.25em; text-transform: uppercase; font-size: 0.85rem; opacity: 0.8; }
+  .poster { margin: 2rem 0 1rem; border-radius: 24px; overflow: hidden; border: 1px solid var(--line); }
   .poster img { display: block; width: 100%; height: auto; }
-  .world { position: fixed; inset: 0; z-index: -1; display: grid; grid-template-columns: 1fr 1fr; }
-  .world-half { overflow: hidden; background-size: auto, cover; background-repeat: no-repeat; background-position: center, center top; filter: saturate(1.15); }
-  .world-multi { background-image: linear-gradient(90deg, transparent 70%, rgb(5 4 12 / 0.9)), url(/showcase/multiverse.jpg); animation: drift 30s ease-in-out infinite alternate; }
-  .world-earth { background-image: linear-gradient(270deg, transparent 70%, rgb(5 4 12 / 0.9)), url(/showcase/earth.jpg); animation: drift 34s ease-in-out infinite alternate-reverse; }
-  .world::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(5 4 12 / 0.2) 0%, rgb(5 4 12 / 0.55) 55%, #05040c 100%); }
-  .world-stars { position: absolute; inset: 0; z-index: 1; background-image: radial-gradient(1.5px 1.5px at 20% 30%, #fff, transparent), radial-gradient(1px 1px at 70% 20%, #cfe3ff, transparent), radial-gradient(1.5px 1.5px at 40% 70%, #e3d4ff, transparent), radial-gradient(1px 1px at 85% 60%, #fff, transparent), radial-gradient(1px 1px at 55% 45%, #fff, transparent); background-size: 300px 300px; animation: twinkle 6s ease-in-out infinite alternate; opacity: 0.7; }
-  @keyframes drift { from { background-size: auto, 105%; background-position: center, 50% 0%; } to { background-size: auto, 118%; background-position: center, 50% 12%; } }
-  @keyframes twinkle { from { opacity: 0.35; } to { opacity: 0.85; } }
-  .world-hero { min-height: 80vh; display: grid; grid-template-columns: 1fr 1fr; align-content: end; gap: 2rem; padding-bottom: 3rem; }
-  .world-col h2 { font-size: clamp(2rem, 4.5vw, 3.6rem); margin: 0.4rem 0; text-shadow: 0 4px 30px rgb(0 0 0 / 0.7); }
-  .world-col p { color: #e6e2f5; text-shadow: 0 2px 12px rgb(0 0 0 / 0.8); }
-  .world-col:last-of-type { text-align: end; }
-  .world-motto { grid-column: 1 / -1; text-align: center; letter-spacing: 0.2em; text-transform: uppercase; font-size: 0.85rem; color: #cfd8ff; }
-  @media (max-width: 760px) { .world, .world-hero { grid-template-columns: 1fr; } .world-earth { display: none; } .world-col:last-of-type { text-align: start; } }
-  @media (prefers-reduced-motion: reduce) { .world-half, .world-stars { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .nebula, .stars, .spiral, .planet { animation: none; } }
 </style>
 </head>
 <body>
@@ -115,33 +135,26 @@
     </div>
   </nav>
 
-  <!-- Theme 1: the poster. -->
-  <figure class="poster look-poster">
-    <img src="/showcase/poster.jpg" alt="ARX Man Pro, product of multiple universes, and ARX, product of Earth. ARXProman: one ocean, many rivers." width="1280" height="853" fetchpriority="high" />
-  </figure>
-
-  <!-- Theme 2: the world of the poster. -->
-  <div class="world look-world" aria-hidden="true">
-    <div class="world-half world-multi"></div>
-    <div class="world-half world-earth"></div>
-    <div class="world-stars"></div>
+  <!-- Sky theme: the dream world of ARXProman. -->
+  <div class="sky" aria-hidden="true">
+    <div class="nebula n1"></div><div class="nebula n2"></div><div class="nebula n3"></div>
+    <div class="stars s1"></div><div class="stars s2"></div>
+    <div class="spiral"></div>
+    <div class="planet p1"></div><div class="planet p2"></div><div class="planet p3"></div>
   </div>
-  <header class="world-hero look-world">
-    <div class="world-col">
-      <p class="eyebrow">ARX Man Pro</p>
-      <h2>Product of multiple universes.</h2>
-      <p>Dream beyond. Explore further. Build forever.</p>
+  <canvas id="flight" aria-hidden="true"></canvas>
+  <header class="hero sky-only">
+    <p class="eyebrow">ARXProman — Product of multiple universes</p>
+    <h1>Dream beyond.<br />Explore further.<br /><em>Build forever.</em></h1>
+    <p class="lead">Above the Earth, ARX becomes ARXProman: the research side, where models, agents and new ideas take shape before they come down to the ground.</p>
+    <div class="actions">
+      <a class="btn btn-solid" href="#research">See the research</a>
+      <a class="btn" href="#team">Who we are</a>
     </div>
-    <div class="world-col">
-      <p class="eyebrow">ARX</p>
-      <h2>Product of Earth.</h2>
-      <p>Engineer. Innovate. Build a better world.</p>
-    </div>
-    <p class="world-motto">ARXProman · One ocean. Many rivers.</p>
   </header>
 
   <div class="cube3d" id="cube3d" aria-hidden="true"></div>
-  <header class="hero">
+  <header class="hero earth-only">
     <p class="eyebrow">01 — Introducing</p>
     <h1>The workspace<br />you run with <em>your hands.</em></h1>
     <p class="lead">ARX AI puts a live globe, 3D anatomy, engineering tools, a science lab and an AI agent on one screen. The camera reads your gestures and gaze, so you point, pinch and look instead of clicking.</p>
@@ -219,6 +232,8 @@
     <p class="eyebrow">06 — Team</p>
     <h2 class="reveal">Two programmers. No names.</h2>
     <p class="lead">ARX is built by two anonymous developers, <strong>arx</strong> and <strong>arxproman</strong>. The work speaks for them.</p>
+    <figure class="poster reveal"><img src="/showcase/poster.jpg" alt="ARX Man Pro, product of multiple universes, and ARX, product of Earth. ARXProman: one ocean, many rivers." width="1280" height="853" loading="lazy" /></figure>
+    <p class="motto">One ocean. Many rivers.</p>
   </section>
 
   <section id="join">
@@ -243,12 +258,41 @@
 
 <script>
   (function () {
-    var looks = ["poster", "world", "cube"], names = { poster: "Poster", world: "World", cube: "Cube" };
-    var btn = document.getElementById("lookBtn");
-    function set(l) { document.documentElement.dataset.look = l; btn.textContent = "Theme: " + names[l]; try { localStorage.setItem("arx-look", l); } catch (e) {} window.dispatchEvent(new Event("lookchange")); }
-    var saved = null; try { saved = localStorage.getItem("arx-look"); } catch (e) {}
-    set(looks.indexOf(saved) >= 0 ? saved : "poster");
-    btn.addEventListener("click", function () { set(looks[(looks.indexOf(document.documentElement.dataset.look) + 1) % looks.length]); });
+    var names = { earth: "ARX · Earth", sky: "ARXProman · Sky" };
+    var btn = document.getElementById("lookBtn"), cv = document.getElementById("flight");
+    var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function set(l) {
+      document.documentElement.dataset.look = l;
+      btn.textContent = names[l === "earth" ? "sky" : "earth"] + " →";
+      try { localStorage.setItem("arx-world", l); } catch (e) {}
+    }
+    // Fly between the worlds: star streaks speed up, a flash, then the other world.
+    function fly(to) {
+      if (still) { set(to); return; }
+      var ctx = cv.getContext("2d"), w = cv.width = innerWidth, h = cv.height = innerHeight, t0 = performance.now();
+      var up = to === "sky", stars = [];
+      for (var i = 0; i < 700; i++) stars.push({ x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, z: Math.random() });
+      cv.style.display = "block";
+      var swapped = false;
+      (function frame(now) {
+        var k = (now - t0) / 1400;
+        if (k >= 1) { cv.style.display = "none"; return; }
+        var speed = Math.sin(k * Math.PI) * 0.05 + 0.004;
+        ctx.fillStyle = "rgba(0,0,0," + (0.25 + Math.sin(k * Math.PI) * 0.5) + ")"; ctx.fillRect(0, 0, w, h);
+        var cx = w / 2, cy = h / 2, f = Math.max(w, h) / 2;
+        ctx.strokeStyle = up ? "rgba(230,190,255,0.9)" : "rgba(150,230,255,0.9)";
+        for (var j = 0; j < stars.length; j++) {
+          var s = stars[j], pz = s.z; s.z -= speed; if (s.z < 0.02) { s.z = 1; continue; }
+          ctx.lineWidth = (1 - s.z) * 2; ctx.beginPath(); ctx.moveTo(cx + s.x / pz * f, cy + s.y / pz * f); ctx.lineTo(cx + s.x / s.z * f, cy + s.y / s.z * f); ctx.stroke();
+        }
+        if (k > 0.45 && !swapped) { swapped = true; set(to); scrollTo(0, 0); }
+        if (k > 0.42 && k < 0.55) { ctx.fillStyle = "rgba(255,255,255," + (1 - Math.abs(k - 0.48) * 12) + ")"; ctx.fillRect(0, 0, w, h); }
+        requestAnimationFrame(frame);
+      })(t0);
+    }
+    var saved = null; try { saved = localStorage.getItem("arx-world"); } catch (e) {}
+    set(saved === "sky" ? "sky" : "earth");
+    btn.addEventListener("click", function () { fly(document.documentElement.dataset.look === "earth" ? "sky" : "earth"); });
   })();
 </script>
 <script src="/showcase/three.min.js"></script>
