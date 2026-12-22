@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ARX AI: a workspace you run with your hands</title>
+<meta name="description" content="ARX AI is an AI workspace and coding app. The camera reads gestures and gaze, and one screen holds a live globe, 3D anatomy, engineering tools, a science lab and an agent." />
+<meta name="theme-color" content="#000000" />
+<meta property="og:title" content="ARX AI" />
+<meta property="og:description" content="An AI workspace you run with your hands." />
+<meta property="og:image" content="/showcase/eye.webp" />
+<link rel="icon" href="/favicon.ico" />
+<style>
+  :root { --bg:#000; --fg:#f4f4f4; --soft:#bdbdbd; --dim:#7d7d7d; --line:rgb(255 255 255 / .13); --glow:#43d9cf; --warm:#f5b94c;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; --mono: ui-monospace, "SF Mono", Menlo, monospace; }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); color: var(--fg); font-family: var(--sans); scroll-behavior: smooth; }
+  body { margin: 0; line-height: 1.6; overflow-x: clip; }
+  a { color: inherit; }
+  .sky { position: fixed; inset: 0; z-index: -1; background:
+    radial-gradient(60% 45% at 50% 0%, rgb(67 217 207 / .09), transparent 70%),
+    radial-gradient(40% 35% at 90% 70%, rgb(245 185 76 / .05), transparent 70%), #000; }
+  .stars { position: fixed; inset: 0; z-index: -1; opacity: .5; background-image:
+    radial-gradient(1px 1px at 12% 22%, #fff, transparent), radial-gradient(1px 1px at 68% 14%, #fff, transparent),
+    radial-gradient(1px 1px at 82% 58%, #fff, transparent), radial-gradient(1px 1px at 34% 76%, #fff, transparent),
+    radial-gradient(1px 1px at 52% 42%, #fff, transparent), radial-gradient(1px 1px at 22% 92%, #fff, transparent),
+    radial-gradient(1px 1px at 92% 88%, #fff, transparent), radial-gradient(1px 1px at 6% 52%, #fff, transparent);
+    background-size: 640px 640px; }
+  .wrap { width: min(1240px, 100% - 2 * clamp(1rem, 4vw, 3rem)); margin-inline: auto; }
+  nav { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 1.1rem 0;
+    background: linear-gradient(#000 40%, transparent); }
+  .brand { font-weight: 800; letter-spacing: .02em; font-size: 1.2rem; text-decoration: none; }
+  .brand span { color: var(--glow); }
+  .btn { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.9rem; padding: 0 1.3rem; border-radius: 999px;
+    border: 1px solid var(--line); text-decoration: none; font-weight: 600; transition: transform .25s, background .25s; }
+  .btn:hover { transform: translateY(-2px); background: rgb(255 255 255 / .06); }
+  .btn-solid { background: var(--fg); color: #000; border-color: transparent; }
+  .btn-solid:hover { background: #fff; }
+  .eyebrow { font-family: var(--mono); font-size: .78rem; letter-spacing: .32em; text-transform: uppercase; color: var(--dim); margin: 0 0 1rem; }
+  .hero { padding: clamp(4rem, 12vw, 9rem) 0 clamp(3rem, 8vw, 6rem); }
+  h1 { margin: 0; font-size: clamp(3.2rem, 10vw, 8.5rem); line-height: .92; letter-spacing: -.045em; font-weight: 850; }
+  h1 em { font-style: italic; font-weight: 300; color: var(--soft); }
+  .lead { max-width: 40rem; margin: 1.8rem 0 2.2rem; font-size: clamp(1.08rem, 1.5vw, 1.3rem); color: var(--soft); }
+  .actions { display: flex; flex-wrap: wrap; gap: .8rem; }
+  .hero-shot { margin-top: clamp(3rem, 7vw, 5rem); border: 1px solid var(--line); border-radius: 22px; overflow: hidden;
+    box-shadow: 0 0 0 1px rgb(67 217 207 / .08), 0 40px 120px rgb(67 217 207 / .12); }
+  .hero-shot img { display: block; width: 100%; height: auto; }
+  section { padding: clamp(4rem, 10vw, 8rem) 0; border-top: 1px solid var(--line); }
+  h2 { margin: 0; font-size: clamp(2.2rem, 5.5vw, 4.6rem); line-height: 1; letter-spacing: -.035em; font-weight: 800; }
+  .split { display: grid; gap: 2.5rem; align-items: center; }
+  @media (min-width: 900px) { .split { grid-template-columns: 1fr 1.25fr; gap: 4rem; } .split.flip > :first-child { order: 2; } }
+  .split p { color: var(--soft); max-width: 32rem; margin: 1.2rem 0 0; }
+  .frame { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: #050505; }
+  .frame img { display: block; width: 100%; height: auto; transition: transform .6s cubic-bezier(.22,1,.36,1); }
+  .frame:hover img { transform: scale(1.02); }
+  .grid { display: grid; gap: 1px; margin-top: 3rem; background: var(--line); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+  @media (min-width: 760px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  .cell { background: #000; padding: 1.8rem; }
+  .cell b { display: block; font-size: 1.1rem; margin-bottom: .4rem; }
+  .cell p { margin: 0; color: var(--soft); font-size: .97rem; }
+  .num { font-family: var(--mono); color: var(--glow); font-size: .8rem; letter-spacing: .2em; display: block; margin-bottom: 1rem; }
+  .cta { text-align: center; }
+  .cta p { color: var(--soft); max-width: 34rem; margin: 1.2rem auto 2rem; }
+  .cta .actions { justify-content: center; }
+  footer { padding: 2.5rem 0 3rem; color: var(--dim); font-size: .9rem; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<div class="stars" aria-hidden="true"></div>
+
+<div class="wrap">
+  <nav>
+    <a class="brand" href="/">ARX<span>.</span>AI</a>
+    <a class="btn btn-solid" href="/?app=1">Open ARX</a>
+  </nav>
+
+  <header class="hero">
+    <p class="eyebrow">01 — Introducing</p>
+    <h1>The workspace<br />you run with <em>your hands.</em></h1>
+    <p class="lead">ARX AI puts a live globe, 3D anatomy, engineering tools, a science lab and an AI agent on one screen. The camera reads your gestures and gaze, so you point, pinch and look instead of clicking.</p>
+    <div class="actions">
+      <a class="btn btn-solid" href="/?app=1">Open ARX in the browser</a>
+      <a class="btn" href="#modules">See what it does</a>
+    </div>
+    <div class="hero-shot reveal"><img src="/showcase/eye.webp" alt="ARX live globe with flights, earthquakes and natural events" width="1440" height="900" fetchpriority="high" /></div>
+  </header>
+
+  <section id="modules">
+    <p class="eyebrow">02 — Modules</p>
+    <div class="split reveal">
+      <div><h2>The whole world, live.</h2><p>A 3D globe that shows flights in the air, recent earthquakes and natural events as they happen. Turn it with your hand and zoom by pinching.</p></div>
+      <div class="frame"><img src="/showcase/eye.webp" alt="Live globe" width="1440" height="900" loading="lazy" /></div>
+    </div>
+  </section>
+  <section>
+    <div class="split flip reveal">
+      <div><h2>Anatomy in 3D.</h2><p>A glass body you can turn, open and explore, from the skeleton to the organs. Ask for a region by voice and ARX takes you there.</p></div>
+      <div class="frame"><img src="/showcase/xray.webp" alt="3D anatomy" width="1440" height="900" loading="lazy" /></div>
+    </div>
+  </section>
+  <section>
+    <div class="split reveal">
+      <div><h2>Blueprints that move.</h2><p>Engineering views for machines and structures, with parts you can pull apart and measure.</p></div>
+      <div class="frame"><img src="/showcase/eng.webp" alt="Engineering blueprints" width="1440" height="900" loading="lazy" /></div>
+    </div>
+  </section>
+  <section>
+    <div class="split flip reveal">
+      <div><h2>A lab on the desk.</h2><p>Science boards for physics and chemistry, and a drawing board that turns your sketches into 3D models.</p></div>
+      <div class="frame"><img src="/showcase/science.webp" alt="Science lab" width="1440" height="900" loading="lazy" /></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">03 — Built in</p>
+    <h2 class="reveal">One product, two parts.</h2>
+    <div class="grid reveal">
+      <div class="cell"><span class="num">01</span><b>Hands and gaze</b><p>Gesture and face tracking run in the browser. The video never leaves your computer.</p></div>
+      <div class="cell"><span class="num">02</span><b>An agent that asks first</b><p>The assistant can act for you, and anything that changes your system waits for your approval.</p></div>
+      <div class="cell"><span class="num">03</span><b>A coding app</b><p>The desktop app runs coding agents on your projects, with the ARX screens built in.</p></div>
+      <div class="cell"><span class="num">04</span><b>Windows, macOS, Linux</b><p>One installer per system, with the screens and plugins included.</p></div>
+      <div class="cell"><span class="num">05</span><b>Your models</b><p>Use cloud models or the ones on your own machine. Simple tasks can go to cheaper models.</p></div>
+      <div class="cell"><span class="num">06</span><b>Plugins</b><p>New tools install in one step and show up in the same workspace.</p></div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <p class="eyebrow">04 — Try it</p>
+    <h2 class="reveal">Open it and raise a hand.</h2>
+    <p>The web version runs the screens. Voice and the agent need the desktop app.</p>
+    <div class="actions"><a class="btn btn-solid" href="/?app=1">Open ARX</a></div>
+  </section>
+
+  <footer><span>ARX AI</span><span>Camera data stays on your device.</span></footer>
+</div>
+
+<script>
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+</script>
+</body>
+</html>
