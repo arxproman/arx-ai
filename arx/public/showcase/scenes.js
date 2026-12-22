@@ -526,7 +526,7 @@
     if (still) { time = 6; draw(performance.now()); setTimeout(() => draw(performance.now()), 900); }
   }
 
-  window.MaddixScenes = {
+  window.ArxScenes = {
     init(host, opts) {
       if (!window.THREE || !host || renderer) return;
       low = !!opts.low; still = !!opts.still;

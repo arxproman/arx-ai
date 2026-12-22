@@ -1,314 +1,281 @@
 <!doctype html>
 <html lang="en" data-look="earth">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>ARX AI: a workspace you run with your hands</title>
-<meta name="description" content="ARX AI is an AI workspace and coding app. The camera reads gestures and gaze, and one screen holds a live globe, 3D anatomy, engineering tools, a science lab and an agent." />
-<meta name="theme-color" content="#000000" />
-<meta property="og:title" content="ARX AI" />
-<meta property="og:description" content="An AI workspace you run with your hands." />
-<meta property="og:image" content="/showcase/eye.webp" />
-<link rel="icon" href="/favicon.ico" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARX — Intelligence Operating System</title>
+<meta name="description" content="ARX is an independent Intelligence Operating System, built by two anonymous programmers: arx and arxproman.">
+<meta property="og:title" content="ARX — Intelligence Operating System">
+<meta property="og:image" content="/showcase/poster.jpg">
 <style>
-  :root { --bg:#000; --fg:#f4f4f4; --soft:#bdbdbd; --dim:#7d7d7d; --line:rgb(255 255 255 / .13); --glow:#43d9cf; --warm:#f5b94c;
-    --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; --mono: ui-monospace, "SF Mono", Menlo, monospace; }
-  * { box-sizing: border-box; }
-  html { background: var(--bg); color: var(--fg); font-family: var(--sans); scroll-behavior: smooth; }
-  body { margin: 0; line-height: 1.6; overflow-x: clip; }
-  a { color: inherit; }
-  .sky { position: fixed; inset: 0; z-index: -1; background:
-    radial-gradient(60% 45% at 50% 0%, rgb(67 217 207 / .09), transparent 70%),
-    radial-gradient(40% 35% at 90% 70%, rgb(245 185 76 / .05), transparent 70%), #000; }
-  .stars { position: fixed; inset: 0; z-index: -1; opacity: .5; background-image:
-    radial-gradient(1px 1px at 12% 22%, #fff, transparent), radial-gradient(1px 1px at 68% 14%, #fff, transparent),
-    radial-gradient(1px 1px at 82% 58%, #fff, transparent), radial-gradient(1px 1px at 34% 76%, #fff, transparent),
-    radial-gradient(1px 1px at 52% 42%, #fff, transparent), radial-gradient(1px 1px at 22% 92%, #fff, transparent),
-    radial-gradient(1px 1px at 92% 88%, #fff, transparent), radial-gradient(1px 1px at 6% 52%, #fff, transparent);
-    background-size: 640px 640px; }
-  .wrap { width: min(1240px, 100% - 2 * clamp(1rem, 4vw, 3rem)); margin-inline: auto; }
-  nav { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 1.1rem 0;
-    background: linear-gradient(#000 40%, transparent); }
-  .brand { font-weight: 800; letter-spacing: .02em; font-size: 1.2rem; text-decoration: none; }
-  .brand span { color: var(--glow); }
-  .btn { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.9rem; padding: 0 1.3rem; border-radius: 999px;
-    border: 1px solid var(--line); text-decoration: none; font-weight: 600; transition: transform .25s, background .25s; }
-  .btn:hover { transform: translateY(-2px); background: rgb(255 255 255 / .06); }
-  .btn-solid { background: var(--fg); color: #000; border-color: transparent; }
-  .btn-solid:hover { background: #fff; }
-  .eyebrow { font-family: var(--mono); font-size: .78rem; letter-spacing: .32em; text-transform: uppercase; color: var(--dim); margin: 0 0 1rem; }
-  .hero { padding: clamp(4rem, 12vw, 9rem) 0 clamp(3rem, 8vw, 6rem); }
-  h1 { margin: 0; font-size: clamp(3.2rem, 10vw, 8.5rem); line-height: .92; letter-spacing: -.045em; font-weight: 850; }
-  h1 em { font-style: italic; font-weight: 300; color: var(--soft); }
-  .lead { max-width: 40rem; margin: 1.8rem 0 2.2rem; font-size: clamp(1.08rem, 1.5vw, 1.3rem); color: var(--soft); }
-  .actions { display: flex; flex-wrap: wrap; gap: .8rem; }
-  .hero-shot { margin-top: clamp(3rem, 7vw, 5rem); border: 1px solid var(--line); border-radius: 22px; overflow: hidden;
-    box-shadow: 0 0 0 1px rgb(67 217 207 / .08), 0 40px 120px rgb(67 217 207 / .12); }
-  .hero-shot img { display: block; width: 100%; height: auto; }
-  section { padding: clamp(4rem, 10vw, 8rem) 0; border-top: 1px solid var(--line); }
-  h2 { margin: 0; font-size: clamp(2.2rem, 5.5vw, 4.6rem); line-height: 1; letter-spacing: -.035em; font-weight: 800; }
-  .split { display: grid; gap: 2.5rem; align-items: center; }
-  @media (min-width: 900px) { .split { grid-template-columns: 1fr 1.25fr; gap: 4rem; } .split.flip > :first-child { order: 2; } }
-  .split p { color: var(--soft); max-width: 32rem; margin: 1.2rem 0 0; }
-  .frame { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: #050505; }
-  .frame img { display: block; width: 100%; height: auto; transition: transform .6s cubic-bezier(.22,1,.36,1); }
-  .frame:hover img { transform: scale(1.02); }
-  .grid { display: grid; gap: 1px; margin-top: 3rem; background: var(--line); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
-  @media (min-width: 760px) { .grid { grid-template-columns: repeat(3, 1fr); } }
-  .cell { background: #000; padding: 1.8rem; }
-  .cell b { display: block; font-size: 1.1rem; margin-bottom: .4rem; }
-  .cell p { margin: 0; color: var(--soft); font-size: .97rem; }
-  .num { font-family: var(--mono); color: var(--glow); font-size: .8rem; letter-spacing: .2em; display: block; margin-bottom: 1rem; }
-  .cta { text-align: center; }
-  .cta p { color: var(--soft); max-width: 34rem; margin: 1.2rem auto 2rem; }
-  .cta .actions { justify-content: center; }
-  footer { padding: 2.5rem 0 3rem; color: var(--dim); font-size: .9rem; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
-  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1); }
-  .reveal.in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
-  /* 3D block cube behind the page, on dark purple. */
-  body { background: transparent !important; }
-  .cube3d { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
-  .cube3d::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(0 0 0 / 0.7) 0%, rgb(0 0 0 / 0.15) 55%, transparent 100%); }
-  .cube3d canvas { width: 100% !important; height: 100% !important; }
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-top: 2.5rem; }
-  .card { padding: 1.6rem; border: 1px solid var(--line); border-radius: 18px; background: rgb(10 8 22 / 0.6); backdrop-filter: blur(12px); }
-  .card .num { font-family: ui-monospace, monospace; font-size: 0.8rem; letter-spacing: 0.2em; color: #8b7cf6; }
-  .card h3 { margin: 0.8rem 0 0.5rem; font-size: 1.2rem; }
-  .card p { margin: 0; color: #b9b4cc; line-height: 1.6; }
-  nav { background: rgb(0 0 0 / 0.55); backdrop-filter: blur(18px); box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.55); clip-path: inset(0 -100vmax); }
-  .nav-right { display: flex; gap: 0.6rem; align-items: center; }
-  .look-btn { cursor: pointer; font: inherit; }
-  /* Two worlds: earth = 3D technology, sky = space fantasy. */
-  html[data-look="earth"] .sky-only, html[data-look="sky"] .earth-only { display: none; }
-  html[data-look="sky"] .cube3d { opacity: 0 !important; }
-  .cube3d { transition: opacity 0.8s; }
-  html[data-look="earth"] { background: radial-gradient(80% 60% at 60% 25%, #0f2a4a 0%, #07101f 60%, #000 100%) fixed #000; }
-  html[data-look="earth"] .eyebrow { color: #46d8e6; }
-  html[data-look="earth"] .card { border-radius: 6px; background: rgb(4 14 26 / 0.7); }
-  html[data-look="earth"] .card .num { color: #46d8e6; }
-  html[data-look="sky"] { background: #090418; }
-  html[data-look="sky"] .eyebrow { color: #e6b8ff; letter-spacing: 0.25em; }
-  html[data-look="sky"] h1 em, html[data-look="sky"] h2 { text-shadow: 0 0 30px rgb(200 140 255 / 0.55); }
-  html[data-look="sky"] .card { border-radius: 26px; background: rgb(40 16 80 / 0.38); border-color: rgb(220 180 255 / 0.25); }
-  html[data-look="sky"] .card .num { color: #ffc7f2; }
-  html[data-look="sky"] .btn-solid { background: linear-gradient(120deg, #f3d9ff, #b9d4ff); }
-  .sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; opacity: 0; transition: opacity 0.8s; pointer-events: none; }
-  html[data-look="sky"] .sky { opacity: 1; }
-  .nebula { position: absolute; border-radius: 50%; filter: blur(70px); mix-blend-mode: screen; animation: float 22s ease-in-out infinite alternate; }
-  .n1 { width: 60vw; height: 50vw; left: -10vw; top: -10vw; background: radial-gradient(circle, #7b2ff7 0%, transparent 65%); }
-  .n2 { width: 55vw; height: 45vw; right: -12vw; top: 10vh; background: radial-gradient(circle, #ff4fd8 0%, transparent 65%); opacity: 0.6; animation-duration: 28s; }
-  .n3 { width: 70vw; height: 40vw; left: 15vw; bottom: -15vw; background: radial-gradient(circle, #2f7bff 0%, transparent 65%); opacity: 0.7; animation-duration: 34s; }
-  .stars { position: absolute; inset: -50%; background-repeat: repeat; }
-  .s1 { background-image: radial-gradient(1.4px 1.4px at 10% 20%, #fff, transparent), radial-gradient(1px 1px at 60% 70%, #fff, transparent), radial-gradient(1.6px 1.6px at 80% 10%, #ffe9ff, transparent), radial-gradient(1px 1px at 30% 80%, #dfe9ff, transparent); background-size: 260px 260px; animation: twinkle 5s ease-in-out infinite alternate, spin 400s linear infinite; }
-  .s2 { background-image: radial-gradient(2px 2px at 40% 40%, #fff, transparent), radial-gradient(1.2px 1.2px at 90% 60%, #fff, transparent); background-size: 420px 420px; animation: twinkle 7s ease-in-out infinite alternate-reverse, spin 600s linear infinite reverse; }
-  .spiral { position: absolute; width: 46vmin; height: 46vmin; right: 8vw; top: 14vh; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0 10%, rgb(255 200 140 / 0.8) 14%, transparent 22% 45%, rgb(200 150 255 / 0.7) 50%, transparent 58% 80%, rgb(140 190 255 / 0.6) 86%, transparent 92%); -webkit-mask: radial-gradient(circle, #000 8%, rgb(0 0 0 / 0.6) 30%, transparent 70%); mask: radial-gradient(circle, #000 8%, rgb(0 0 0 / 0.6) 30%, transparent 70%); filter: blur(6px); transform: rotateX(60deg); animation: spin 60s linear infinite; }
-  .spiral::after { content: ""; position: absolute; inset: 44%; border-radius: 50%; background: #fff3d6; box-shadow: 0 0 40px 20px #ffcf8a; }
-  .planet { position: absolute; border-radius: 50%; animation: float 18s ease-in-out infinite alternate; }
-  .p1 { width: 12vmin; height: 12vmin; left: 52vw; top: 66vh; background: radial-gradient(circle at 30% 30%, #ffd2a8, #c2569b 55%, #2a0c3e 100%); box-shadow: 0 0 60px rgb(255 120 200 / 0.35); }
-  .p2 { width: 7vmin; height: 7vmin; left: 44vw; top: 12vh; background: radial-gradient(circle at 30% 30%, #d9f2ff, #4a7bd6 60%, #0c1433 100%); animation-duration: 24s; }
-  .p3 { width: 26vmin; height: 26vmin; right: -6vmin; bottom: -8vmin; background: radial-gradient(circle at 35% 30%, #b8a2ff, #4b2c9e 55%, #12062b 100%); box-shadow: 0 0 80px rgb(150 110 255 / 0.4); }
-  @keyframes float { from { transform: translateY(0); } to { transform: translateY(-3vh); } }
-  @keyframes spin { to { rotate: 360deg; } }
-  @keyframes twinkle { from { opacity: 0.4; } to { opacity: 1; } }
-  .look-btn { background: rgb(255 255 255 / 0.08) !important; color: #fff !important; border: 1px solid rgb(255 255 255 / 0.3) !important; backdrop-filter: blur(10px); }
-  html[data-look="sky"] .grid { background: rgb(220 180 255 / 0.18); border-color: rgb(220 180 255 / 0.25); border-radius: 26px; }
-  html[data-look="sky"] .cell { background: rgb(30 12 60 / 0.55); backdrop-filter: blur(10px); }
-  html[data-look="earth"] .cell { background: rgb(4 14 26 / 0.75); }
-  #flight { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 50; pointer-events: none; display: none; }
-  .motto { text-align: center; letter-spacing: 0.25em; text-transform: uppercase; font-size: 0.85rem; opacity: 0.8; }
-  .poster { margin: 2rem 0 1rem; border-radius: 24px; overflow: hidden; border: 1px solid var(--line); }
-  .poster img { display: block; width: 100%; height: auto; }
-  @media (prefers-reduced-motion: reduce) { .nebula, .stars, .spiral, .planet { animation: none; } }
+:root{--ink:#eef4ff;--dim:#93a3c0;--a:#4fd8ff;--b:#7b5cff;--bg:#03060d;--glass:rgba(10,16,30,.55);--line:rgba(140,180,255,.16)}
+html[data-look="sky"]{--a:#ffb86b;--b:#b07cff;--bg:#0a0518;--glass:rgba(24,12,44,.5);--line:rgba(255,190,140,.18)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--ink);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;scroll-behavior:smooth;transition:background 1s}
+body{background:transparent;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--a);color:#000}
+.world{position:fixed;inset:0;z-index:0;pointer-events:none;transition:opacity 1.2s}
+html[data-look="earth"] .sky,html[data-look="sky"] .earth{opacity:0}
+.earth .photo{position:absolute;inset:0;background:url(/showcase/human.jpg) center/cover;opacity:.16;filter:saturate(1.3) hue-rotate(-10deg);animation:kb 40s ease-in-out infinite alternate}
+.earth .grid{position:absolute;inset:-50% -50% 0;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/60px 60px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/60px 60px;transform:perspective(600px) rotateX(70deg) translateY(30%);animation:gridrun 6s linear infinite;-webkit-mask:linear-gradient(transparent,#000 60%);mask:linear-gradient(transparent,#000 60%)}
+.earth .glow{position:absolute;inset:0;background:radial-gradient(60% 50% at 70% 40%,rgba(79,216,255,.18),transparent 70%),radial-gradient(50% 40% at 20% 80%,rgba(123,92,255,.16),transparent 70%)}
+#cube3d{position:absolute;inset:0}
+.sky .l{position:absolute;inset:-6%;background-position:center;background-size:cover}
+.sky .poster{background-image:url(/showcase/poster.jpg);animation:kb 34s ease-in-out infinite alternate;opacity:.55}
+.sky .realm{background-image:url(/showcase/realm.jpg);mix-blend-mode:screen;opacity:.35;animation:drift 50s ease-in-out infinite alternate}
+.sky .neb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:float 18s ease-in-out infinite alternate}
+.n1{width:50vw;height:50vw;left:-10vw;top:-10vw;background:#7a3cff}.n2{width:40vw;height:40vw;right:-8vw;top:20vh;background:#ff7a59;animation-delay:-6s}.n3{width:45vw;height:45vw;left:30vw;bottom:-20vw;background:#2e6bff;animation-delay:-11s}
+.sky .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,5,24,.2),rgba(10,5,24,.75) 70%,#0a0518)}
+#stars{position:absolute;inset:0}
+@keyframes kb{from{transform:scale(1.05) translate(0,0)}to{transform:scale(1.18) translate(-2%,-3%)}}
+@keyframes drift{from{transform:translate(-3%,2%) scale(1.1)}to{transform:translate(3%,-2%) scale(1.2)}}
+@keyframes float{to{transform:translate(6vw,4vh) scale(1.15)}}
+@keyframes gridrun{to{background-position:0 60px,0 0}}
+#boot{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;transition:opacity .8s,visibility .8s}
+#boot.off{opacity:0;visibility:hidden}
+#boot b{font-size:clamp(64px,14vw,180px);letter-spacing:.2em;font-weight:800;background:linear-gradient(90deg,#4fd8ff,#b07cff,#ffb86b);-webkit-background-clip:text;background-clip:text;color:transparent;animation:glitch 1.2s steps(2) infinite}
+#boot i{display:block;font:500 13px/1 ui-monospace,monospace;letter-spacing:.4em;color:#9ab;text-align:center;margin-top:14px;font-style:normal;min-height:1em}
+@keyframes glitch{50%{text-shadow:3px 0 #f0f,-3px 0 #0ff;transform:skewX(-4deg)}}
+#cursor{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,color-mix(in srgb,var(--a) 22%,transparent),transparent 65%);transform:translate(-50%,-50%);left:-500px}
+#flight{position:fixed;inset:0;z-index:90;pointer-events:none}
+.page{position:relative;z-index:2}
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:6px;align-items:center;padding:8px 10px 8px 18px;border:1px solid var(--line);border-radius:99px;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);max-width:calc(100% - 20px)}
+nav .logo{font-weight:800;letter-spacing:.25em;margin-right:8px}
+nav a.l{font-size:13px;color:var(--dim);padding:6px 10px;border-radius:99px}
+nav a.l:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+.look{font:600 12px/1 ui-monospace,monospace;letter-spacing:.08em;padding:10px 14px;border-radius:99px;border:0;cursor:pointer;color:#000;background:linear-gradient(90deg,var(--a),var(--b));box-shadow:0 0 24px color-mix(in srgb,var(--a) 50%,transparent);white-space:nowrap}
+@media(max-width:760px){nav a.l{display:none}}
+section{max-width:1180px;margin:0 auto;padding:120px 24px}
+.eyebrow{font:600 12px/1 ui-monospace,monospace;letter-spacing:.35em;color:var(--a);text-transform:uppercase;margin-bottom:18px}
+h1{font-size:clamp(46px,8.4vw,120px);line-height:.95;letter-spacing:-.03em;font-weight:800}
+h2{font-size:clamp(34px,5.4vw,72px);line-height:1;letter-spacing:-.025em;font-weight:800;margin-bottom:22px}
+.grad{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,1.6vw,21px);color:var(--dim);max-width:640px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:99px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(10px);font:600 15px/1 inherit;color:var(--ink);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 40px color-mix(in srgb,var(--a) 35%,transparent)}
+.btn.solid{background:#fff;color:#000;border-color:#fff}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:140px;position:relative}
+.hero .w{display:none}
+html[data-look="earth"] .hero .earth-t,html[data-look="sky"] .hero .sky-t{display:block;animation:rise 1s both}
+.tag{display:inline-flex;gap:8px;align-items:center;font:500 12px/1 ui-monospace,monospace;padding:8px 12px;border:1px solid var(--line);border-radius:99px;background:var(--glass);margin-bottom:26px;color:var(--dim)}
+.tag:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--a);box-shadow:0 0 12px var(--a);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.3}}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+.type{font:500 clamp(15px,1.4vw,18px)/1.5 ui-monospace,monospace;color:var(--a);margin-top:26px;min-height:1.5em}
+.type:after{content:"▍";animation:pulse 1s infinite}
+.scroll{position:absolute;bottom:26px;left:24px;font:11px ui-monospace,monospace;letter-spacing:.3em;color:var(--dim)}
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:var(--glass);padding:18px 0;white-space:nowrap;position:relative;z-index:2}
+.marquee div{display:inline-block;animation:mq 50s linear infinite;font-weight:700;font-size:22px;letter-spacing:.04em}
+.marquee span{margin:0 26px;color:var(--dim)}.marquee span:nth-child(odd){color:var(--ink)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.manifest p:not(.eyebrow){font-size:clamp(28px,4.2vw,58px);font-weight:800;line-height:1.08;letter-spacing:-.02em;color:rgba(255,255,255,.12);transition:color .6s}
+.manifest p.in{color:var(--ink)}
+.manifest p.in em{font-style:normal;color:var(--a)}
+.manifest em{font-style:normal}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.chip{font:600 14px/1 ui-monospace,monospace;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--glass);backdrop-filter:blur(8px);position:relative;overflow:hidden;cursor:default;transition:border-color .3s,transform .3s}
+.chip:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,color-mix(in srgb,var(--a) 30%,transparent),transparent 70%);transform:translateX(-100%);transition:transform .7s}
+.chip:hover{border-color:var(--a);transform:translateY(-3px)}.chip:hover:after{transform:translateX(100%)}
+.chip small{color:var(--a);margin-right:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:34px}
+.card{padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--glass);backdrop-filter:blur(10px);transition:transform .3s,border-color .3s}
+.card:hover{border-color:var(--a)}
+.card b{display:block;font-size:20px;margin-top:6px}
+.card span{font:11px ui-monospace,monospace;letter-spacing:.2em;color:var(--a)}
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.frame{border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 90px rgba(0,0,0,.5),0 0 60px color-mix(in srgb,var(--a) 20%,transparent);position:relative}
+.frame img{display:block;width:100%;transition:transform 6s}
+.frame:hover img{transform:scale(1.08)}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.fields div{padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--glass)}
+.fields b{font-size:28px;display:block}.fields small{color:var(--dim)}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+.who{padding:30px;border-radius:20px;border:1px solid var(--line);background:var(--glass);text-align:center}
+.who .av{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-size:34px;font-weight:800;color:#000}
+.who:first-child .av{background:linear-gradient(135deg,#4fd8ff,#7b5cff)}.who:last-child .av{background:linear-gradient(135deg,#ffb86b,#b07cff)}
+.who b{font:700 22px ui-monospace,monospace}.who p{color:var(--dim);font-size:14px}
+.motto{text-align:center;font-size:clamp(22px,3vw,36px);font-weight:700;margin-top:40px}
+.join{text-align:center;border:1px solid var(--line);border-radius:30px;background:var(--glass);backdrop-filter:blur(14px);padding:80px 24px;position:relative;overflow:hidden}
+.join:before{content:"";position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent,var(--a),transparent 30%);animation:spin 8s linear infinite;opacity:.25}
+.join>*{position:relative}.join .actions{justify-content:center}
+@keyframes spin{to{transform:rotate(1turn)}}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;max-width:1180px;margin:0 auto;padding:40px 24px;color:var(--dim);font:12px ui-monospace,monospace;letter-spacing:.15em}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="sky" aria-hidden="true"></div>
-<div class="stars" aria-hidden="true"></div>
+<div id="boot"><div><b>ARX</b><i id="bootT"></i></div></div>
+<canvas id="flight"></canvas>
+<div id="cursor"></div>
+<div class="world earth"><div class="photo"></div><div class="glow"></div><div class="grid"></div><div id="cube3d"></div></div>
+<div class="world sky"><div class="l poster"></div><div class="l realm"></div><div class="neb n1"></div><div class="neb n2"></div><div class="neb n3"></div><canvas id="stars"></canvas><div class="veil"></div></div>
 
-<div class="wrap">
-  <nav>
-    <a class="brand" href="/">ARX<span>.</span>AI</a>
-    <div class="nav-right">
-      <button class="btn look-btn" id="lookBtn" type="button" aria-label="Change theme">Theme: Poster</button>
-      <a class="btn btn-solid" href="/?app=1">Open ARX</a>
+<nav>
+  <a class="logo" href="#top">ARX</a>
+  <a class="l" href="#vision">Vision</a><a class="l" href="#core">Core</a><a class="l" href="#products">Products</a><a class="l" href="#lab">Lab</a><a class="l" href="#team">Team</a><a class="l" href="#join">Join</a>
+  <button class="look" id="lookBtn">ARXProman · Sky →</button>
+</nav>
+
+<div class="page" id="top">
+  <section class="hero">
+    <div class="w earth-t">
+      <span class="tag">ARX · Earth · building in the open</span>
+      <h1>Say the outcome.<br><span class="grad">ARX does the rest.</span></h1>
+      <p class="lead" style="margin-top:24px">An independent Intelligence Operating System. Models, agents and tools that plan, act, check their own work and prove it.</p>
     </div>
-  </nav>
-
-  <!-- Sky theme: the dream world of ARXProman. -->
-  <div class="sky" aria-hidden="true">
-    <div class="nebula n1"></div><div class="nebula n2"></div><div class="nebula n3"></div>
-    <div class="stars s1"></div><div class="stars s2"></div>
-    <div class="spiral"></div>
-    <div class="planet p1"></div><div class="planet p2"></div><div class="planet p3"></div>
-  </div>
-  <canvas id="flight" aria-hidden="true"></canvas>
-  <header class="hero sky-only">
-    <p class="eyebrow">ARXProman — Product of multiple universes</p>
-    <h1>Dream beyond.<br />Explore further.<br /><em>Build forever.</em></h1>
-    <p class="lead">Above the Earth, ARX becomes ARXProman: the research side, where models, agents and new ideas take shape before they come down to the ground.</p>
+    <div class="w sky-t">
+      <span class="tag">ARXProman · Sky · beyond the map</span>
+      <h1>Dream beyond.<br><span class="grad">Build forever.</span></h1>
+      <p class="lead" style="margin-top:24px">One Ocean. Many Rivers. A world where every idea gets an agent, and every agent comes home with proof.</p>
+    </div>
+    <p class="type" id="typed"></p>
     <div class="actions">
-      <a class="btn btn-solid" href="#research">See the research</a>
-      <a class="btn" href="#team">Who we are</a>
+      <a class="btn solid" href="#join">Join the crew →</a>
+      <a class="btn" href="/?app=1">Open ARX AI</a>
     </div>
-  </header>
+    <span class="scroll">SCROLL ↓</span>
+  </section>
 
-  <div class="cube3d" id="cube3d" aria-hidden="true"></div>
-  <header class="hero earth-only">
-    <p class="eyebrow">01 — Introducing</p>
-    <h1>The workspace<br />you run with <em>your hands.</em></h1>
-    <p class="lead">ARX AI puts a live globe, 3D anatomy, engineering tools, a science lab and an AI agent on one screen. The camera reads your gestures and gaze, so you point, pinch and look instead of clicking.</p>
-    <div class="actions">
-      <a class="btn btn-solid" href="/?app=1">Open ARX in the browser</a>
-      <a class="btn" href="#modules">See what it does</a>
-    </div>
-    <div class="hero-shot reveal"><img src="/showcase/eye.webp" alt="ARX live globe with flights, earthquakes and natural events" width="1440" height="900" fetchpriority="high" /></div>
-  </header>
+  <div class="marquee"><div id="mq"></div></div>
 
-  <section id="modules">
-    <p class="eyebrow">02 — Modules</p>
-    <div class="split reveal">
-      <div><h2>The whole world, live.</h2><p>A 3D globe that shows flights in the air, recent earthquakes and natural events as they happen. Turn it with your hand and zoom by pinching.</p></div>
-      <div class="frame"><img src="/showcase/eye.webp" alt="Live globe" width="1440" height="900" loading="lazy" /></div>
+  <section id="vision" class="manifest">
+    <p class="eyebrow">01 — Vision</p>
+    <p>Not a chatbot.</p>
+    <p>Not a wrapper.</p>
+    <p>Not another <em>dashboard</em>.</p>
+    <p>An <em>operating system</em> for intelligence.</p>
+    <p>Owned. Open. <em>Verified.</em></p>
+  </section>
+
+  <section id="core">
+    <p class="eyebrow">02 — The core</p>
+    <h2 class="reveal">Sixteen systems.<br><span class="grad">One mind.</span></h2>
+    <p class="lead reveal">The rest stays classified until launch.</p>
+    <div class="chips reveal" id="chips"></div>
+  </section>
+
+  <section id="products">
+    <p class="eyebrow">03 — One platform, many faces</p>
+    <h2 class="reveal">Twelve products.<br><span class="grad">One foundation.</span></h2>
+    <div class="grid" id="prods"></div>
+  </section>
+
+  <section id="lab">
+    <div class="split">
+      <div class="reveal">
+        <p class="eyebrow">04 — The lab</p>
+        <h2>Where agents<br><span class="grad">learn to work.</span></h2>
+        <p class="lead">Artificial intelligence, computer science, life sciences and medicine. What comes out: our own models, agents and tools.</p>
+        <div class="fields"><div><b>AI</b><small>models</small></div><div><b>CS</b><small>agents</small></div><div><b>BIO</b><small>medicine</small></div></div>
+      </div>
+      <div class="frame reveal tilt"><img src="/showcase/lab.jpg" alt="Robots working in the ARX lab" loading="lazy"></div>
     </div>
   </section>
+
   <section>
-    <div class="split flip reveal">
-      <div><h2>Anatomy in 3D.</h2><p>A glass body you can turn, open and explore, from the skeleton to the organs. Ask for a region by voice and ARX takes you there.</p></div>
-      <div class="frame"><img src="/showcase/xray.webp" alt="3D anatomy" width="1440" height="900" loading="lazy" /></div>
-    </div>
-  </section>
-  <section>
-    <div class="split reveal">
-      <div><h2>Blueprints that move.</h2><p>Engineering views for machines and structures, with parts you can pull apart and measure.</p></div>
-      <div class="frame"><img src="/showcase/eng.webp" alt="Engineering blueprints" width="1440" height="900" loading="lazy" /></div>
-    </div>
-  </section>
-  <section>
-    <div class="split flip reveal">
-      <div><h2>A lab on the desk.</h2><p>Science boards for physics and chemistry, and a drawing board that turns your sketches into 3D models.</p></div>
-      <div class="frame"><img src="/showcase/science.webp" alt="Science lab" width="1440" height="900" loading="lazy" /></div>
+    <div class="split">
+      <div class="frame reveal tilt"><img src="/showcase/brain.jpg" alt="A brain, half network, half living tissue" loading="lazy"></div>
+      <div class="reveal">
+        <p class="eyebrow">05 — Two halves</p>
+        <h2>Silicon<br><span class="grad">meets life.</span></h2>
+        <p class="lead">One side code, one side biology. We build where the two meet.</p>
+      </div>
     </div>
   </section>
 
   <section>
-    <p class="eyebrow">03 — Built in</p>
-    <h2 class="reveal">One product, two parts.</h2>
-    <div class="grid reveal">
-      <div class="cell"><span class="num">01</span><b>Hands and gaze</b><p>Gesture and face tracking run in the browser. The video never leaves your computer.</p></div>
-      <div class="cell"><span class="num">02</span><b>An agent that asks first</b><p>The assistant can act for you, and anything that changes your system waits for your approval.</p></div>
-      <div class="cell"><span class="num">03</span><b>A coding app</b><p>The desktop app runs coding agents on your projects, with the ARX screens built in.</p></div>
-      <div class="cell"><span class="num">04</span><b>Windows, macOS, Linux</b><p>One installer per system, with the screens and plugins included.</p></div>
-      <div class="cell"><span class="num">05</span><b>Your models</b><p>Use cloud models or the ones on your own machine. Simple tasks can go to cheaper models.</p></div>
-      <div class="cell"><span class="num">06</span><b>Plugins</b><p>New tools install in one step and show up in the same workspace.</p></div>
-    </div>
-  </section>
-
-  <section id="research">
-    <p class="eyebrow">04 — Research</p>
-    <h2 class="reveal">Where we work.</h2>
-    <div class="cards reveal">
-      <div class="card"><span class="num">AI</span><h3>Artificial intelligence</h3><p>Our own specialized models, and agents that use tools, see through a camera and work beside people.</p></div>
-      <div class="card"><span class="num">CS</span><h3>Computer science</h3><p>Operating systems, agent harnesses and the plumbing that lets models, tools and devices work together.</p></div>
-      <div class="card"><span class="num">BIO</span><h3>Life sciences and medicine</h3><p>Anatomy in 3D, brain and cell models, and tools that help doctors and researchers read their data.</p></div>
-    </div>
-    <p class="lead">What comes out: <strong>AI models</strong>, <strong>agents</strong> and <strong>ARX OS</strong>.</p>
-  </section>
-
-  <section id="plan">
-    <p class="eyebrow">05 — The plan</p>
-    <h2 class="reveal">One open AI suite, built by its own team.</h2>
-    <div class="cards reveal">
-      <div class="card"><span class="num">01</span><h3>Our own models</h3><p>Small, specialized models trained on open data and open resources, one for each job, instead of one rented model for everything.</p></div>
-      <div class="card"><span class="num">02</span><h3>Harness and agents</h3><p>A harness that runs coding agents and task agents on your own computer. ARX AI is the first piece of it.</p></div>
-      <div class="card"><span class="num">03</span><h3>Bots and robots</h3><p>Assistants you talk to every day, and the software that drives real robots, on the same agents and models.</p></div>
-      <div class="card"><span class="num">04</span><h3>Setup that just works</h3><p>Context, skills and MCP servers come installed and connected, so people use AI instead of configuring it.</p></div>
-      <div class="card"><span class="num">05</span><h3>Every category</h3><p>Vision, voice, code, science, design and data, each one built on open tools from GitHub and released back to it.</p></div>
-      <div class="card"><span class="num">06</span><h3>The gaps first</h3><p>We map what AI still does badly and build there first.</p></div>
+    <div class="split">
+      <div class="reveal">
+        <p class="eyebrow">06 — Two worlds</p>
+        <h2>Earth builds.<br><span class="grad">Sky dreams.</span></h2>
+        <p class="lead">ARX keeps its feet on the ground: hardware, code, proof. ARXProman flies: stories, ideas, the next impossible thing.</p>
+        <div class="actions"><button class="btn look2" type="button">Switch worlds ↗</button></div>
+      </div>
+      <div class="frame reveal tilt"><img src="/showcase/realm.jpg" alt="A programmer and an AI in a world of floating books" loading="lazy"></div>
     </div>
   </section>
 
   <section id="team">
-    <p class="eyebrow">06 — Team</p>
-    <h2 class="reveal">Two programmers. No names.</h2>
-    <p class="lead">ARX is built by two anonymous developers, <strong>arx</strong> and <strong>arxproman</strong>. The work speaks for them.</p>
-    <figure class="poster reveal"><img src="/showcase/poster.jpg" alt="ARX Man Pro, product of multiple universes, and ARX, product of Earth. ARXProman: one ocean, many rivers." width="1280" height="853" loading="lazy" /></figure>
-    <p class="motto">One ocean. Many rivers.</p>
+    <p class="eyebrow">07 — The team</p>
+    <h2 class="reveal">Two programmers.<br><span class="grad">No names.</span></h2>
+    <div class="frame reveal" style="margin-top:30px"><img src="/showcase/poster.jpg" alt="ARX and ARXProman poster" loading="lazy"></div>
+    <div class="team">
+      <div class="who reveal"><div class="av">A</div><b>arx</b><p>Product of Earth.</p></div>
+      <div class="who reveal"><div class="av">P</div><b>arxproman</b><p>Product of multiple universes.</p></div>
+    </div>
+    <p class="motto reveal">One Ocean. <span class="grad">Many Rivers.</span></p>
   </section>
 
   <section id="join">
-    <p class="eyebrow">07 — Join us</p>
-    <h2 class="reveal">Join the free programmers' team.</h2>
-    <p class="lead">We need people who build: model training and data, agents and MCP, frontend and 3D, mobile, robotics, DevOps and security, design and writing. Remote, open source, no names required.</p>
-    <div class="actions">
-      <a class="btn btn-solid" href="https://github.com/arxproman" target="_blank" rel="noopener">github.com/arxproman</a>
-      <a class="btn" href="https://github.com/arxproman?tab=repositories" target="_blank" rel="noopener">See the repositories</a>
+    <div class="join reveal">
+      <p class="eyebrow">08 — Join us</p>
+      <h2>Free programmers wanted.</h2>
+      <p class="lead" style="margin:0 auto">Models, agents, bots, robots, design, research. Bring one skill. Keep your name to yourself if you like.</p>
+      <div class="actions">
+        <a class="btn solid" href="https://github.com/arxproman" target="_blank" rel="noopener">github.com/arxproman →</a>
+        <a class="btn" href="https://github.com/arxproman?tab=repositories" target="_blank" rel="noopener">See the repositories</a>
+      </div>
     </div>
   </section>
 
-  <section class="cta">
-    <p class="eyebrow">08 — Try it</p>
-    <h2 class="reveal">Open it and raise a hand.</h2>
-    <p>The web version runs the screens. Voice and the agent need the desktop app.</p>
-    <div class="actions"><a class="btn btn-solid" href="/?app=1">Open ARX</a></div>
-  </section>
-
-  <footer><span>ARX AI</span><span>Camera data stays on your device.</span></footer>
+  <footer><span>ARX · ARXPROMAN</span><span>ONE OCEAN. MANY RIVERS.</span></footer>
 </div>
 
 <script>
-  (function () {
-    var names = { earth: "ARX · Earth", sky: "ARXProman · Sky" };
-    var btn = document.getElementById("lookBtn"), cv = document.getElementById("flight");
-    var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    function set(l) {
-      document.documentElement.dataset.look = l;
-      btn.textContent = names[l === "earth" ? "sky" : "earth"] + " →";
-      try { localStorage.setItem("arx-world", l); } catch (e) {}
-    }
-    // Fly between the worlds: star streaks speed up, a flash, then the other world.
-    function fly(to) {
-      if (still) { set(to); return; }
-      var ctx = cv.getContext("2d"), w = cv.width = innerWidth, h = cv.height = innerHeight, t0 = performance.now();
-      var up = to === "sky", stars = [];
-      for (var i = 0; i < 700; i++) stars.push({ x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, z: Math.random() });
-      cv.style.display = "block";
-      var swapped = false;
-      (function frame(now) {
-        var k = (now - t0) / 1400;
-        if (k >= 1) { cv.style.display = "none"; return; }
-        var speed = Math.sin(k * Math.PI) * 0.05 + 0.004;
-        ctx.fillStyle = "rgba(0,0,0," + (0.25 + Math.sin(k * Math.PI) * 0.5) + ")"; ctx.fillRect(0, 0, w, h);
-        var cx = w / 2, cy = h / 2, f = Math.max(w, h) / 2;
-        ctx.strokeStyle = up ? "rgba(230,190,255,0.9)" : "rgba(150,230,255,0.9)";
-        for (var j = 0; j < stars.length; j++) {
-          var s = stars[j], pz = s.z; s.z -= speed; if (s.z < 0.02) { s.z = 1; continue; }
-          ctx.lineWidth = (1 - s.z) * 2; ctx.beginPath(); ctx.moveTo(cx + s.x / pz * f, cy + s.y / pz * f); ctx.lineTo(cx + s.x / s.z * f, cy + s.y / s.z * f); ctx.stroke();
-        }
-        if (k > 0.45 && !swapped) { swapped = true; set(to); scrollTo(0, 0); }
-        if (k > 0.42 && k < 0.55) { ctx.fillStyle = "rgba(255,255,255," + (1 - Math.abs(k - 0.48) * 12) + ")"; ctx.fillRect(0, 0, w, h); }
-        requestAnimationFrame(frame);
-      })(t0);
-    }
-    var saved = null; try { saved = localStorage.getItem("arx-world"); } catch (e) {}
-    set(saved === "sky" ? "sky" : "earth");
-    btn.addEventListener("click", function () { fly(document.documentElement.dataset.look === "earth" ? "sky" : "earth"); });
-  })();
+(function(){
+  var html=document.documentElement, still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var core=["Intent Compiler","Context OS","Memory OS","State Ledger","Agent Harness","Capability Graph","Outcome Contracts","ARX Connect","Skills OS","Trust Fabric","Model Negotiator","Trust Passport","Observability","Experience Compiler","Agent Handoff","Digital Twin"];
+  var prods=["Chat","Personal","Work","Dev","Research","Studio","Browser","Computer","Bots","API","Enterprise","Robotics"];
+  document.getElementById("chips").innerHTML=core.map(function(c,i){return '<span class="chip"><small>'+String(i+1).padStart(2,"0")+'</small>'+c+'</span>'}).join("");
+  document.getElementById("prods").innerHTML=prods.map(function(p,i){return '<div class="card reveal tilt"><span>'+(i<4?"FIRST WAVE":"SOON")+'</span><b>ARX '+p+'</b></div>'}).join("");
+  var m=prods.map(function(p){return "ARX "+p}).concat(core).map(function(x){return "<span>"+x+"</span>"}).join("");document.getElementById("mq").innerHTML=m+m;
+
+  var boot=document.getElementById("boot"),bt=document.getElementById("bootT"),msg="INTELLIGENCE OPERATING SYSTEM",k=0,seen=null;
+  try{seen=sessionStorage.getItem("arx-boot")}catch(e){}
+  if(seen||still){boot.classList.add("off")}else{
+    var bi=setInterval(function(){bt.textContent=msg.slice(0,++k);if(k>=msg.length){clearInterval(bi);setTimeout(function(){boot.classList.add("off");try{sessionStorage.setItem("arx-boot","1")}catch(e){}},500)}},38);
+  }
+
+  var lines={earth:["> build me a research agent","> plan → act → verify → prove","> status: completed ✓"],sky:["> open a door to another world","> every idea gets an agent","> one ocean, many rivers"]},ty=document.getElementById("typed"),li=0,ci=0,del=false;
+  function resetType(){li=0;ci=0;del=false}
+  (function tick(){var L=lines[html.dataset.look][li%3];ty.textContent=L.slice(0,ci);if(!del&&ci<L.length)ci++;else if(!del){del=true;return setTimeout(tick,1600)}else if(ci>0)ci--;else{del=false;li++}setTimeout(tick,del?18:45)})();
+
+  var cur=document.getElementById("cursor");
+  addEventListener("pointermove",function(e){cur.style.left=e.clientX+"px";cur.style.top=e.clientY+"px";var t=e.target.closest&&e.target.closest(".tilt");if(!t||still)return;var r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.transform="perspective(800px) rotateY("+x*8+"deg) rotateX("+(-y*8)+"deg)"},{passive:true});
+  document.addEventListener("pointerout",function(e){var t=e.target.closest&&e.target.closest(".tilt");if(t)t.style.transform=""});
+
+  var sc=document.getElementById("stars"),sx=sc.getContext("2d"),st=[],shoot=[];
+  function rs(){sc.width=innerWidth;sc.height=innerHeight;st=[];for(var i=0;i<180;i++)st.push([Math.random()*sc.width,Math.random()*sc.height,Math.random()*1.6+.2,Math.random()*6])}
+  rs();addEventListener("resize",rs);
+  (function sd(t){requestAnimationFrame(sd);if(html.dataset.look!=="sky")return;sx.clearRect(0,0,sc.width,sc.height);
+    st.forEach(function(s){sx.globalAlpha=.4+.6*Math.abs(Math.sin(t/900+s[3]));sx.fillStyle="#fff";sx.fillRect(s[0],s[1],s[2],s[2])});
+    if(!still&&Math.random()<.012)shoot.push({x:Math.random()*sc.width,y:Math.random()*sc.height*.4,l:1});
+    shoot=shoot.filter(function(s){s.x+=14;s.y+=6;s.l-=.02;sx.globalAlpha=Math.max(0,s.l);var g=sx.createLinearGradient(s.x,s.y,s.x-140,s.y-60);g.addColorStop(0,"#fff");g.addColorStop(1,"rgba(255,255,255,0)");sx.strokeStyle=g;sx.lineWidth=2;sx.beginPath();sx.moveTo(s.x,s.y);sx.lineTo(s.x-140,s.y-60);sx.stroke();return s.l>0});sx.globalAlpha=1})(0);
+
+  var btn=document.getElementById("lookBtn"),cv=document.getElementById("flight"),cx=cv.getContext("2d");
+  function set(w){html.dataset.look=w;btn.textContent=w==="earth"?"ARXProman · Sky →":"← ARX · Earth";try{localStorage.setItem("arx-world",w)}catch(e){}}
+  function fly(to){if(still){set(to);resetType();return}cv.width=innerWidth;cv.height=innerHeight;var P=[],t0=performance.now(),sw=false;for(var i=0;i<400;i++)P.push([Math.random()*2-1,Math.random()*2-1,Math.random()]);
+    (function f(t){var p=(t-t0)/1400;if(p>=1){cx.clearRect(0,0,cv.width,cv.height);return}var w=cv.width/2,h=cv.height/2,sp=Math.sin(p*Math.PI);cx.fillStyle="rgba(0,0,0,"+(.25+sp*.5)+")";cx.fillRect(0,0,cv.width,cv.height);cx.strokeStyle=to==="sky"?"#ffd2a0":"#9fe8ff";
+      P.forEach(function(q){q[2]-=.02+sp*.05;if(q[2]<=.01)q[2]=1;var x=w+q[0]/q[2]*w*.5,y=h+q[1]/q[2]*h*.5,z2=q[2]+.05+sp*.15,x2=w+q[0]/z2*w*.5,y2=h+q[1]/z2*h*.5;cx.lineWidth=(1-q[2])*2.5;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x2,y2);cx.stroke()});
+      if(!sw&&p>.45){sw=true;set(to);resetType()}if(p>.4&&p<.55){cx.fillStyle="rgba(255,255,255,"+Math.max(0,1-Math.abs(p-.475)*14)+")";cx.fillRect(0,0,cv.width,cv.height)}requestAnimationFrame(f)})(t0)}
+  var saved=null;try{saved=localStorage.getItem("arx-world")}catch(e){}set(saved==="sky"?"sky":"earth");
+  function toggle(){fly(html.dataset.look==="earth"?"sky":"earth")}
+  btn.addEventListener("click",toggle);document.querySelector(".look2").addEventListener("click",toggle);
+
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.15});
+  document.querySelectorAll(".reveal,.manifest p:not(.eyebrow)").forEach(function(el){io.observe(el)});
+})();
 </script>
 <script src="/showcase/three.min.js"></script>
 <script src="/showcase/scenes.js"></script>
 <script>
-  if (window.MaddixScenes) {
-    var low = (navigator.hardwareConcurrency || 4) < 4;
-    var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var cube = document.getElementById("cube3d");
-    window.MaddixScenes.init(cube, { theme: "arx", low: low, still: still });
-    addEventListener("scroll", function () { cube.style.opacity = Math.max(0.3, 1 - scrollY / innerHeight * 0.8); }, { passive: true });
-  }
-</script>
-<script>
-  const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });
-  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+if(window.ArxScenes){var cube=document.getElementById("cube3d");window.ArxScenes.init(cube,{theme:"arx",low:(navigator.hardwareConcurrency||4)<4,still:matchMedia("(prefers-reduced-motion: reduce)").matches});
+addEventListener("scroll",function(){cube.style.opacity=Math.max(.25,1-scrollY/innerHeight*.8)},{passive:true})}
 </script>
 </body>
 </html>
