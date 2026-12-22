@@ -26,10 +26,10 @@ html[data-look="earth"] .sky,html[data-look="sky"] .earth{opacity:0}
 .earth .glow{position:absolute;inset:0;background:radial-gradient(60% 50% at 70% 40%,rgba(79,216,255,.18),transparent 70%),radial-gradient(50% 40% at 20% 80%,rgba(123,92,255,.16),transparent 70%)}
 #cube3d{position:absolute;inset:0}
 #stage3d{position:fixed;inset:0;z-index:0;pointer-events:none;transition:opacity 1.2s}
-html[data-look="sky"] #stage3d{opacity:.9}
+html[data-look="sky"] #stage3d{opacity:1}
 .sky .l{position:absolute;inset:-6%;background-position:center;background-size:cover}
-.sky .poster{background-image:url(/showcase/poster.jpg);animation:kb 34s ease-in-out infinite alternate;opacity:.55}
-.sky .realm{background-image:url(/showcase/realm.jpg);mix-blend-mode:screen;opacity:.35;animation:drift 50s ease-in-out infinite alternate}
+.sky .poster{background-image:url(/showcase/poster.jpg);animation:kb 34s ease-in-out infinite alternate;opacity:.06}
+.sky .realm{background-image:url(/showcase/realm.jpg);mix-blend-mode:screen;opacity:.08;animation:drift 50s ease-in-out infinite alternate}
 .sky .neb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:float 18s ease-in-out infinite alternate}
 .n1{width:50vw;height:50vw;left:-10vw;top:-10vw;background:#7a3cff}.n2{width:40vw;height:40vw;right:-8vw;top:20vh;background:#ff7a59;animation-delay:-6s}.n3{width:45vw;height:45vw;left:30vw;bottom:-20vw;background:#2e6bff;animation-delay:-11s}
 .sky .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,5,24,.2),rgba(10,5,24,.75) 70%,#0a0518)}
@@ -98,13 +98,16 @@ html[data-look="earth"] .hero .earth-t,html[data-look="sky"] .hero .sky-t{displa
 .frame{border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 90px rgba(0,0,0,.5),0 0 60px color-mix(in srgb,var(--a) 20%,transparent);position:relative}
 .frame img{display:block;width:100%;transition:transform 6s}
 .frame:hover img{transform:scale(1.08)}
+.poster-names{display:grid;grid-template-columns:1fr 1fr;direction:ltr;border-top:1px solid var(--line);background:var(--glass)}
+.poster-names span{padding:14px 8px;text-align:center;font:700 clamp(13px,1.6vw,20px) ui-monospace,monospace;letter-spacing:.16em}
+.poster-names span:first-child{color:#ffc48a}.poster-names span:last-child{color:#9fe8ff}
 .fields{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
 .fields div{padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--glass)}
 .fields b{font-size:28px;display:block}.fields small{color:var(--dim)}
 .team{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px;direction:ltr}
 .who{padding:30px;border-radius:20px;border:1px solid var(--line);background:var(--glass);text-align:center}
 .who .av{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-size:34px;font-weight:800;color:#000}
-.who.arx .av{background:linear-gradient(135deg,#4fd8ff,#7b5cff)}.who.sky .av{background:linear-gradient(135deg,#ffb86b,#b07cff)}
+.who.arx .av{background:linear-gradient(135deg,#4fd8ff,#7b5cff)}.who.proman .av{background:linear-gradient(135deg,#ffb86b,#b07cff)}
 .who b{font:700 22px ui-monospace,monospace}.who p{color:var(--dim);font-size:14px}
 .motto{text-align:center;font-size:clamp(22px,3vw,36px);font-weight:700;margin-top:40px}
 .join{text-align:center;border:1px solid var(--line);border-radius:30px;background:var(--glass);backdrop-filter:blur(14px);padding:80px 24px;position:relative;overflow:hidden}
@@ -225,9 +228,9 @@ html[lang="fa"] .marquee div{animation-name:mqr}
   <section id="team">
     <p class="eyebrow" data-i18n="teamEyebrow">07 — The team</p>
     <h2 class="reveal" data-i18n="teamTitle">Two programmers.<br><span class="grad">No names.</span></h2>
-    <div class="frame reveal" style="margin-top:30px"><img src="/showcase/poster.jpg" alt="ARX and ARXProman poster" data-i18n="posterAlt" data-i18n-attr="alt" loading="lazy"></div>
+    <div class="frame reveal" style="margin-top:30px"><img src="/showcase/poster.jpg" alt="ARX and ARXProman poster" data-i18n="posterAlt" data-i18n-attr="alt" loading="lazy"><div class="poster-names"><span>arxproman</span><span>arx</span></div></div>
     <div class="team">
-      <div class="who sky reveal"><div class="av">P</div><b>arxproman</b><p data-i18n="whoArxproman">Product of multiple universes.</p></div>
+      <div class="who proman reveal"><div class="av">P</div><b>arxproman</b><p data-i18n="whoArxproman">Product of multiple universes.</p></div>
       <div class="who arx reveal"><div class="av">A</div><b>arx</b><p data-i18n="whoArx">Product of Earth.</p></div>
     </div>
     <p class="motto reveal" data-i18n="motto">One Ocean. <span class="grad">Many Rivers.</span></p>

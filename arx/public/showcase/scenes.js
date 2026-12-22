@@ -408,6 +408,149 @@
     };
   }
 
+  /* ---------- sky theme: real 3D anime space, built only from geometry ---------- */
+  function animeSpace(q) {
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 300);
+    camera.position.set(0, 0, 16);
+    const dot = dotTexture();
+    const root = new THREE.Group(); scene.add(root);
+    const spin = new THREE.Group(); root.add(spin);
+
+    // Anime planet: painted colour bands generated on a canvas, wrapped on a sphere.
+    const bands = canvasTexture(512, 256, (g) => {
+      const grad = g.createLinearGradient(0, 0, 0, 256);
+      [[0, "#40207a"], [.18, "#ff9b5c"], [.34, "#ffd39a"], [.5, "#7a3cc0"],
+       [.66, "#ffb066"], [.82, "#5a2a9e"], [1, "#2c1258"]].forEach(([p, c]) => grad.addColorStop(p, c));
+      g.fillStyle = grad; g.fillRect(0, 0, 512, 256);
+      for (let i = 0; i < 42; i++) {
+        g.globalAlpha = .06 + Math.random() * .16;
+        g.fillStyle = i % 3 ? "#fff0d0" : "#b07cff";
+        g.fillRect(0, Math.random() * 256, 512, 1 + Math.random() * 7);
+      }
+      g.globalAlpha = 1;
+    });
+    const planet = new THREE.Mesh(new THREE.SphereGeometry(2.05, 64, 48),
+      new THREE.MeshStandardMaterial({ map: bands, roughness: .82, metalness: .04,
+        emissive: 0x3a1470, emissiveIntensity: .38 }));
+    spin.add(planet);
+    spin.add(atmosphere(2.16, 0xff8ad8, 1.8, .85));
+
+    // Two tilted rings: solid glow plus orbiting grains.
+    const ringTilt = new THREE.Group(); ringTilt.rotation.set(.52, .1, -.34); spin.add(ringTilt);
+    const ring = new THREE.Mesh(new THREE.RingGeometry(2.65, 4.35, 180, 1),
+      new THREE.MeshBasicMaterial({ color: 0xffb86b, transparent: true, opacity: .22,
+        side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }));
+    ring.rotation.x = -Math.PI / 2; ringTilt.add(ring);
+    const ring2 = new THREE.Mesh(new THREE.RingGeometry(4.45, 4.62, 180, 1),
+      new THREE.MeshBasicMaterial({ color: 0xb07cff, transparent: true, opacity: .5,
+        side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }));
+    ring2.rotation.x = -Math.PI / 2; ringTilt.add(ring2);
+    const gN = q.low ? 900 : 3000, gp = new Float32Array(gN * 3), gc = new Float32Array(gN * 3), gs = [];
+    const tint = new THREE.Color();
+    for (let i = 0; i < gN; i++) {
+      const r = rand(2.7, 4.6);
+      gs.push([r, Math.random() * TAU, .5 / Math.pow(r, 1.5), rand(-.02, .02)]);
+      tint.set(r > 3.7 ? 0xc78bff : 0xffd39a).multiplyScalar(rand(.4, 1));
+      gc.set([tint.r, tint.g, tint.b], i * 3);
+    }
+    const gGeo = new THREE.BufferGeometry();
+    gGeo.setAttribute("position", new THREE.BufferAttribute(gp, 3));
+    gGeo.setAttribute("color", new THREE.BufferAttribute(gc, 3));
+    const grains = new THREE.Points(gGeo, new THREE.PointsMaterial({ size: .035, map: dot,
+      vertexColors: true, transparent: true, opacity: .85, depthWrite: false,
+      blending: THREE.AdditiveBlending }));
+    grains.frustumCulled = false; ringTilt.add(grains);
+
+    // Floating books: thin slabs with glowing edges, each on its own orbit.
+    const bookGeo = new THREE.BoxGeometry(.92, .13, .66), edgeGeo = new THREE.EdgesGeometry(bookGeo);
+    const books = [], bN = q.low ? 7 : 16;
+    for (let i = 0; i < bN; i++) {
+      const b = new THREE.Group();
+      b.add(new THREE.Mesh(bookGeo, new THREE.MeshStandardMaterial({ color: 0x2a1550, roughness: .6,
+        emissive: 0x6a2fb0, emissiveIntensity: .45 })));
+      b.add(new THREE.LineSegments(edgeGeo, new THREE.LineBasicMaterial({ color: 0xffd39a,
+        transparent: true, opacity: .75, blending: THREE.AdditiveBlending })));
+      root.add(b);
+      books.push({ b, r: rand(5.2, 9.4), a: Math.random() * TAU, y: rand(-3.4, 3.4),
+        w: rand(.05, .16) * (Math.random() < .5 ? -1 : 1), s: rand(.7, 1.5) });
+    }
+
+    // Floating islands and crystals: cones with octahedron cores.
+    const islands = [], iN = q.low ? 5 : 11;
+    for (let i = 0; i < iN; i++) {
+      const isl = new THREE.Group();
+      isl.add(new THREE.Mesh(new THREE.ConeGeometry(rand(.35, .7), rand(.7, 1.5), 6),
+        new THREE.MeshStandardMaterial({ color: 0x3a1c6e, roughness: .9, flatShading: true,
+          emissive: 0x2a0f5c, emissiveIntensity: .5 })));
+      isl.add(new THREE.Mesh(new THREE.OctahedronGeometry(rand(.16, .3)),
+        new THREE.MeshBasicMaterial({ color: i % 2 ? 0xffb86b : 0x9fe8ff,
+          transparent: true, opacity: .9, blending: THREE.AdditiveBlending })));
+      root.add(isl);
+      islands.push({ isl, r: rand(6, 12), a: Math.random() * TAU, y: rand(-5, 5),
+        w: rand(.03, .1) * (Math.random() < .5 ? -1 : 1) });
+    }
+
+    // Portal: glowing torus with an additive disc.
+    const portal = new THREE.Group();
+    portal.add(new THREE.Mesh(new THREE.TorusGeometry(1.55, .055, 12, 96),
+      new THREE.MeshBasicMaterial({ color: 0xb07cff, transparent: true, opacity: .8,
+        blending: THREE.AdditiveBlending })));
+    portal.add(new THREE.Mesh(new THREE.CircleGeometry(1.5, 64),
+      new THREE.MeshBasicMaterial({ color: 0x5a2a9e, transparent: true, opacity: .18,
+        side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending })));
+    portal.position.set(-6.6, 2.1, -5); portal.rotation.y = .45; root.add(portal);
+
+    // Moons, starfields and drifting shards.
+    const moons = [[5.3, .16, 0xffc48a], [6.5, .1, 0xd9a8ff]].map(([r, s, color], i) => {
+      const m = new THREE.Mesh(new THREE.SphereGeometry(s, 20, 20),
+        new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: .35, roughness: .9 }));
+      root.add(m); return { m, r, a: i * 2.4, w: .12 + i * .05 };
+    });
+    const stars = starField(q.low ? 800 : 2400, 20, 100,
+      [0xffffff, 0xffc799, 0xd9a8ff, 0x9fb4ff], .13, .9, dot);
+    scene.add(stars);
+    const shards = starField(q.low ? 180 : 520, 6, 18, [0xffb86b, 0xb07cff, 0xffffff], .05, .65, dot);
+    scene.add(shards);
+    scene.add(new THREE.DirectionalLight(0xffd2a0, 1.7).translateX(-8).translateY(6).translateZ(8));
+    scene.add(new THREE.AmbientLight(0x6a3fa8, .75));
+    const glow = new THREE.PointLight(0xff7a59, 1.4, 40); glow.position.set(4, -3, 6); scene.add(glow);
+
+    return {
+      scene, camera,
+      update(dt, t, w, h, view) {
+        camera.aspect = w / h; camera.updateProjectionMatrix();
+        const wide = Math.min(1, w / 1100), s = view.scroll;
+        root.position.set((view.rtl ? -1 : 1) * (.6 + s * 2.6) * wide, -1.2 + s * 2.2, -s * 3);
+        root.scale.setScalar(.72 + .28 * wide);
+        spin.rotation.y += dt * .06;
+        planet.rotation.y += dt * .12;
+        ringTilt.rotation.z += dt * .015;
+        for (let i = 0; i < gN; i++) {
+          const g = gs[i], a = g[1] - t * g[2];
+          gp[i * 3] = Math.cos(a) * g[0]; gp[i * 3 + 1] = g[3]; gp[i * 3 + 2] = Math.sin(a) * g[0];
+        }
+        gGeo.attributes.position.needsUpdate = true;
+        books.forEach((o) => {
+          const a = o.a + t * o.w;
+          o.b.position.set(Math.cos(a) * o.r, o.y + Math.sin(t * .6 + o.a) * .35, Math.sin(a) * o.r - 3);
+          o.b.rotation.set(t * .2 * o.s, a, Math.sin(t * .4 + o.a) * .4);
+        });
+        islands.forEach((o) => {
+          const a = o.a + t * o.w;
+          o.isl.position.set(Math.cos(a) * o.r, o.y + Math.sin(t * .5 + o.a) * .5, Math.sin(a) * o.r - 4);
+          o.isl.rotation.y = t * .15 + o.a;
+        });
+        portal.rotation.z = t * .1;
+        moons.forEach((o) => { const a = o.a + t * o.w; o.m.position.set(Math.cos(a) * o.r, Math.sin(a * .7) * 1.4, Math.sin(a) * o.r - 3); });
+        stars.rotation.y = t * .004; shards.rotation.y = -t * .02; shards.rotation.x = t * .008;
+        camera.position.x += (view.mx * .9 - camera.position.x) * .04;
+        camera.position.y += (view.my * .55 - camera.position.y) * .04;
+        camera.lookAt(0, 0, 0);
+      }
+    };
+  }
+
   /* ---------- one full-screen scene per theme ---------- */
   function fullScreen(part) {
     return {
@@ -533,7 +676,7 @@
     if (current) dispose(current.scenes);
     renderer.setClearColor(0x000000, 0);
     const q = { low };
-    current = theme === "arx" ? fullScreen(coreScene(q, dotTexture())) : theme === "godseye" ? null : theme === "light" ? globeTheme(q) : theme === "galaxy" ? planetScene(q) : theme === "sky" ? planetScene(q, true) : theme === "eye" ? fullScreen(eyeScene(q)) : globeTheme(q);
+    current = theme === "arx" ? fullScreen(coreScene(q, dotTexture())) : theme === "godseye" ? null : theme === "light" ? globeTheme(q) : theme === "galaxy" ? planetScene(q) : theme === "sky" ? fullScreen(animeSpace(q)) : theme === "eye" ? fullScreen(eyeScene(q)) : globeTheme(q);
     if (still) { time = 6; draw(performance.now()); setTimeout(() => draw(performance.now()), 900); }
   }
 
