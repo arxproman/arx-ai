@@ -20,6 +20,8 @@ const nextConfig = {
           missing: [
             { type: 'query', key: 'app' },
             { type: 'query', key: 'module' },
+            // These hosts open the ARX OS app straight away.
+            { type: 'host', value: '(arxosapp\\.vercel\\.app|os\\.arxproman\\.com)' },
           ],
           destination: '/showcase/index.html',
         },
