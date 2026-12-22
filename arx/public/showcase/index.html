@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-look="poster">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -78,6 +78,28 @@
   .card h3 { margin: 0.8rem 0 0.5rem; font-size: 1.2rem; }
   .card p { margin: 0; color: #b9b4cc; line-height: 1.6; }
   nav { background: rgb(0 0 0 / 0.55); backdrop-filter: blur(18px); box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.55); clip-path: inset(0 -100vmax); }
+  .nav-right { display: flex; gap: 0.6rem; align-items: center; }
+  .look-btn { cursor: pointer; font: inherit; }
+  html[data-look="poster"] .look-world, html[data-look="cube"] .look-world, html[data-look="cube"] .look-poster, html[data-look="world"] .look-poster { display: none; }
+  html:not([data-look="cube"]) .cube3d { display: none; }
+  html[data-look="poster"] { background: radial-gradient(70% 50% at 25% 10%, #2a1260 0%, transparent 60%), radial-gradient(70% 50% at 80% 10%, #0d2a5a 0%, transparent 60%), #05040c fixed; }
+  .poster { margin: 1.5rem 0 0; border-radius: 24px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 40px 120px rgb(80 60 200 / 0.35); }
+  .poster img { display: block; width: 100%; height: auto; }
+  .world { position: fixed; inset: 0; z-index: -1; display: grid; grid-template-columns: 1fr 1fr; }
+  .world-half { overflow: hidden; background-size: auto, cover; background-repeat: no-repeat; background-position: center, center top; filter: saturate(1.15); }
+  .world-multi { background-image: linear-gradient(90deg, transparent 70%, rgb(5 4 12 / 0.9)), url(/showcase/multiverse.jpg); animation: drift 30s ease-in-out infinite alternate; }
+  .world-earth { background-image: linear-gradient(270deg, transparent 70%, rgb(5 4 12 / 0.9)), url(/showcase/earth.jpg); animation: drift 34s ease-in-out infinite alternate-reverse; }
+  .world::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(5 4 12 / 0.2) 0%, rgb(5 4 12 / 0.55) 55%, #05040c 100%); }
+  .world-stars { position: absolute; inset: 0; z-index: 1; background-image: radial-gradient(1.5px 1.5px at 20% 30%, #fff, transparent), radial-gradient(1px 1px at 70% 20%, #cfe3ff, transparent), radial-gradient(1.5px 1.5px at 40% 70%, #e3d4ff, transparent), radial-gradient(1px 1px at 85% 60%, #fff, transparent), radial-gradient(1px 1px at 55% 45%, #fff, transparent); background-size: 300px 300px; animation: twinkle 6s ease-in-out infinite alternate; opacity: 0.7; }
+  @keyframes drift { from { background-size: auto, 105%; background-position: center, 50% 0%; } to { background-size: auto, 118%; background-position: center, 50% 12%; } }
+  @keyframes twinkle { from { opacity: 0.35; } to { opacity: 0.85; } }
+  .world-hero { min-height: 80vh; display: grid; grid-template-columns: 1fr 1fr; align-content: end; gap: 2rem; padding-bottom: 3rem; }
+  .world-col h2 { font-size: clamp(2rem, 4.5vw, 3.6rem); margin: 0.4rem 0; text-shadow: 0 4px 30px rgb(0 0 0 / 0.7); }
+  .world-col p { color: #e6e2f5; text-shadow: 0 2px 12px rgb(0 0 0 / 0.8); }
+  .world-col:last-of-type { text-align: end; }
+  .world-motto { grid-column: 1 / -1; text-align: center; letter-spacing: 0.2em; text-transform: uppercase; font-size: 0.85rem; color: #cfd8ff; }
+  @media (max-width: 760px) { .world, .world-hero { grid-template-columns: 1fr; } .world-earth { display: none; } .world-col:last-of-type { text-align: start; } }
+  @media (prefers-reduced-motion: reduce) { .world-half, .world-stars { animation: none; } }
 </style>
 </head>
 <body>
@@ -87,8 +109,36 @@
 <div class="wrap">
   <nav>
     <a class="brand" href="/">ARX<span>.</span>AI</a>
-    <a class="btn btn-solid" href="/?app=1">Open ARX</a>
+    <div class="nav-right">
+      <button class="btn look-btn" id="lookBtn" type="button" aria-label="Change theme">Theme: Poster</button>
+      <a class="btn btn-solid" href="/?app=1">Open ARX</a>
+    </div>
   </nav>
+
+  <!-- Theme 1: the poster. -->
+  <figure class="poster look-poster">
+    <img src="/showcase/poster.jpg" alt="ARX Man Pro, product of multiple universes, and ARX, product of Earth. ARXProman: one ocean, many rivers." width="1280" height="853" fetchpriority="high" />
+  </figure>
+
+  <!-- Theme 2: the world of the poster. -->
+  <div class="world look-world" aria-hidden="true">
+    <div class="world-half world-multi"></div>
+    <div class="world-half world-earth"></div>
+    <div class="world-stars"></div>
+  </div>
+  <header class="world-hero look-world">
+    <div class="world-col">
+      <p class="eyebrow">ARX Man Pro</p>
+      <h2>Product of multiple universes.</h2>
+      <p>Dream beyond. Explore further. Build forever.</p>
+    </div>
+    <div class="world-col">
+      <p class="eyebrow">ARX</p>
+      <h2>Product of Earth.</h2>
+      <p>Engineer. Innovate. Build a better world.</p>
+    </div>
+    <p class="world-motto">ARXProman · One ocean. Many rivers.</p>
+  </header>
 
   <div class="cube3d" id="cube3d" aria-hidden="true"></div>
   <header class="hero">
@@ -141,8 +191,19 @@
     </div>
   </section>
 
+  <section id="research">
+    <p class="eyebrow">04 — Research</p>
+    <h2 class="reveal">Where we work.</h2>
+    <div class="cards reveal">
+      <div class="card"><span class="num">AI</span><h3>Artificial intelligence</h3><p>Our own specialized models, and agents that use tools, see through a camera and work beside people.</p></div>
+      <div class="card"><span class="num">CS</span><h3>Computer science</h3><p>Operating systems, agent harnesses and the plumbing that lets models, tools and devices work together.</p></div>
+      <div class="card"><span class="num">BIO</span><h3>Life sciences and medicine</h3><p>Anatomy in 3D, brain and cell models, and tools that help doctors and researchers read their data.</p></div>
+    </div>
+    <p class="lead">What comes out: <strong>AI models</strong>, <strong>agents</strong> and <strong>ARX OS</strong>.</p>
+  </section>
+
   <section id="plan">
-    <p class="eyebrow">04 — The plan</p>
+    <p class="eyebrow">05 — The plan</p>
     <h2 class="reveal">One open AI suite, built by its own team.</h2>
     <div class="cards reveal">
       <div class="card"><span class="num">01</span><h3>Our own models</h3><p>Small, specialized models trained on open data and open resources, one for each job, instead of one rented model for everything.</p></div>
@@ -155,13 +216,13 @@
   </section>
 
   <section id="team">
-    <p class="eyebrow">05 — Team</p>
+    <p class="eyebrow">06 — Team</p>
     <h2 class="reveal">Two programmers. No names.</h2>
     <p class="lead">ARX is built by two anonymous developers, <strong>arx</strong> and <strong>arxproman</strong>. The work speaks for them.</p>
   </section>
 
   <section id="join">
-    <p class="eyebrow">06 — Join us</p>
+    <p class="eyebrow">07 — Join us</p>
     <h2 class="reveal">Join the free programmers' team.</h2>
     <p class="lead">We need people who build: model training and data, agents and MCP, frontend and 3D, mobile, robotics, DevOps and security, design and writing. Remote, open source, no names required.</p>
     <div class="actions">
@@ -171,7 +232,7 @@
   </section>
 
   <section class="cta">
-    <p class="eyebrow">07 — Try it</p>
+    <p class="eyebrow">08 — Try it</p>
     <h2 class="reveal">Open it and raise a hand.</h2>
     <p>The web version runs the screens. Voice and the agent need the desktop app.</p>
     <div class="actions"><a class="btn btn-solid" href="/?app=1">Open ARX</a></div>
@@ -180,6 +241,16 @@
   <footer><span>ARX AI</span><span>Camera data stays on your device.</span></footer>
 </div>
 
+<script>
+  (function () {
+    var looks = ["poster", "world", "cube"], names = { poster: "Poster", world: "World", cube: "Cube" };
+    var btn = document.getElementById("lookBtn");
+    function set(l) { document.documentElement.dataset.look = l; btn.textContent = "Theme: " + names[l]; try { localStorage.setItem("arx-look", l); } catch (e) {} window.dispatchEvent(new Event("lookchange")); }
+    var saved = null; try { saved = localStorage.getItem("arx-look"); } catch (e) {}
+    set(looks.indexOf(saved) >= 0 ? saved : "poster");
+    btn.addEventListener("click", function () { set(looks[(looks.indexOf(document.documentElement.dataset.look) + 1) % looks.length]); });
+  })();
+</script>
 <script src="/showcase/three.min.js"></script>
 <script src="/showcase/scenes.js"></script>
 <script>
