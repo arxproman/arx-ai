@@ -1,12 +1,13 @@
 <!doctype html>
-<html lang="en" data-look="earth">
+<html lang="en" dir="ltr" data-look="earth">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ARX — Intelligence Operating System</title>
-<meta name="description" content="ARX is an independent Intelligence Operating System, built by two anonymous programmers: arx and arxproman.">
-<meta property="og:title" content="ARX — Intelligence Operating System">
+<title data-i18n="docTitle">ARX — Intelligence Operating System</title>
+<meta name="description" data-i18n="metaDesc" data-i18n-attr="content" content="ARX is an independent Intelligence Operating System, built by two anonymous programmers: arx and arxproman.">
+<meta property="og:title" data-i18n="ogTitle" data-i18n-attr="content" content="ARX — Intelligence Operating System">
 <meta property="og:image" content="/showcase/poster.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2303060d'/%3E%3Ctext x='16' y='23' font-size='20' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%234fd8ff'%3EA%3C/text%3E%3C/svg%3E">
 <style>
 :root{--ink:#eef4ff;--dim:#93a3c0;--a:#4fd8ff;--b:#7b5cff;--bg:#03060d;--glass:rgba(10,16,30,.55);--line:rgba(140,180,255,.16)}
 html[data-look="sky"]{--a:#ffb86b;--b:#b07cff;--bg:#0a0518;--glass:rgba(24,12,44,.5);--line:rgba(255,190,140,.18)}
@@ -45,6 +46,8 @@ nav .logo{font-weight:800;letter-spacing:.25em;margin-right:8px}
 nav a.l{font-size:13px;color:var(--dim);padding:6px 10px;border-radius:99px}
 nav a.l:hover{color:var(--ink);background:rgba(255,255,255,.06)}
 .look{font:600 12px/1 ui-monospace,monospace;letter-spacing:.08em;padding:10px 14px;border-radius:99px;border:0;cursor:pointer;color:#000;background:linear-gradient(90deg,var(--a),var(--b));box-shadow:0 0 24px color-mix(in srgb,var(--a) 50%,transparent);white-space:nowrap}
+.lang{font:600 12px/1 ui-monospace,monospace;padding:10px 11px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--dim);cursor:pointer;white-space:nowrap}
+.lang:hover{color:var(--ink);background:rgba(255,255,255,.06)}
 @media(max-width:760px){nav a.l{display:none}}
 section{max-width:1180px;margin:0 auto;padding:120px 24px}
 .eyebrow{font:600 12px/1 ui-monospace,monospace;letter-spacing:.35em;color:var(--a);text-transform:uppercase;margin-bottom:18px}
@@ -70,6 +73,7 @@ html[data-look="earth"] .hero .earth-t,html[data-look="sky"] .hero .sky-t{displa
 .marquee div{display:inline-block;animation:mq 50s linear infinite;font-weight:700;font-size:22px;letter-spacing:.04em}
 .marquee span{margin:0 26px;color:var(--dim)}.marquee span:nth-child(odd){color:var(--ink)}
 @keyframes mq{to{transform:translateX(-50%)}}
+@keyframes mqr{to{transform:translateX(50%)}}
 .manifest p:not(.eyebrow){font-size:clamp(28px,4.2vw,58px);font-weight:800;line-height:1.08;letter-spacing:-.02em;color:rgba(255,255,255,.12);transition:color .6s}
 .manifest p.in{color:var(--ink)}
 .manifest p.in em{font-style:normal;color:var(--a)}
@@ -106,6 +110,16 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;max-wi
 .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+html[lang="fa"]{font-family:Tahoma,"Segoe UI",system-ui,-apple-system,sans-serif}
+html[lang="fa"] .eyebrow,html[lang="fa"] #boot i,html[lang="fa"] .scroll,html[lang="fa"] footer,html[lang="fa"] .card span,html[lang="fa"] .tag,html[lang="fa"] .look,html[lang="fa"] .lang{letter-spacing:0}
+html[lang="fa"] .eyebrow,html[lang="fa"] .tag,html[lang="fa"] .type,html[lang="fa"] .look,html[lang="fa"] .lang{font-family:inherit}
+html[lang="fa"] .type{font-family:Tahoma,"Segoe UI",system-ui,sans-serif;font-size:clamp(14px,1.3vw,17px)}
+html[lang="fa"] h1{font-size:clamp(38px,6.2vw,88px);line-height:1.15;letter-spacing:0}
+html[lang="fa"] h2{font-size:clamp(30px,4.6vw,60px);line-height:1.15;letter-spacing:0}
+html[lang="fa"] .lead{line-height:1.75}
+html[lang="fa"] #boot i{font-family:inherit}
+html[lang="fa"] .chip small{margin-right:0;margin-inline-end:8px}
+html[lang="fa"] .marquee div{animation-name:mqr}
 </style>
 </head>
 <body>
@@ -117,73 +131,74 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;max-wi
 
 <nav>
   <a class="logo" href="#top">ARX</a>
-  <a class="l" href="#vision">Vision</a><a class="l" href="#core">Core</a><a class="l" href="#products">Products</a><a class="l" href="#lab">Lab</a><a class="l" href="#team">Team</a><a class="l" href="#join">Join</a>
+  <a class="l" href="#vision" data-i18n="navVision">Vision</a><a class="l" href="#core" data-i18n="navCore">Core</a><a class="l" href="#products" data-i18n="navProducts">Products</a><a class="l" href="#lab" data-i18n="navLab">Lab</a><a class="l" href="#team" data-i18n="navTeam">Team</a><a class="l" href="#join" data-i18n="navJoin">Join</a>
+  <button class="lang" id="langBtn" type="button" aria-label="Switch to Persian">فا</button>
   <button class="look" id="lookBtn">ARXProman · Sky →</button>
 </nav>
 
 <div class="page" id="top">
   <section class="hero">
     <div class="w earth-t">
-      <span class="tag">ARX · Earth · building in the open</span>
-      <h1>Say the outcome.<br><span class="grad">ARX does the rest.</span></h1>
-      <p class="lead" style="margin-top:24px">An independent Intelligence Operating System. Models, agents and tools that plan, act, check their own work and prove it.</p>
+      <span class="tag" data-i18n="heroEarthTag">ARX · Earth · building in the open</span>
+      <h1 data-i18n="heroEarthTitle">Say the outcome.<br><span class="grad">ARX does the rest.</span></h1>
+      <p class="lead" style="margin-top:24px" data-i18n="heroEarthLead">An independent Intelligence Operating System. Models, agents and tools that plan, act, check their own work and prove it.</p>
     </div>
     <div class="w sky-t">
-      <span class="tag">ARXProman · Sky · beyond the map</span>
-      <h1>Dream beyond.<br><span class="grad">Build forever.</span></h1>
-      <p class="lead" style="margin-top:24px">One Ocean. Many Rivers. A world where every idea gets an agent, and every agent comes home with proof.</p>
+      <span class="tag" data-i18n="heroSkyTag">ARXProman · Sky · beyond the map</span>
+      <h1 data-i18n="heroSkyTitle">Dream beyond.<br><span class="grad">Build forever.</span></h1>
+      <p class="lead" style="margin-top:24px" data-i18n="heroSkyLead">One Ocean. Many Rivers. A world where every idea gets an agent, and every agent comes home with proof.</p>
     </div>
     <p class="type" id="typed"></p>
     <div class="actions">
-      <a class="btn solid" href="#join">Join the crew →</a>
-      <a class="btn" href="/?app=1">Open ARX AI</a>
+      <a class="btn solid" href="#join" data-i18n="joinCrew">Join the crew →</a>
+      <a class="btn" href="/?app=1" data-i18n="openApp">Open ARX AI</a>
     </div>
-    <span class="scroll">SCROLL ↓</span>
+    <span class="scroll" data-i18n="scroll">SCROLL ↓</span>
   </section>
 
   <div class="marquee"><div id="mq"></div></div>
 
   <section id="vision" class="manifest">
-    <p class="eyebrow">01 — Vision</p>
-    <p>Not a chatbot.</p>
-    <p>Not a wrapper.</p>
-    <p>Not another <em>dashboard</em>.</p>
-    <p>An <em>operating system</em> for intelligence.</p>
-    <p>Owned. Open. <em>Verified.</em></p>
+    <p class="eyebrow" data-i18n="visionEyebrow">01 — Vision</p>
+    <p data-i18n="man1">Not a chatbot.</p>
+    <p data-i18n="man2">Not a wrapper.</p>
+    <p data-i18n="man3">Not another <em>dashboard</em>.</p>
+    <p data-i18n="man4">An <em>operating system</em> for intelligence.</p>
+    <p data-i18n="man5">Owned. Open. <em>Verified.</em></p>
   </section>
 
   <section id="core">
-    <p class="eyebrow">02 — The core</p>
-    <h2 class="reveal">Sixteen systems.<br><span class="grad">One mind.</span></h2>
-    <p class="lead reveal">The rest stays classified until launch.</p>
+    <p class="eyebrow" data-i18n="coreEyebrow">02 — The core</p>
+    <h2 class="reveal" data-i18n="coreTitle">Sixteen systems.<br><span class="grad">One mind.</span></h2>
+    <p class="lead reveal" data-i18n="coreLead">The rest stays classified until launch.</p>
     <div class="chips reveal" id="chips"></div>
   </section>
 
   <section id="products">
-    <p class="eyebrow">03 — One platform, many faces</p>
-    <h2 class="reveal">Twelve products.<br><span class="grad">One foundation.</span></h2>
+    <p class="eyebrow" data-i18n="prodsEyebrow">03 — One platform, many faces</p>
+    <h2 class="reveal" data-i18n="prodsTitle">Twelve products.<br><span class="grad">One foundation.</span></h2>
     <div class="grid" id="prods"></div>
   </section>
 
   <section id="lab">
     <div class="split">
       <div class="reveal">
-        <p class="eyebrow">04 — The lab</p>
-        <h2>Where agents<br><span class="grad">learn to work.</span></h2>
-        <p class="lead">Artificial intelligence, computer science, life sciences and medicine. What comes out: our own models, agents and tools.</p>
-        <div class="fields"><div><b>AI</b><small>models</small></div><div><b>CS</b><small>agents</small></div><div><b>BIO</b><small>medicine</small></div></div>
+        <p class="eyebrow" data-i18n="labEyebrow">04 — The lab</p>
+        <h2 data-i18n="labTitle">Where agents<br><span class="grad">learn to work.</span></h2>
+        <p class="lead" data-i18n="labLead">Artificial intelligence, computer science, life sciences and medicine. What comes out: our own models, agents and tools.</p>
+        <div class="fields"><div><b>AI</b><small data-i18n="fieldAi">models</small></div><div><b>CS</b><small data-i18n="fieldCs">agents</small></div><div><b>BIO</b><small data-i18n="fieldBio">medicine</small></div></div>
       </div>
-      <div class="frame reveal tilt"><img src="/showcase/lab.jpg" alt="Robots working in the ARX lab" loading="lazy"></div>
+      <div class="frame reveal tilt"><img src="/showcase/lab.jpg" alt="Robots working in the ARX lab" data-i18n="labAlt" data-i18n-attr="alt" loading="lazy"></div>
     </div>
   </section>
 
   <section>
     <div class="split">
-      <div class="frame reveal tilt"><img src="/showcase/brain.jpg" alt="A brain, half network, half living tissue" loading="lazy"></div>
+      <div class="frame reveal tilt"><img src="/showcase/brain.jpg" alt="A brain, half network, half living tissue" data-i18n="brainAlt" data-i18n-attr="alt" loading="lazy"></div>
       <div class="reveal">
-        <p class="eyebrow">05 — Two halves</p>
-        <h2>Silicon<br><span class="grad">meets life.</span></h2>
-        <p class="lead">One side code, one side biology. We build where the two meet.</p>
+        <p class="eyebrow" data-i18n="halvesEyebrow">05 — Two halves</p>
+        <h2 data-i18n="halvesTitle">Silicon<br><span class="grad">meets life.</span></h2>
+        <p class="lead" data-i18n="halvesLead">One side code, one side biology. We build where the two meet.</p>
       </div>
     </div>
   </section>
@@ -191,59 +206,114 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;max-wi
   <section>
     <div class="split">
       <div class="reveal">
-        <p class="eyebrow">06 — Two worlds</p>
-        <h2>Earth builds.<br><span class="grad">Sky dreams.</span></h2>
-        <p class="lead">ARX keeps its feet on the ground: hardware, code, proof. ARXProman flies: stories, ideas, the next impossible thing.</p>
-        <div class="actions"><button class="btn look2" type="button">Switch worlds ↗</button></div>
+        <p class="eyebrow" data-i18n="worldsEyebrow">06 — Two worlds</p>
+        <h2 data-i18n="worldsTitle">Earth builds.<br><span class="grad">Sky dreams.</span></h2>
+        <p class="lead" data-i18n="worldsLead">ARX keeps its feet on the ground: hardware, code, proof. ARXProman flies: stories, ideas, the next impossible thing.</p>
+        <div class="actions"><button class="btn look2" type="button" data-i18n="switchWorlds">Switch worlds ↗</button></div>
       </div>
-      <div class="frame reveal tilt"><img src="/showcase/realm.jpg" alt="A programmer and an AI in a world of floating books" loading="lazy"></div>
+      <div class="frame reveal tilt"><img src="/showcase/realm.jpg" alt="A programmer and an AI in a world of floating books" data-i18n="realmAlt" data-i18n-attr="alt" loading="lazy"></div>
     </div>
   </section>
 
   <section id="team">
-    <p class="eyebrow">07 — The team</p>
-    <h2 class="reveal">Two programmers.<br><span class="grad">No names.</span></h2>
-    <div class="frame reveal" style="margin-top:30px"><img src="/showcase/poster.jpg" alt="ARX and ARXProman poster" loading="lazy"></div>
+    <p class="eyebrow" data-i18n="teamEyebrow">07 — The team</p>
+    <h2 class="reveal" data-i18n="teamTitle">Two programmers.<br><span class="grad">No names.</span></h2>
+    <div class="frame reveal" style="margin-top:30px"><img src="/showcase/poster.jpg" alt="ARX and ARXProman poster" data-i18n="posterAlt" data-i18n-attr="alt" loading="lazy"></div>
     <div class="team">
-      <div class="who reveal"><div class="av">A</div><b>arx</b><p>Product of Earth.</p></div>
-      <div class="who reveal"><div class="av">P</div><b>arxproman</b><p>Product of multiple universes.</p></div>
+      <div class="who reveal"><div class="av">A</div><b>arx</b><p data-i18n="whoArx">Product of Earth.</p></div>
+      <div class="who reveal"><div class="av">P</div><b>arxproman</b><p data-i18n="whoArxproman">Product of multiple universes.</p></div>
     </div>
-    <p class="motto reveal">One Ocean. <span class="grad">Many Rivers.</span></p>
+    <p class="motto reveal" data-i18n="motto">One Ocean. <span class="grad">Many Rivers.</span></p>
   </section>
 
   <section id="join">
     <div class="join reveal">
-      <p class="eyebrow">08 — Join us</p>
-      <h2>Free programmers wanted.</h2>
-      <p class="lead" style="margin:0 auto">Models, agents, bots, robots, design, research. Bring one skill. Keep your name to yourself if you like.</p>
+      <p class="eyebrow" data-i18n="joinEyebrow">08 — Join us</p>
+      <h2 data-i18n="joinTitle">Free programmers wanted.</h2>
+      <p class="lead" style="margin:0 auto" data-i18n="joinLead">Models, agents, bots, robots, design, research. Bring one skill. Keep your name to yourself if you like.</p>
       <div class="actions">
-        <a class="btn solid" href="https://github.com/arxproman" target="_blank" rel="noopener">github.com/arxproman →</a>
-        <a class="btn" href="https://github.com/arxproman?tab=repositories" target="_blank" rel="noopener">See the repositories</a>
+        <a class="btn solid" href="https://github.com/arxproman" target="_blank" rel="noopener" data-i18n="joinGithub">github.com/arxproman →</a>
+        <a class="btn" href="https://github.com/arxproman?tab=repositories" target="_blank" rel="noopener" data-i18n="joinRepos">See the repositories</a>
       </div>
     </div>
   </section>
 
-  <footer><span>ARX · ARXPROMAN</span><span>ONE OCEAN. MANY RIVERS.</span></footer>
+  <footer><span>ARX · ARXPROMAN</span><span data-i18n="footerRight">ONE OCEAN. MANY RIVERS.</span></footer>
 </div>
 
 <script>
 (function(){
   var html=document.documentElement, still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var lang="en";
+  var FA={
+    docTitle:"ARX — سیستم‌عامل هوش",
+    metaDesc:"ARX یک سیستم‌عامل هوش مستقل است که توسط دو برنامه‌نویس ناشناس، arx و arxproman، ساخته شده است.",
+    ogTitle:"ARX — سیستم‌عامل هوش",
+    navVision:"چشم‌انداز",navCore:"هسته",navProducts:"محصولات",navLab:"آزمایشگاه",navTeam:"تیم",navJoin:"پیوستن",
+    heroEarthTag:"ARX · زمین · ساخت آشکار",
+    heroEarthTitle:'نتیجه را بگو.<br><span class="grad">ARX بقیه‌اش را انجام می‌دهد.</span>',
+    heroEarthLead:"یک سیستم‌عامل هوش مستقل. مدل‌ها، عامل‌ها و ابزارهایی که برنامه‌ریزی می‌کنند، عمل می‌کنند، کار خود را می‌سنجند و آن را ثابت می‌کنند.",
+    heroSkyTag:"ARXProman · آسمان · فراتر از نقشه",
+    heroSkyTitle:'خیال را فراتر ببر.<br><span class="grad">همیشه بساز.</span>',
+    heroSkyLead:"یک اقیانوس. رودخانه‌های فراوان. دنیایی که هر ایده یک عامل می‌گیرد و هر عامل با مدرک بازمی‌گردد.",
+    joinCrew:"به تیم بپیوندید ←",openApp:"ARX AI را باز کن",scroll:"پیمایش ↓",
+    visionEyebrow:"۰۱ — چشم‌انداز",
+    man1:"یک چت‌بات نیست.",man2:"یک لایه نازک نیست.",man3:"یک <em>داشبورد</em> دیگر نیست.",
+    man4:"یک <em>سیستم‌عامل</em> برای هوش است.",man5:"متعلق به ما. آزاد. <em>تأییدشده.</em>",
+    coreEyebrow:"۰۲ — هسته",coreTitle:'شانزده سامانه.<br><span class="grad">یک ذهن.</span>',coreLead:"بقیه تا زمان عرضه محرمانه می‌ماند.",
+    prodsEyebrow:"۰۳ — یک بستر، چند چهره",prodsTitle:'دوازده محصول.<br><span class="grad">یک بنیاد.</span>',
+    labEyebrow:"۰۴ — آزمایشگاه",labTitle:'جایی که عامل‌ها<br><span class="grad">کار کردن می‌آموزند.</span>',
+    labLead:"هوش مصنوعی، علوم رایانه، علوم زیستی و پزشکی. حاصلش: مدل‌ها، عامل‌ها و ابزارهای خودمان.",
+    fieldAi:"مدل‌ها",fieldCs:"عامل‌ها",fieldBio:"پزشکی",labAlt:"ربات‌ها در آزمایشگاه ARX مشغول کار",
+    halvesEyebrow:"۰۵ — دو نیمه",halvesTitle:'سیلیکون<br><span class="grad">با زندگی روبه‌رو می‌شود.</span>',
+    halvesLead:"یک سوی کد، یک سوی زیست‌شناسی. ما جایی می‌سازیم که این دو به هم می‌رسند.",
+    brainAlt:"مغزی نیمه شبکه، نیمه بافت زنده",
+    worldsEyebrow:"۰۶ — دو جهان",worldsTitle:'زمین می‌سازد.<br><span class="grad">آسمان رؤیا می‌بیند.</span>',
+    worldsLead:"ARX پا روی زمین دارد: سخت‌افزار، کد، اثبات. ARXProman پرواز می‌کند: داستان، ایده، کار بعدی که ناممکن بود.",
+    switchWorlds:"تغییر جهان ↗",realmAlt:"یک برنامه‌نویس و یک هوش مصنوعی در دنیای کتاب‌های شناور",
+    teamEyebrow:"۰۷ — تیم",teamTitle:'دو برنامه‌نویس.<br><span class="grad">بی‌نام.</span>',posterAlt:"پوستر ARX و ARXProman",
+    whoArx:"محصول زمین.",whoArxproman:"محصول جهان‌های گوناگون.",
+    motto:'یک اقیانوس. <span class="grad">رودخانه‌های فراوان.</span>',
+    joinEyebrow:"۰۸ — به ما بپیوندید",joinTitle:"برنامه‌نویس آزاد می‌خواهیم.",
+    joinLead:"مدل، عامل، ربات، طراحی، پژوهش. یک مهارت بیاورید. اگر خواستید، نامتان را پنهان نگه دارید.",
+    joinGithub:"github.com/arxproman ←",joinRepos:"مشاهده مخزن‌ها",
+    footerRight:"یک اقیانوس. رودخانه‌های فراوان."
+  };
+  var EN_DYN={
+    boot:"INTELLIGENCE OPERATING SYSTEM",lookEarth:"ARXProman · Sky →",lookSky:"← ARX · Earth",
+    firstWave:"FIRST WAVE",soon:"SOON",langBtn:"فا",langLabel:"Switch to Persian",
+    typedEarth:["> build me a research agent","> plan → act → verify → prove","> status: completed ✓"],
+    typedSky:["> open a door to another world","> every idea gets an agent","> one ocean, many rivers"]
+  };
+  var FA_DYN={
+    boot:"سیستم‌عامل هوش",lookEarth:"آسمان · ARXProman",lookSky:"زمین · ARX",
+    firstWave:"موج اول",soon:"به‌زودی",langBtn:"EN",langLabel:"Switch to English",
+    typedEarth:["> برای من یک عامل پژوهش بساز","> برنامه‌ریزی ← اجرا ← بررسی ← اثبات","> وضعیت: تکمیل شد ✓"],
+    typedSky:["> دریچه‌ای به دنیایی دیگر باز کن","> هر ایده یک عامل می‌گیرد","> یک اقیانوس، رودخانه‌های فراوان"]
+  };
+  function T(k){return (lang==="fa"?FA_DYN:EN_DYN)[k]}
+  var nodes=[].slice.call(document.querySelectorAll("[data-i18n]"));
+  var orig=nodes.map(function(el){
+    var attr=el.getAttribute("data-i18n-attr");
+    return {el:el,key:el.getAttribute("data-i18n"),attr:attr,val:attr?el.getAttribute(attr):el.innerHTML};
+  });
   var core=["Intent Compiler","Context OS","Memory OS","State Ledger","Agent Harness","Capability Graph","Outcome Contracts","ARX Connect","Skills OS","Trust Fabric","Model Negotiator","Trust Passport","Observability","Experience Compiler","Agent Handoff","Digital Twin"];
   var prods=["Chat","Personal","Work","Dev","Research","Studio","Browser","Computer","Bots","API","Enterprise","Robotics"];
   document.getElementById("chips").innerHTML=core.map(function(c,i){return '<span class="chip"><small>'+String(i+1).padStart(2,"0")+'</small>'+c+'</span>'}).join("");
   document.getElementById("prods").innerHTML=prods.map(function(p,i){return '<div class="card reveal tilt"><span>'+(i<4?"FIRST WAVE":"SOON")+'</span><b>ARX '+p+'</b></div>'}).join("");
   var m=prods.map(function(p){return "ARX "+p}).concat(core).map(function(x){return "<span>"+x+"</span>"}).join("");document.getElementById("mq").innerHTML=m+m;
 
-  var boot=document.getElementById("boot"),bt=document.getElementById("bootT"),msg="INTELLIGENCE OPERATING SYSTEM",k=0,seen=null;
+  var boot=document.getElementById("boot"),bt=document.getElementById("bootT"),msg=T("boot"),k=0,seen=null;
   try{seen=sessionStorage.getItem("arx-boot")}catch(e){}
   if(seen||still){boot.classList.add("off")}else{
     var bi=setInterval(function(){bt.textContent=msg.slice(0,++k);if(k>=msg.length){clearInterval(bi);setTimeout(function(){boot.classList.add("off");try{sessionStorage.setItem("arx-boot","1")}catch(e){}},500)}},38);
   }
 
-  var lines={earth:["> build me a research agent","> plan → act → verify → prove","> status: completed ✓"],sky:["> open a door to another world","> every idea gets an agent","> one ocean, many rivers"]},ty=document.getElementById("typed"),li=0,ci=0,del=false;
-  function resetType(){li=0;ci=0;del=false}
-  (function tick(){var L=lines[html.dataset.look][li%3];ty.textContent=L.slice(0,ci);if(!del&&ci<L.length)ci++;else if(!del){del=true;return setTimeout(tick,1600)}else if(ci>0)ci--;else{del=false;li++}setTimeout(tick,del?18:45)})();
+  var ty=document.getElementById("typed"),li=0,ci=0,del=false;
+  function resetType(){li=0;ci=0;del=false;ty.textContent=lang==="fa"?T("typed"+(html.dataset.look==="earth"?"Earth":"Sky"))[0]:""}
+  (function tick(){var L=T("typed"+(html.dataset.look==="earth"?"Earth":"Sky"))[li%3];
+    if(lang==="fa"){ty.textContent=L;return setTimeout(tick,2600)}
+    ty.textContent=L.slice(0,ci);if(!del&&ci<L.length)ci++;else if(!del){del=true;return setTimeout(tick,1600)}else if(ci>0)ci--;else{del=false;li++}setTimeout(tick,del?18:45)})();
 
   var cur=document.getElementById("cursor");
   addEventListener("pointermove",function(e){cur.style.left=e.clientX+"px";cur.style.top=e.clientY+"px";var t=e.target.closest&&e.target.closest(".tilt");if(!t||still)return;var r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.transform="perspective(800px) rotateY("+x*8+"deg) rotateX("+(-y*8)+"deg)"},{passive:true});
@@ -257,13 +327,25 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;max-wi
     if(!still&&Math.random()<.012)shoot.push({x:Math.random()*sc.width,y:Math.random()*sc.height*.4,l:1});
     shoot=shoot.filter(function(s){s.x+=14;s.y+=6;s.l-=.02;sx.globalAlpha=Math.max(0,s.l);var g=sx.createLinearGradient(s.x,s.y,s.x-140,s.y-60);g.addColorStop(0,"#fff");g.addColorStop(1,"rgba(255,255,255,0)");sx.strokeStyle=g;sx.lineWidth=2;sx.beginPath();sx.moveTo(s.x,s.y);sx.lineTo(s.x-140,s.y-60);sx.stroke();return s.l>0});sx.globalAlpha=1})(0);
 
-  var btn=document.getElementById("lookBtn"),cv=document.getElementById("flight"),cx=cv.getContext("2d");
-  function set(w){html.dataset.look=w;btn.textContent=w==="earth"?"ARXProman · Sky →":"← ARX · Earth";try{localStorage.setItem("arx-world",w)}catch(e){}}
+  var btn=document.getElementById("lookBtn"),lb=document.getElementById("langBtn"),cv=document.getElementById("flight"),cx=cv.getContext("2d");
+  function set(w){html.dataset.look=w;btn.textContent=w==="earth"?T("lookEarth"):T("lookSky");try{localStorage.setItem("arx-world",w)}catch(e){}}
   function fly(to){if(still){set(to);resetType();return}cv.width=innerWidth;cv.height=innerHeight;var P=[],t0=performance.now(),sw=false;for(var i=0;i<400;i++)P.push([Math.random()*2-1,Math.random()*2-1,Math.random()]);
     (function f(t){var p=(t-t0)/1400;if(p>=1){cx.clearRect(0,0,cv.width,cv.height);return}var w=cv.width/2,h=cv.height/2,sp=Math.sin(p*Math.PI);cx.fillStyle="rgba(0,0,0,"+(.25+sp*.5)+")";cx.fillRect(0,0,cv.width,cv.height);cx.strokeStyle=to==="sky"?"#ffd2a0":"#9fe8ff";
       P.forEach(function(q){q[2]-=.02+sp*.05;if(q[2]<=.01)q[2]=1;var x=w+q[0]/q[2]*w*.5,y=h+q[1]/q[2]*h*.5,z2=q[2]+.05+sp*.15,x2=w+q[0]/z2*w*.5,y2=h+q[1]/z2*h*.5;cx.lineWidth=(1-q[2])*2.5;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x2,y2);cx.stroke()});
       if(!sw&&p>.45){sw=true;set(to);resetType()}if(p>.4&&p<.55){cx.fillStyle="rgba(255,255,255,"+Math.max(0,1-Math.abs(p-.475)*14)+")";cx.fillRect(0,0,cv.width,cv.height)}requestAnimationFrame(f)})(t0)}
+  function applyLang(next){
+    lang=next==="fa"?"fa":"en";
+    html.lang=lang;html.dir=lang==="fa"?"rtl":"ltr";
+    orig.forEach(function(o){var v=lang==="fa"&&FA[o.key]!=null?FA[o.key]:o.val;if(o.attr)o.el.setAttribute(o.attr,v);else o.el.innerHTML=v});
+    document.querySelectorAll("#prods .card span").forEach(function(el,i){el.textContent=i<4?T("firstWave"):T("soon")});
+    lb.textContent=T("langBtn");lb.setAttribute("aria-label",T("langLabel"));
+    msg=T("boot");if(!boot.classList.contains("off")){k=0;bt.textContent=lang==="fa"?msg:""}
+    set(html.dataset.look);resetType();
+    try{localStorage.setItem("arx-lang",lang)}catch(e){}
+  }
   var saved=null;try{saved=localStorage.getItem("arx-world")}catch(e){}set(saved==="sky"?"sky":"earth");
+  var savedLang=null;try{savedLang=localStorage.getItem("arx-lang")}catch(e){}applyLang(savedLang==="fa"?"fa":"en");
+  lb.addEventListener("click",function(){applyLang(lang==="en"?"fa":"en")});
   function toggle(){fly(html.dataset.look==="earth"?"sky":"earth")}
   btn.addEventListener("click",toggle);document.querySelector(".look2").addEventListener("click",toggle);
 
