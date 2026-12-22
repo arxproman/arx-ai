@@ -53,8 +53,19 @@
     }));
   }
 
-  /* ---------- light theme: ringed planet ---------- */
-  function planetScene(q) {
+  /* ---------- light theme / sky theme: ringed planet ---------- */
+  function planetScene(q, sky) {
+    const P = sky
+      ? { deep: "vec3(0.36,0.14,0.56)", sand: "vec3(0.96,0.48,0.26)", cream: "vec3(1.0,0.84,0.62)",
+          polar: "vec3(0.65,0.34,1.0)", rim: "vec3(1.0,0.46,0.82)", ringA: "vec3(0.98,0.56,0.28)",
+          ringB: "vec3(1.0,0.88,0.66)", ringC: "vec3(0.74,0.46,1.0)", air: 0xff9d5c,
+          grain: 0xd9a4ff, grain2: 0xffb570, stars: [0xffffff, 0xffc799, 0xd9a8ff, 0xff9e7a],
+          sun: 0xffd9b8, amb: 0x4c2c7a }
+      : { deep: "vec3(0.60,0.36,0.20)", sand: "vec3(0.88,0.66,0.40)", cream: "vec3(1.0,0.90,0.70)",
+          polar: "vec3(0.45,0.62,0.78)", rim: "vec3(0.30,0.62,1.0)", ringA: "vec3(0.80,0.60,0.40)",
+          ringB: "vec3(1.0,0.90,0.74)", ringC: "vec3(0.62,0.82,1.0)", air: 0x5bb4ff,
+          grain: 0x8fc9ff, grain2: 0xffdca6, stars: [0xffffff, 0xbfe0ff, 0xffe2b8, 0xd5c8ff],
+          sun: 0xfff1dc, amb: 0x36507a };
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 200);
     camera.position.set(0, 0, 11);
@@ -83,10 +94,10 @@
           float warp = fbm(vP * vec3(3.0, 9.0, 3.0) + vec3(uTime * 0.02, 0.0, 0.0)) - 0.5;
           float lat = vP.y + warp * 0.085;
           float bands = 0.5 + 0.28*sin(lat*19.0) + 0.16*sin(lat*41.0+1.3) + 0.09*sin(lat*83.0);
-          vec3 deep = vec3(0.60,0.36,0.20), sand = vec3(0.88,0.66,0.40), cream = vec3(1.0,0.90,0.70);
+          vec3 deep = ${P.deep}, sand = ${P.sand}, cream = ${P.cream};
           vec3 c = mix(deep, sand, smoothstep(0.12,0.5,bands));
           c = mix(c, cream, smoothstep(0.52,0.9,bands));
-          c = mix(c, vec3(0.45,0.62,0.78), smoothstep(0.72,1.0,abs(vP.y)) * 0.65);
+          c = mix(c, ${P.polar}, smoothstep(0.72,1.0,abs(vP.y)) * 0.65);
           c *= 0.9 + 0.2 * fbm(vP * vec3(10.0, 34.0, 10.0));
           vec3 N = normalize(vW);
           float d = dot(N, uSun);
@@ -97,7 +108,7 @@
           float sh = step(0.0, k) * smoothstep(uIn-0.03, uIn+0.03, r) * (1.0 - smoothstep(uOut-0.05, uOut, r));
           light *= 1.0 - 0.55 * sh;
           float rim = pow(1.0 - max(dot(N, normalize(vV)), 0.0), 3.0);
-          vec3 col = c * (0.075 + 1.12 * light) + vec3(0.30,0.62,1.0) * rim * (0.12 + 0.6 * max(d, 0.0));
+          vec3 col = c * (0.075 + 1.12 * light) + ${P.rim} * rim * (0.12 + 0.6 * max(d, 0.0));
           gl_FragColor = vec4(col, 1.0);
         }`
     }));
@@ -106,7 +117,7 @@
     const pole = new THREE.Vector3(0, 1, 0).transformDirection(system.matrixWorld);
     planet.material.uniforms.uPole.value.copy(pole);
 
-    const air = atmosphere(1.385, 0x5bb4ff, 1.6, 0.8);
+    const air = atmosphere(1.385, P.air, 1.6, 0.8);
     system.add(air);
 
     // Rings: radius drives colour and gaps, and the planet throws its shadow on them.
@@ -126,8 +137,8 @@
           a *= 1.0 - 0.93 * smoothstep(0.620,0.635,t) * (1.0 - smoothstep(0.685,0.700,t));
           a *= 1.0 - 0.80 * smoothstep(0.880,0.885,t) * (1.0 - smoothstep(0.896,0.902,t));
           a *= 0.42 + 0.72 * grain;
-          vec3 c = mix(vec3(0.80,0.60,0.40), vec3(1.0,0.90,0.74), smoothstep(0.05,0.5,t));
-          c = mix(c, vec3(0.62,0.82,1.0), smoothstep(0.55,1.0,t) * 0.8);
+          vec3 c = mix(${P.ringA}, ${P.ringB}, smoothstep(0.05,0.5,t));
+          c = mix(c, ${P.ringC}, smoothstep(0.55,1.0,t) * 0.8);
           vec3 p = vWorld - uCenter;
           float along = dot(p, uSun);
           float off = length(p - uSun * along);
@@ -145,7 +156,7 @@
     for (let i = 0; i < gN; i++) {
       const r = rand(INNER, OUTER + 0.7);
       gs.push([r, Math.random() * TAU, 0.42 / Math.pow(r, 1.5), rand(-0.018, 0.018)]);
-      tint.set(r > 2.5 ? 0x8fc9ff : 0xffdca6).multiplyScalar(rand(0.4, 1));
+      tint.set(r > 2.5 ? P.grain : P.grain2).multiplyScalar(rand(0.4, 1));
       gc.set([tint.r, tint.g, tint.b], i * 3);
     }
     const gGeo = new THREE.BufferGeometry();
@@ -165,11 +176,11 @@
       return { m, r, a: i * 1.9, w: 0.42 / Math.pow(r, 1.5) * 2.2 };
     });
 
-    const stars = starField(q.low ? 900 : 2600, 24, 80, [0xffffff, 0xbfe0ff, 0xffe2b8, 0xd5c8ff], 0.17, 0.85, dot);
+    const stars = starField(q.low ? 900 : 2600, 24, 80, P.stars, 0.17, 0.85, dot);
     scene.add(stars);
-    const sun = new THREE.DirectionalLight(0xfff1dc, 1.5);
+    const sun = new THREE.DirectionalLight(P.sun, 1.5);
     sun.position.copy(SUN).multiplyScalar(20);
-    scene.add(sun, new THREE.AmbientLight(0x36507a, 0.55));
+    scene.add(sun, new THREE.AmbientLight(P.amb, 0.55));
 
     return {
       render(renderer, w, h, dt, t, view) {
@@ -522,7 +533,7 @@
     if (current) dispose(current.scenes);
     renderer.setClearColor(0x000000, 0);
     const q = { low };
-    current = theme === "arx" ? fullScreen(coreScene(q, dotTexture())) : theme === "godseye" ? null : theme === "light" ? globeTheme(q) : theme === "galaxy" ? planetScene(q) : theme === "eye" ? fullScreen(eyeScene(q)) : globeTheme(q);
+    current = theme === "arx" ? fullScreen(coreScene(q, dotTexture())) : theme === "godseye" ? null : theme === "light" ? globeTheme(q) : theme === "galaxy" ? planetScene(q) : theme === "sky" ? planetScene(q, true) : theme === "eye" ? fullScreen(eyeScene(q)) : globeTheme(q);
     if (still) { time = 6; draw(performance.now()); setTimeout(() => draw(performance.now()), 900); }
   }
 

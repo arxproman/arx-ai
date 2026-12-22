@@ -9,6 +9,9 @@
 <meta property="og:image" content="/showcase/poster.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2303060d'/%3E%3Ctext x='16' y='23' font-size='20' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%234fd8ff'%3EA%3C/text%3E%3C/svg%3E">
 <style>
+@font-face{font-family:Vazirmatn;src:url(fonts/Vazirmatn-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url(fonts/Vazirmatn-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Lalezar;src:url(fonts/Lalezar.woff2) format("woff2");font-weight:400;font-display:swap}
 :root{--ink:#eef4ff;--dim:#93a3c0;--a:#4fd8ff;--b:#7b5cff;--bg:#03060d;--glass:rgba(10,16,30,.55);--line:rgba(140,180,255,.16)}
 html[data-look="sky"]{--a:#ffb86b;--b:#b07cff;--bg:#0a0518;--glass:rgba(24,12,44,.5);--line:rgba(255,190,140,.18)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -22,6 +25,8 @@ html[data-look="earth"] .sky,html[data-look="sky"] .earth{opacity:0}
 .earth .grid{position:absolute;inset:-50% -50% 0;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/60px 60px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/60px 60px;transform:perspective(600px) rotateX(70deg) translateY(30%);animation:gridrun 6s linear infinite;-webkit-mask:linear-gradient(transparent,#000 60%);mask:linear-gradient(transparent,#000 60%)}
 .earth .glow{position:absolute;inset:0;background:radial-gradient(60% 50% at 70% 40%,rgba(79,216,255,.18),transparent 70%),radial-gradient(50% 40% at 20% 80%,rgba(123,92,255,.16),transparent 70%)}
 #cube3d{position:absolute;inset:0}
+#stage3d{position:fixed;inset:0;z-index:0;pointer-events:none;transition:opacity 1.2s}
+html[data-look="sky"] #stage3d{opacity:.9}
 .sky .l{position:absolute;inset:-6%;background-position:center;background-size:cover}
 .sky .poster{background-image:url(/showcase/poster.jpg);animation:kb 34s ease-in-out infinite alternate;opacity:.55}
 .sky .realm{background-image:url(/showcase/realm.jpg);mix-blend-mode:screen;opacity:.35;animation:drift 50s ease-in-out infinite alternate}
@@ -96,10 +101,10 @@ html[data-look="earth"] .hero .earth-t,html[data-look="sky"] .hero .sky-t{displa
 .fields{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
 .fields div{padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--glass)}
 .fields b{font-size:28px;display:block}.fields small{color:var(--dim)}
-.team{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px;direction:ltr}
 .who{padding:30px;border-radius:20px;border:1px solid var(--line);background:var(--glass);text-align:center}
 .who .av{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-size:34px;font-weight:800;color:#000}
-.who:first-child .av{background:linear-gradient(135deg,#4fd8ff,#7b5cff)}.who:last-child .av{background:linear-gradient(135deg,#ffb86b,#b07cff)}
+.who.arx .av{background:linear-gradient(135deg,#4fd8ff,#7b5cff)}.who.sky .av{background:linear-gradient(135deg,#ffb86b,#b07cff)}
 .who b{font:700 22px ui-monospace,monospace}.who p{color:var(--dim);font-size:14px}
 .motto{text-align:center;font-size:clamp(22px,3vw,36px);font-weight:700;margin-top:40px}
 .join{text-align:center;border:1px solid var(--line);border-radius:30px;background:var(--glass);backdrop-filter:blur(14px);padding:80px 24px;position:relative;overflow:hidden}
@@ -110,14 +115,15 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;max-wi
 .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-html[lang="fa"]{font-family:Tahoma,"Segoe UI",system-ui,-apple-system,sans-serif}
+html[lang="fa"]{font-family:Vazirmatn,Tahoma,"Segoe UI",system-ui,sans-serif}
+html[lang="fa"] h1,html[lang="fa"] h2,html[lang="fa"] .motto,html[lang="fa"] .manifest p:not(.eyebrow){font-family:Lalezar,Vazirmatn,sans-serif;font-weight:400}
 html[lang="fa"] .eyebrow,html[lang="fa"] #boot i,html[lang="fa"] .scroll,html[lang="fa"] footer,html[lang="fa"] .card span,html[lang="fa"] .tag,html[lang="fa"] .look,html[lang="fa"] .lang{letter-spacing:0}
 html[lang="fa"] .eyebrow,html[lang="fa"] .tag,html[lang="fa"] .type,html[lang="fa"] .look,html[lang="fa"] .lang{font-family:inherit}
-html[lang="fa"] .type{font-family:Tahoma,"Segoe UI",system-ui,sans-serif;font-size:clamp(14px,1.3vw,17px)}
-html[lang="fa"] h1{font-size:clamp(38px,6.2vw,88px);line-height:1.15;letter-spacing:0}
-html[lang="fa"] h2{font-size:clamp(30px,4.6vw,60px);line-height:1.15;letter-spacing:0}
+html[lang="fa"] .type{font-family:Vazirmatn,Tahoma,sans-serif;font-size:clamp(14px,1.3vw,17px)}
+html[lang="fa"] h1{font-size:clamp(40px,6.4vw,92px);line-height:1.2;letter-spacing:0}
+html[lang="fa"] h2{font-size:clamp(32px,4.8vw,62px);line-height:1.2;letter-spacing:0}
 html[lang="fa"] .lead{line-height:1.75}
-html[lang="fa"] #boot i{font-family:inherit}
+html[lang="fa"] #boot i{font-family:Vazirmatn,Tahoma,sans-serif}
 html[lang="fa"] .chip small{margin-right:0;margin-inline-end:8px}
 html[lang="fa"] .marquee div{animation-name:mqr}
 </style>
@@ -126,8 +132,9 @@ html[lang="fa"] .marquee div{animation-name:mqr}
 <div id="boot"><div><b>ARX</b><i id="bootT"></i></div></div>
 <canvas id="flight"></canvas>
 <div id="cursor"></div>
-<div class="world earth"><div class="photo"></div><div class="glow"></div><div class="grid"></div><div id="cube3d"></div></div>
+<div class="world earth"><div class="photo"></div><div class="glow"></div><div class="grid"></div></div>
 <div class="world sky"><div class="l poster"></div><div class="l realm"></div><div class="neb n1"></div><div class="neb n2"></div><div class="neb n3"></div><canvas id="stars"></canvas><div class="veil"></div></div>
+<div id="stage3d"><div id="cube3d"></div></div>
 
 <nav>
   <a class="logo" href="#top">ARX</a>
@@ -220,8 +227,8 @@ html[lang="fa"] .marquee div{animation-name:mqr}
     <h2 class="reveal" data-i18n="teamTitle">Two programmers.<br><span class="grad">No names.</span></h2>
     <div class="frame reveal" style="margin-top:30px"><img src="/showcase/poster.jpg" alt="ARX and ARXProman poster" data-i18n="posterAlt" data-i18n-attr="alt" loading="lazy"></div>
     <div class="team">
-      <div class="who reveal"><div class="av">A</div><b>arx</b><p data-i18n="whoArx">Product of Earth.</p></div>
-      <div class="who reveal"><div class="av">P</div><b>arxproman</b><p data-i18n="whoArxproman">Product of multiple universes.</p></div>
+      <div class="who sky reveal"><div class="av">P</div><b>arxproman</b><p data-i18n="whoArxproman">Product of multiple universes.</p></div>
+      <div class="who arx reveal"><div class="av">A</div><b>arx</b><p data-i18n="whoArx">Product of Earth.</p></div>
     </div>
     <p class="motto reveal" data-i18n="motto">One Ocean. <span class="grad">Many Rivers.</span></p>
   </section>
@@ -328,7 +335,7 @@ html[lang="fa"] .marquee div{animation-name:mqr}
     shoot=shoot.filter(function(s){s.x+=14;s.y+=6;s.l-=.02;sx.globalAlpha=Math.max(0,s.l);var g=sx.createLinearGradient(s.x,s.y,s.x-140,s.y-60);g.addColorStop(0,"#fff");g.addColorStop(1,"rgba(255,255,255,0)");sx.strokeStyle=g;sx.lineWidth=2;sx.beginPath();sx.moveTo(s.x,s.y);sx.lineTo(s.x-140,s.y-60);sx.stroke();return s.l>0});sx.globalAlpha=1})(0);
 
   var btn=document.getElementById("lookBtn"),lb=document.getElementById("langBtn"),cv=document.getElementById("flight"),cx=cv.getContext("2d");
-  function set(w){html.dataset.look=w;btn.textContent=w==="earth"?T("lookEarth"):T("lookSky");try{localStorage.setItem("arx-world",w)}catch(e){}}
+  function set(w){html.dataset.look=w;btn.textContent=w==="earth"?T("lookEarth"):T("lookSky");if(window.ArxScenes)ArxScenes.setTheme(w==="sky"?"sky":"arx");try{localStorage.setItem("arx-world",w)}catch(e){}}
   function fly(to){if(still){set(to);resetType();return}cv.width=innerWidth;cv.height=innerHeight;var P=[],t0=performance.now(),sw=false;for(var i=0;i<400;i++)P.push([Math.random()*2-1,Math.random()*2-1,Math.random()]);
     (function f(t){var p=(t-t0)/1400;if(p>=1){cx.clearRect(0,0,cv.width,cv.height);return}var w=cv.width/2,h=cv.height/2,sp=Math.sin(p*Math.PI);cx.fillStyle="rgba(0,0,0,"+(.25+sp*.5)+")";cx.fillRect(0,0,cv.width,cv.height);cx.strokeStyle=to==="sky"?"#ffd2a0":"#9fe8ff";
       P.forEach(function(q){q[2]-=.02+sp*.05;if(q[2]<=.01)q[2]=1;var x=w+q[0]/q[2]*w*.5,y=h+q[1]/q[2]*h*.5,z2=q[2]+.05+sp*.15,x2=w+q[0]/z2*w*.5,y2=h+q[1]/z2*h*.5;cx.lineWidth=(1-q[2])*2.5;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x2,y2);cx.stroke()});
@@ -356,7 +363,7 @@ html[lang="fa"] .marquee div{animation-name:mqr}
 <script src="/showcase/three.min.js"></script>
 <script src="/showcase/scenes.js"></script>
 <script>
-if(window.ArxScenes){var cube=document.getElementById("cube3d");window.ArxScenes.init(cube,{theme:"arx",low:(navigator.hardwareConcurrency||4)<4,still:matchMedia("(prefers-reduced-motion: reduce)").matches});
+if(window.ArxScenes){var cube=document.getElementById("cube3d");window.ArxScenes.init(cube,{theme:document.documentElement.dataset.look==="sky"?"sky":"arx",low:(navigator.hardwareConcurrency||4)<4,still:matchMedia("(prefers-reduced-motion: reduce)").matches});
 addEventListener("scroll",function(){cube.style.opacity=Math.max(.25,1-scrollY/innerHeight*.8)},{passive:true})}
 </script>
 </body>
