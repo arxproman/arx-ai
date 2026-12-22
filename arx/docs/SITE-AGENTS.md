@@ -25,7 +25,7 @@ Live addresses:
 
 ## 3. Where the files are
 
-Repository: `maddixmhn/arx-ai` on GitHub, branch `main`.
+Repository: `maddixmhn/arx-ai` on GitHub. Work on the branch **`arx-site`**.
 
 | Path | What it is |
 |---|---|
@@ -44,7 +44,7 @@ The rest of the repository is the ARX AI desktop app. Leave it alone for site wo
 No build is needed for the site:
 
 ```bash
-git clone https://github.com/maddixmhn/arx-ai.git
+git clone -b arx-site https://github.com/maddixmhn/arx-ai.git
 cd arx-ai/arx
 python3 -m http.server 4420 -d public
 # open http://127.0.0.1:4420/showcase/index.html
@@ -58,10 +58,10 @@ Before you finish, check:
 
 ## 5. Publishing
 
-- Pushing to `main` deploys automatically on Vercel (project `arx-ai`, root folder `arx`). It's live in about 2 minutes.
-- Use small commits with clear messages.
-- For big changes, open a pull request first so the owner can review it.
-- Never force-push to `main`.
+- Commit and push to the `arx-site` branch. Vercel builds a preview of each push.
+- When a change is ready, open a pull request from `arx-site` into `main`. The owner reviews and merges it.
+- Merging into `main` publishes the live site in about 2 minutes.
+- Use small commits with clear messages. Never push or force-push to `main` directly.
 
 ## 6. Style
 
@@ -73,7 +73,7 @@ Before you finish, check:
 ## 7. Prompt to paste into OpenCode or ChatGPT
 
 ```
-You are working on the ARX public site in the repo maddixmhn/arx-ai.
+You are working on the ARX public site in the repo maddixmhn/arx-ai, branch arx-site.
 First read arx/docs/SITE-AGENTS.md and follow its hard rules exactly:
 anonymity (only "arx" and "arxproman"), no other projects, two themes
 (ARX Earth 3D cube / ARXProman Sky anime space), no secrets.
