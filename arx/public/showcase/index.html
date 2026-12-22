@@ -66,6 +66,18 @@
   .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1); }
   .reveal.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+  /* 3D block cube behind the page, on dark purple. */
+  html { background: radial-gradient(80% 60% at 60% 25%, #23124a 0%, #0b0718 60%, #000 100%) fixed #000; }
+  body { background: transparent !important; }
+  .cube3d { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+  .cube3d::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(0 0 0 / 0.7) 0%, rgb(0 0 0 / 0.15) 55%, transparent 100%); }
+  .cube3d canvas { width: 100% !important; height: 100% !important; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-top: 2.5rem; }
+  .card { padding: 1.6rem; border: 1px solid var(--line); border-radius: 18px; background: rgb(10 8 22 / 0.6); backdrop-filter: blur(12px); }
+  .card .num { font-family: ui-monospace, monospace; font-size: 0.8rem; letter-spacing: 0.2em; color: #8b7cf6; }
+  .card h3 { margin: 0.8rem 0 0.5rem; font-size: 1.2rem; }
+  .card p { margin: 0; color: #b9b4cc; line-height: 1.6; }
+  nav { background: rgb(0 0 0 / 0.55); backdrop-filter: blur(18px); box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.55); clip-path: inset(0 -100vmax); }
 </style>
 </head>
 <body>
@@ -78,6 +90,7 @@
     <a class="btn btn-solid" href="/?app=1">Open ARX</a>
   </nav>
 
+  <div class="cube3d" id="cube3d" aria-hidden="true"></div>
   <header class="hero">
     <p class="eyebrow">01 — Introducing</p>
     <h1>The workspace<br />you run with <em>your hands.</em></h1>
@@ -128,8 +141,37 @@
     </div>
   </section>
 
+  <section id="plan">
+    <p class="eyebrow">04 — The plan</p>
+    <h2 class="reveal">One open AI suite, built by its own team.</h2>
+    <div class="cards reveal">
+      <div class="card"><span class="num">01</span><h3>Our own models</h3><p>Small, specialized models trained on open data and open resources, one for each job, instead of one rented model for everything.</p></div>
+      <div class="card"><span class="num">02</span><h3>Harness and agents</h3><p>A harness that runs coding agents and task agents on your own computer. ARX AI is the first piece of it.</p></div>
+      <div class="card"><span class="num">03</span><h3>Bots and robots</h3><p>Assistants you talk to every day, and the software that drives real robots, on the same agents and models.</p></div>
+      <div class="card"><span class="num">04</span><h3>Setup that just works</h3><p>Context, skills and MCP servers come installed and connected, so people use AI instead of configuring it.</p></div>
+      <div class="card"><span class="num">05</span><h3>Every category</h3><p>Vision, voice, code, science, design and data, each one built on open tools from GitHub and released back to it.</p></div>
+      <div class="card"><span class="num">06</span><h3>The gaps first</h3><p>We map what AI still does badly and build there first.</p></div>
+    </div>
+  </section>
+
+  <section id="team">
+    <p class="eyebrow">05 — Team</p>
+    <h2 class="reveal">Two programmers. No names.</h2>
+    <p class="lead">ARX is built by two anonymous developers, <strong>arx</strong> and <strong>arxproman</strong>. The work speaks for them.</p>
+  </section>
+
+  <section id="join">
+    <p class="eyebrow">06 — Join us</p>
+    <h2 class="reveal">Join the free programmers' team.</h2>
+    <p class="lead">We need people who build: model training and data, agents and MCP, frontend and 3D, mobile, robotics, DevOps and security, design and writing. Remote, open source, no names required.</p>
+    <div class="actions">
+      <a class="btn btn-solid" href="https://github.com/arxproman" target="_blank" rel="noopener">github.com/arxproman</a>
+      <a class="btn" href="https://github.com/arxproman?tab=repositories" target="_blank" rel="noopener">See the repositories</a>
+    </div>
+  </section>
+
   <section class="cta">
-    <p class="eyebrow">04 — Try it</p>
+    <p class="eyebrow">07 — Try it</p>
     <h2 class="reveal">Open it and raise a hand.</h2>
     <p>The web version runs the screens. Voice and the agent need the desktop app.</p>
     <div class="actions"><a class="btn btn-solid" href="/?app=1">Open ARX</a></div>
@@ -138,6 +180,17 @@
   <footer><span>ARX AI</span><span>Camera data stays on your device.</span></footer>
 </div>
 
+<script src="/showcase/three.min.js"></script>
+<script src="/showcase/scenes.js"></script>
+<script>
+  if (window.MaddixScenes) {
+    var low = (navigator.hardwareConcurrency || 4) < 4;
+    var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var cube = document.getElementById("cube3d");
+    window.MaddixScenes.init(cube, { theme: "arx", low: low, still: still });
+    addEventListener("scroll", function () { cube.style.opacity = Math.max(0.3, 1 - scrollY / innerHeight * 0.8); }, { passive: true });
+  }
+</script>
 <script>
   const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });
   document.querySelectorAll(".reveal").forEach((el) => io.observe(el));

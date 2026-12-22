@@ -21,7 +21,7 @@ const nextConfig = {
             { type: 'query', key: 'app' },
             { type: 'query', key: 'module' },
             // These hosts open the ARX OS app straight away.
-            { type: 'host', value: '(arxosapp\\.vercel\\.app|os\\.arxproman\\.com)' },
+            { type: 'host', value: 'os\\.arxproman\\.com' },
           ],
           destination: '/showcase/index.html',
         },
