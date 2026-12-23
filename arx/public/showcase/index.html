@@ -112,8 +112,26 @@
     </div>
   </section>
 
+  <section id="lenses">
+    <p class="eyebrow" data-i18n="lensesEyebrow">09 — Choose your lens</p>
+    <h2 class="reveal" data-i18n="lensesTitle">No single view.<br><span class="grad">No imposed answer.</span></h2>
+    <p class="lead reveal" data-i18n="lensesLead">Pick a frame. See its counter. Keep your own.</p>
+    <div class="lens-row reveal" role="group" aria-label="Reading lenses">
+      <button class="lens-btn" type="button" data-lens-choice="earth" aria-pressed="false" data-i18n="lensEarth">Earth</button>
+      <button class="lens-btn" type="button" data-lens-choice="sky" aria-pressed="false" data-i18n="lensSky">Sky</button>
+      <button class="lens-btn" type="button" data-lens-choice="air" aria-pressed="true" data-i18n="lensAir">Air</button>
+    </div>
+    <div class="lens-card reveal" data-lens="air">
+      <small data-i18n="lensParableLabel">Parable</small>
+      <p data-lens-claim>Air sits above both and judges neither.</p>
+      <button class="lens-counter-btn" type="button" data-lens-counter-btn aria-expanded="false" data-i18n="lensCounter">See the counter ↗</button>
+      <p class="counter" data-lens-counter-text hidden>Or air is borrowed from a world that asked for no witness.</p>
+      <small class="lens-note" data-i18n="lensNote">Nothing is stored about you.</small>
+    </div>
+  </section>
+
   <section id="team">
-    <p class="eyebrow" data-i18n="teamEyebrow">07 — The team</p>
+    <p class="eyebrow" data-i18n="teamEyebrow">10 — The team</p>
     <h2 class="reveal" data-i18n="teamTitle">Two programmers.<br><span class="grad">No names.</span></h2>
     <div class="frame reveal" style="margin-top:30px"><img src="/showcase/poster.jpg" alt="ARX and ARXProman poster" data-i18n="posterAlt" data-i18n-attr="alt" loading="lazy"><div class="poster-names"><span>arxproman</span><span>arx</span></div></div>
     <div class="team">
@@ -125,7 +143,7 @@
 
   <section id="join">
     <div class="join reveal">
-      <p class="eyebrow" data-i18n="joinEyebrow">08 — Join us</p>
+      <p class="eyebrow" data-i18n="joinEyebrow">11 — Join us</p>
       <h2 data-i18n="joinTitle">Free programmers wanted.</h2>
       <p class="lead" style="margin:0 auto" data-i18n="joinLead">Models, agents, bots, robots, design, research. Bring one skill. Keep your name to yourself if you like.</p>
       <div class="actions">
@@ -144,6 +162,7 @@
 <script src="/showcase/three.min.js"></script>
 <script src="/showcase/scenes.js"></script>
 <script src="/showcase/app.js"></script>
+<script src="/showcase/lenses.js"></script>
 <script src="/showcase/diagnostics.js"></script>
 </body>
 </html>

@@ -15,6 +15,7 @@ is `https://github.com/arxproman`.
 | `i18n.js` | `window.ArxI18N` — frozen Persian static map and en/fa dynamic strings |
 | `app.js` | `window.ArxSite` — language, world, flight, typewriter, boot, observer |
 | `scenes.js` | `window.ArxScenes` — `init(host, opts)` and `setTheme('arx'\|'sky')` |
+| `lenses.js` | `window.ArxLenses` — non-coercive reading lenses with counter-frames |
 | `diagnostics.js` | `window.ArxDiagnostics` — contract check and on-demand asset HEAD check |
 | `metrics.js` | `window.ArxMetrics` — local-only `performance.mark` counters and durations |
 | `contract.test.mjs` | Static contract test; optional Playwright browser mode |
@@ -27,6 +28,7 @@ is `https://github.com/arxproman`.
 - Scene API: `ArxScenes.init(host, { theme, low, still })`, `ArxScenes.setTheme(theme)`.
 - Site API: `ArxSite.init()`, `setLang(lang)`, `setWorld(world)`, `toggleWorld()`, `getState()`.
 - Diagnostics: `ArxDiagnostics.ok`, `.checks`, `.checkAssets()`.
+- Lenses: `ArxLenses.setLens()/getLens()/toggleCounter()`, choice in `arx-lens`, no identity stored.
 - Metrics: `ArxMetrics.mark(kind)`, `.counts()`, `.marks()`, `.duration(from, to)`.
 - Translation contract: every `[data-i18n]` key equals `requiredI18nKeys`,
   has a Persian value, and dynamic en/fa keys match one-to-one.

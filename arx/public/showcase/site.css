@@ -121,3 +121,15 @@ html[lang="fa"] .marquee div{animation-name:mqr}
 .no-webgl #stage3d{opacity:0}
 .no-webgl .earth .glow{opacity:1.6}
 .no-webgl .sky .neb{opacity:.85}
+.lens-row{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 18px}
+.lens-btn{font:600 12px/1 ui-monospace,monospace;letter-spacing:.12em;padding:11px 18px;border-radius:99px;border:1px solid var(--line);background:var(--glass);color:var(--dim);cursor:pointer;transition:border-color .3s,color .3s,background .3s}
+.lens-btn[aria-pressed="true"]{border-color:var(--a);color:var(--ink);background:color-mix(in srgb,var(--a) 16%,var(--glass))}
+.lens-card{max-width:760px;padding:30px 32px;border:1px solid var(--line);border-radius:20px;background:var(--glass);backdrop-filter:blur(10px)}
+.lens-card>small{font:600 11px/1 ui-monospace,monospace;letter-spacing:.28em;text-transform:uppercase;color:var(--a)}
+.lens-card p{font-size:clamp(19px,2.2vw,27px);line-height:1.5;margin-top:14px}
+.lens-card p.counter{font-size:clamp(15px,1.7vw,20px);color:var(--dim);border-top:1px solid var(--line);padding-top:14px}
+.lens-counter-btn{margin-top:18px;padding:9px 16px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--a);font:600 12px/1 ui-monospace,monospace;cursor:pointer}
+.lens-counter-btn:hover{border-color:var(--a)}
+.lens-note{display:block;margin-top:18px;color:var(--dim);font-size:12px}
+html[data-lens="air"] .lens-card{border-color:color-mix(in srgb,var(--a) 40%,var(--line))}
+html[lang="fa"] .lens-btn,html[lang="fa"] .lens-card>small,html[lang="fa"] .lens-counter-btn{letter-spacing:0;font-family:inherit}

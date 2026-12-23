@@ -35,6 +35,15 @@
     joinEyebrow:"۰۸ — به ما بپیوندید",joinTitle:"برنامه‌نویس آزاد می‌خواهیم.",
     joinLead:"مدل، عامل، ربات، طراحی، پژوهش. یک مهارت بیاورید. اگر خواستید، نامتان را پنهان نگه دارید.",
     joinGithub:"github.com/arxproman ←",joinRepos:"مشاهده مخزن‌ها",
+    lensesEyebrow:"۰۹ — لنز خود را برگزین",
+    lensesTitle:'یک دید نیست.<br><span class="grad">هیچ پاسخی تحمیل نشد.</span>',
+    lensesLead:"زاویه\u200cای برگیر، نقضش را هم ببین، پاسخت از آنِ توست.",
+    lensEarth:"زمین",
+    lensSky:"آسمان",
+    lensAir:"هوا",
+    lensParableLabel:"تمثیل",
+    lensCounter:"نقض را ببین ↗",
+    lensNote:"هیچ چیز دربارهٔ تو ذخیره نمی\u200cشود.",
     footerRight:"یک اقیانوس. رودخانه‌های فراوان."
   }) }),
     dynamic: Object.freeze({ en: Object.freeze({

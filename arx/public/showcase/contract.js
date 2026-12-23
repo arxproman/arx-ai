@@ -5,8 +5,8 @@
     version: "1.0.0",
     worlds: Object.freeze(["earth", "sky"]),
     languages: Object.freeze(["en", "fa"]),
-    storageKeys: Object.freeze({ world: "arx-world", language: "arx-lang", boot: "arx-boot" }),
-    requiredI18nKeys: Object.freeze(["brainAlt", "coreEyebrow", "coreLead", "coreTitle", "docTitle", "fieldAi", "fieldBio", "fieldCs", "footerRight", "halvesEyebrow", "halvesLead", "halvesTitle", "heroEarthLead", "heroEarthTag", "heroEarthTitle", "heroSkyLead", "heroSkyTag", "heroSkyTitle", "joinCrew", "joinEyebrow", "joinGithub", "joinLead", "joinRepos", "joinTitle", "labAlt", "labEyebrow", "labLead", "labTitle", "man1", "man2", "man3", "man4", "man5", "metaDesc", "motto", "navCore", "navJoin", "navLab", "navProducts", "navTeam", "navVision", "ogDesc", "ogTitle", "openApp", "posterAlt", "prodsEyebrow", "prodsTitle", "realmAlt", "scroll", "switchWorlds", "teamEyebrow", "teamTitle", "visionEyebrow", "whoArx", "whoArxproman", "worldsEyebrow", "worldsLead", "worldsTitle"]),
+    storageKeys: Object.freeze({ world: "arx-world", language: "arx-lang", boot: "arx-boot", lens: "arx-lens" }),
+    requiredI18nKeys: Object.freeze(["brainAlt", "coreEyebrow", "coreLead", "coreTitle", "docTitle", "fieldAi", "fieldBio", "fieldCs", "footerRight", "halvesEyebrow", "halvesLead", "halvesTitle", "heroEarthLead", "heroEarthTag", "heroEarthTitle", "heroSkyLead", "heroSkyTag", "heroSkyTitle", "joinCrew", "joinEyebrow", "joinGithub", "joinLead", "joinRepos", "joinTitle", "labAlt", "labEyebrow", "labLead", "labTitle", "lensAir", "lensCounter", "lensEarth", "lensNote", "lensParableLabel", "lensSky", "lensesEyebrow", "lensesLead", "lensesTitle", "man1", "man2", "man3", "man4", "man5", "metaDesc", "motto", "navCore", "navJoin", "navLab", "navProducts", "navTeam", "navVision", "ogDesc", "ogTitle", "openApp", "posterAlt", "prodsEyebrow", "prodsTitle", "realmAlt", "scroll", "switchWorlds", "teamEyebrow", "teamTitle", "visionEyebrow", "whoArx", "whoArxproman", "worldsEyebrow", "worldsLead", "worldsTitle"]),
     scenesApi: Object.freeze({
       init: "window.ArxScenes.init(host, { theme, low, still })",
       setTheme: "window.ArxScenes.setTheme('arx'|'sky')"
@@ -21,6 +21,11 @@
     diagnosticsApi: Object.freeze({
       report: "window.ArxDiagnostics.ok / checks",
       checkAssets: "window.ArxDiagnostics.checkAssets() -> Promise<Array<{path,ok,status}>>"
+    }),
+    lensesApi: Object.freeze({
+      setLens: "window.ArxLenses.setLens('earth'|'sky'|'air', announce)",
+      getLens: "window.ArxLenses.getLens()",
+      toggleCounter: "window.ArxLenses.toggleCounter()"
     }),
     metricsApi: Object.freeze({
       mark: "window.ArxMetrics.mark(kind)",

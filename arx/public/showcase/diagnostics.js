@@ -3,7 +3,7 @@
   "use strict";
 
   var ASSETS = [
-    "metrics.js", "contract.js", "i18n.js", "app.js", "scenes.js", "three.min.js",
+    "metrics.js", "lenses.js", "contract.js", "i18n.js", "app.js", "scenes.js", "three.min.js",
     "tokens.css", "site.css", "poster.jpg", "human.jpg", "realm.jpg",
     "lab.jpg", "brain.jpg", "fonts/Vazirmatn-Regular.woff2",
     "fonts/Vazirmatn-Bold.woff2", "fonts/Lalezar.woff2"
@@ -18,9 +18,10 @@
       state: !!(S && S.getState().sceneReady),
       reducedMotionGuard: !!matchMedia("(prefers-reduced-motion: reduce)"),
       liveRegion: !!document.getElementById("live"),
-      metrics: !!window.ArxMetrics
+      metrics: !!window.ArxMetrics,
+      lenses: !!window.ArxLenses
     };
-    var ok = ["contract", "api", "state", "liveRegion", "metrics"].every(function (k) { return checks[k]; });
+    var ok = ["contract", "api", "state", "liveRegion", "metrics", "lenses"].every(function (k) { return checks[k]; });
     window.ArxDiagnostics = {
       ok: ok,
       checks: checks,
