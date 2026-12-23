@@ -8,7 +8,9 @@
   var C = window.ArxSiteContract, I = window.ArxI18N;
   if (!C || !I || !C.validate()) return;
   var html = document.documentElement;
-  var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var mq = matchMedia("(prefers-reduced-motion: reduce)");
+  var still = mq.matches;
+  if (mq.addEventListener) mq.addEventListener("change", function (e) { still = e.matches; });
   var lang = "en";
   function T(k) { return I.dynamic[lang][k]; }
   function store(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
@@ -216,6 +218,19 @@
     }
   };
   lb.addEventListener("click", function () { setLang(lang === "en" ? "fa" : "en"); announce(lang === "fa" ? "langOn" : "langOff"); });
+  addEventListener("keydown", function (e) {
+    if (!e.altKey || e.ctrlKey || e.metaKey) return;
+    var tag = e.target && e.target.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (e.code === "KeyL") {
+      e.preventDefault();
+      setLang(lang === "en" ? "fa" : "en");
+      announce(lang === "fa" ? "langOn" : "langOff");
+    } else if (e.code === "KeyW") {
+      e.preventDefault();
+      toggleWorld();
+    }
+  });
   btn.addEventListener("click", toggleWorld);
   document.querySelector(".look2").addEventListener("click", toggleWorld);
   window.ArxSite.init();
