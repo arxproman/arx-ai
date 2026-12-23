@@ -451,11 +451,23 @@
       if (++loaded >= 2) document.documentElement.classList.add("art3d-ready");
     }
     const posterTex = loader.load("poster.jpg", ready);
+    const posterMat = new THREE.MeshStandardMaterial({ map: posterTex, roughness: .88, metalness: .02,
+      side: THREE.DoubleSide });
+    // A slow ripple over the displaced surface makes the artwork breathe in 3D.
+    posterMat.onBeforeCompile = (sh) => {
+      sh.uniforms.uTime = { value: 0 };
+      sh.vertexShader = "uniform float uTime;\n" + sh.vertexShader.replace(
+        "#include <begin_vertex>",
+        `#include <begin_vertex>
+         float wave = sin(position.x * 1.25 + uTime * .85) * sin(position.y * 1.05 - uTime * .65);
+         transformed.z += wave * .065;`
+      );
+      posterMat.userData.shader = sh;
+    };
     const poster = makeRelief({
       img: "poster.jpg", depth: "art-poster-depth.png",
       w: 11.4, h: 7.6, sx: q.low ? 96 : 176, sy: q.low ? 64 : 118, lift: 3.4,
-      material: new THREE.MeshStandardMaterial({ map: posterTex, roughness: .88, metalness: .02,
-        side: THREE.DoubleSide }),
+      material: posterMat,
       parent: root
     });
 
@@ -486,6 +498,29 @@
     const rim = new THREE.PointLight(0x9b6bff, 1.1, 50);
     rim.position.set(5, -3, 7); scene.add(rim);
 
+    // Glows sit on the bright spots of the original artwork: the galaxy in
+    // the left hand, the planet behind the right head, the laptop screen.
+    function glowTex(color) {
+      return canvasTexture(128, 128, (g) => {
+        const r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+        r.addColorStop(0, color); r.addColorStop(.22, color); r.addColorStop(1, "rgba(0,0,0,0)");
+        g.fillStyle = r; g.fillRect(0, 0, 128, 128);
+      });
+    }
+    const glows = [
+      { x: -2.17, y: -1.54, size: 3.4, color: "rgba(255,150,235,.95)", light: 0xff8ad8, power: 2.4 },
+      { x: -.91, y: 2.2, size: 2.6, color: "rgba(180,140,255,.8)", light: 0xb07cff, power: 1.3 },
+      { x: 1.37, y: 2.74, size: 2.2, color: "rgba(140,200,255,.8)", light: 0x8fc9ff, power: 1.1 },
+      { x: 4.2, y: -2.43, size: 2.4, color: "rgba(120,220,255,.85)", light: 0x5bb4ff, power: 1.4 }
+    ].map((o) => {
+      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(o.color),
+        transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: .2 }));
+      s.position.set(o.x, o.y, 2.2); s.scale.set(o.size, o.size, 1); root.add(s);
+      const l = new THREE.PointLight(o.light, o.power * .28, 14);
+      l.position.set(o.x, o.y, 3.2); root.add(l);
+      return { s, l, size: o.size, phase: Math.random() * TAU };
+    });
+
     return {
       scene, camera,
       update(dt, t, w, h, view) {
@@ -495,14 +530,28 @@
         root.position.set((view.rtl ? -1 : 1) * (.35 + s * 2.1) * wide,
           -.8 - (1 - narrow) * 5.2 + s * 1.9, -s * 2.6);
         root.scale.setScalar((.74 + .26 * wide) * narrow);
-        root.rotation.y += ((view.mx || 0) * .14 - root.rotation.y) * .035;
-        root.rotation.x += ((view.my || 0) * -.09 - root.rotation.x) * .035;
-        poster.position.z = Math.sin(t * .22) * .18;
-        realmLayer.rotation.y = Math.sin(t * .12) * .07;
-        stars.rotation.y = t * .003;
-        sparks.rotation.y = -t * .018; sparks.rotation.x = t * .006;
+        // Continuous cinematic motion: the still artwork becomes a moving 3D shot.
+        root.rotation.y = Math.sin(t * .085) * .055 + (view.mx || 0) * .14;
+        root.rotation.x = Math.sin(t * .065) * .03 + (view.my || 0) * -.09;
+        root.rotation.z = Math.sin(t * .045) * .012;
+        if (posterMat.userData.shader) posterMat.userData.shader.uniforms.uTime.value = t;
+        poster.position.z = Math.sin(t * .3) * .22;
+        realmLayer.rotation.y = Math.sin(t * .13) * .14;
+        realmLayer.rotation.z = Math.sin(t * .08) * .025;
+        realmLayer.children.forEach((c) => { if (c.material) c.material.opacity = .16 + Math.sin(t * .5) * .06; });
+        stars.rotation.y = t * .012; stars.rotation.x = Math.sin(t * .04) * .04;
+        stars.material.opacity = .7 + Math.sin(t * .7) * .15;
+        sparks.rotation.y = -t * .035; sparks.rotation.x = t * .012;
+        sparks.position.z = Math.sin(t * .35) * 1.3;
+        glows.forEach((g, i) => {
+          const p = 1 + Math.sin(t * (.75 + i * .17) + g.phase) * .18;
+          g.s.scale.set(g.size * p, g.size * p, 1);
+          g.s.material.opacity = .16 + Math.sin(t * (1.1 + i * .2) + g.phase) * .08;
+          g.l.intensity = (.45 + i * .08) * p;
+        });
         camera.position.x += (view.mx * .55 - camera.position.x) * .04;
         camera.position.y += (view.my * .35 - camera.position.y) * .04;
+        camera.position.z = 16 + Math.sin(t * .16) * .65;
         camera.lookAt(0, 0, 0);
       }
     };
