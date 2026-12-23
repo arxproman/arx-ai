@@ -122,6 +122,8 @@
   function setWorld(w) {
     if (C.worlds.indexOf(w) < 0) return;
     html.dataset.look = w;
+    var tc = document.querySelector('meta[name="theme-color"]');
+    if (tc) tc.content = w === "sky" ? "#0a0518" : "#03060d";
     btn.textContent = w === "earth" ? T("lookEarth") : T("lookSky");
     btn.setAttribute("aria-pressed", w === "sky" ? "true" : "false");
     if (window.ArxScenes) ArxScenes.setTheme(w === "sky" ? "sky" : "arx");

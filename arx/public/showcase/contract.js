@@ -18,6 +18,10 @@
       toggleWorld: "window.ArxSite.toggleWorld()",
       getState: "window.ArxSite.getState()"
     }),
+    diagnosticsApi: Object.freeze({
+      report: "window.ArxDiagnostics.ok / checks",
+      checkAssets: "window.ArxDiagnostics.checkAssets() -> Promise<Array<{path,ok,status}>>"
+    }),
     validate: function () {
       var i18n = window.ArxI18N;
       if (!i18n || !i18n.static || !i18n.dynamic) return false;

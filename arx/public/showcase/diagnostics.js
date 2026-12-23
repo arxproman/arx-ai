@@ -1,0 +1,42 @@
+/* ARX site diagnostics: lightweight runtime enforcement of the site contract. */
+(function () {
+  "use strict";
+
+  var ASSETS = [
+    "contract.js", "i18n.js", "app.js", "scenes.js", "three.min.js",
+    "tokens.css", "site.css", "poster.jpg", "human.jpg", "realm.jpg",
+    "lab.jpg", "brain.jpg", "fonts/Vazirmatn-Regular.woff2",
+    "fonts/Vazirmatn-Bold.woff2", "fonts/Lalezar.woff2"
+  ];
+
+  function run() {
+    var C = window.ArxSiteContract, S = window.ArxSite;
+    var api = ["init", "setLang", "setWorld", "toggleWorld", "getState"];
+    var checks = {
+      contract: !!(C && C.validate()),
+      api: !!(S && api.every(function (k) { return typeof S[k] === "function"; })),
+      state: !!(S && S.getState().sceneReady),
+      reducedMotionGuard: !!matchMedia("(prefers-reduced-motion: reduce)"),
+      liveRegion: !!document.getElementById("live")
+    };
+    var ok = ["contract", "api", "state", "liveRegion"].every(function (k) { return checks[k]; });
+    window.ArxDiagnostics = {
+      ok: ok,
+      checks: checks,
+      contractVersion: C ? C.version : null,
+      checkAssets: function () {
+        return Promise.all(ASSETS.map(function (path) {
+          return fetch(path, { method: "HEAD" }).then(function (r) {
+            return { path: path, ok: r.ok, status: r.status };
+          }).catch(function () {
+            return { path: path, ok: false, status: 0 };
+          });
+        }));
+      }
+    };
+    return window.ArxDiagnostics;
+  }
+
+  if (document.readyState === "complete") run();
+  else addEventListener("load", run);
+})();
