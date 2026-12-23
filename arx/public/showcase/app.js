@@ -121,8 +121,10 @@
 
   var btn = document.getElementById("lookBtn"), lb = document.getElementById("langBtn");
   var cv = document.getElementById("flight"), cx = cv.getContext("2d");
+  var ready = false;
   function setWorld(w) {
     if (C.worlds.indexOf(w) < 0) return;
+    if (ready && window.ArxMetrics) window.ArxMetrics.mark("world-switch");
     html.dataset.look = w;
     var tc = document.querySelector('meta[name="theme-color"]');
     if (tc) tc.content = w === "sky" ? "#0a0518" : "#03060d";
@@ -164,6 +166,7 @@
 
   function setLang(next) {
     if (C.languages.indexOf(next) < 0) return;
+    if (ready && window.ArxMetrics) window.ArxMetrics.mark("lang-switch");
     lang = next;
     html.lang = lang; html.dir = lang === "fa" ? "rtl" : "ltr";
     orig.forEach(function (o) {
@@ -207,6 +210,8 @@
           cube.style.opacity = Math.max(.25, 1 - scrollY / innerHeight * .8);
         }, { passive: true });
       }
+      ready = true;
+      if (window.ArxMetrics) window.ArxMetrics.mark("scene-ready");
       return this.getState();
     },
     setLang: setLang,

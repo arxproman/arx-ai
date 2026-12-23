@@ -22,6 +22,12 @@
       report: "window.ArxDiagnostics.ok / checks",
       checkAssets: "window.ArxDiagnostics.checkAssets() -> Promise<Array<{path,ok,status}>>"
     }),
+    metricsApi: Object.freeze({
+      mark: "window.ArxMetrics.mark(kind)",
+      counts: "window.ArxMetrics.counts()",
+      marks: "window.ArxMetrics.marks()",
+      duration: "window.ArxMetrics.duration(from, to)"
+    }),
     validate: function () {
       var i18n = window.ArxI18N;
       if (!i18n || !i18n.static || !i18n.dynamic) return false;

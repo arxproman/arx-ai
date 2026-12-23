@@ -73,7 +73,8 @@ if (pwPath) {
     diag: window.ArxDiagnostics.ok,
     api: Object.keys(window.ArxSite)
   }));
-  check("browser contract + diagnostics", state.valid && state.diag && state.api.length === 5);
+  const metrics = await page.evaluate(() => !!(window.ArxMetrics && typeof window.ArxMetrics.marks === "function"));
+  check("browser contract + diagnostics + metrics", state.valid && state.diag && metrics && state.api.length === 5);
   const assets = await page.evaluate(() => window.ArxDiagnostics.checkAssets());
   check("browser assets 200", assets.every((a) => a.ok), `${assets.length} assets`);
   check("browser console clean", errors.length === 0, errors.join(" | "));
