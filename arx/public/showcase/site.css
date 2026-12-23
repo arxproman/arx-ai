@@ -12,7 +12,7 @@ html[data-look="earth"] .sky,html[data-look="sky"] .earth{opacity:0}
 #cube3d{position:absolute;inset:0}
 #stage3d{position:fixed;inset:0;z-index:0;pointer-events:none;transition:opacity 1.2s}
 html[data-look="sky"] #stage3d{opacity:1}
-html[data-look="sky"] #stage3d:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,5,24,.55),rgba(10,5,24,.35) 42%,transparent 64%,rgba(10,5,24,.4))}
+html[data-look="sky"] #stage3d:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,5,24,.55),rgba(10,5,24,.42) 42%,rgba(10,5,24,.38) 64%,rgba(10,5,24,.5))}
 @media(max-width:760px){html[data-look="sky"] #stage3d:after{background:linear-gradient(180deg,rgba(10,5,24,.78),rgba(10,5,24,.62) 55%,rgba(10,5,24,.25))}}
 .sky .l{position:absolute;inset:-6%;background-position:center;background-size:cover}
 .sky .poster,.sky .realm{opacity:0}
