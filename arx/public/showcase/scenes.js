@@ -474,22 +474,24 @@
       orb.add(ring);
     });
 
-    // Orderly layered plates on a spherical shell: the same disciplined
-    // micro-structure as the Earth core, curved into an anime astral bloom.
-    const B = q.low ? 46 : 84, PL = 5, blocks = [];
-    for (let i = 0; i < B; i++) {
-      const y = 1 - (i + .5) / B * 2;
-      const r = Math.sqrt(Math.max(0, 1 - y * y));
-      const a = i * 2.39996323;
-      const d = new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r);
-      const radius = 2.45 + (i % 3) * .32;
-      blocks.push({ d, p: d.clone().multiplyScalar(radius), o: Math.random() * TAU,
-        k: rand(.06, .3), s: rand(.8, 1.05) });
+    // Ordered latitude rings of thin layered plates: Earth's disciplined
+    // micro-structure, curved into one legible astral form around the galaxy orb.
+    const LAT = q.low ? 5 : 7, LON = q.low ? 6 : 8, PL = 5, blocks = [];
+    for (let j = 0; j < LAT; j++) {
+      const phi = (j + .5) / LAT * Math.PI;
+      const y = Math.cos(phi), r = Math.sin(phi);
+      for (let i = 0; i < LON; i++) {
+        const a = (i + (j % 2 ? .5 : 0)) / LON * TAU;
+        const d = new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r);
+        blocks.push({ d, p: d.clone().multiplyScalar(2.85), o: Math.random() * TAU,
+          k: rand(.07, .24), s: rand(.85, 1.05) });
+      }
     }
-    const plates = new THREE.InstancedMesh(new THREE.BoxGeometry(.085, .52, .52),
+    const B = blocks.length;
+    const plates = new THREE.InstancedMesh(new THREE.BoxGeometry(.07, .44, .44),
       new THREE.MeshStandardMaterial({ color: 0x47405f, metalness: .42, roughness: .4,
         emissive: 0x1c0e3c, emissiveIntensity: .2 }), B * PL);
-    const cores = new THREE.InstancedMesh(new THREE.BoxGeometry(.3, .3, .3),
+    const cores = new THREE.InstancedMesh(new THREE.BoxGeometry(.27, .27, .27),
       new THREE.MeshBasicMaterial({ color: 0xffffff }), B);
     const warm = new THREE.Color(0xff9d5c), violet = new THREE.Color(0x8b46d6), mix = new THREE.Color();
     blocks.forEach((b, i) => {
@@ -499,6 +501,23 @@
     cores.instanceColor.needsUpdate = true;
     plates.frustumCulled = cores.frustumCulled = false;
     root.add(plates, cores);
+
+    // Two soft veils of air above and below the sphere: the single layer that
+    // watches over both the water and the dry ground.
+    function veil(color, y, scale) {
+      const t = canvasTexture(256, 256, (g) => {
+        const gr = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+        gr.addColorStop(0, color); gr.addColorStop(.45, color.replace(/[\d.]+\)$/, ".18)"));
+        gr.addColorStop(1, "rgba(0,0,0,0)");
+        g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+      });
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t,
+        transparent: true, opacity: .55, blending: THREE.AdditiveBlending,
+        depthWrite: false, fog: false }));
+      sp.position.set(0, y, -4.5); sp.scale.set(scale, scale * .38, 1);
+      return sp;
+    }
+    root.add(veil("rgba(122,60,255,.8)", 3.2, 11), veil("rgba(255,122,89,.75)", -3.4, 10));
 
     // A distant ringed planet and a second spiral galaxy, as in the poster sky.
     const far = new THREE.Group(); far.position.set(4.6, 2.8, -9); scene.add(far);
