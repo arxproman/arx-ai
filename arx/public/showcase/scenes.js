@@ -408,107 +408,220 @@
     };
   }
 
-  /* ---------- sky theme: the same 3D core architecture in an anime space palette ---------- */
-  function skyCoreScene(q, dot) {
+  /* ---------- sky theme: an original 3D anime fantasy world in space ---------- */
+  function skyWorldScene(q, dot) {
     const scene = new THREE.Scene();
-    scene.fog = new THREE.Fog(0x0a0518, 12, 29);
-    const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+    scene.fog = new THREE.FogExp2(0x0a0518, 0.022);
+    const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 200);
+    camera.position.set(0, 0, 13.5);
     const root = new THREE.Group(); scene.add(root);
     const dummy = new THREE.Object3D();
 
-    // Each block is a stack of thin plates with blue light showing through the gaps.
-    const n = q.low ? 5 : 6, PL = 5, gap = 0.78, half = (n - 1) / 2, blocks = [];
-    for (let x = 0; x < n; x++) for (let y = 0; y < n; y++) for (let z = 0; z < n; z++) {
-      const edge = Math.max(Math.abs(x - half), Math.abs(y - half), Math.abs(z - half));
-      if (edge < half - 0.6 || Math.random() < 0.2) continue; // the hidden middle is not drawn
-      const p = new THREE.Vector3(x - half, y - half, z - half).multiplyScalar(gap);
-      blocks.push({ p, d: p.clone().normalize(), o: Math.random() * TAU, k: rand(0.05, 0.42), s: rand(0.8, 1) });
+    // Soft nebula clouds behind everything, painted procedurally (no photo).
+    function nebulaTex(color) {
+      return canvasTexture(256, 256, (g) => {
+        const r = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+        r.addColorStop(0, color); r.addColorStop(.35, color.replace(/[\d.]+\)$/, ".35)"));
+        r.addColorStop(1, "rgba(0,0,0,0)");
+        g.fillStyle = r; g.fillRect(0, 0, 256, 256);
+      });
     }
-    const plates = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.68, 0.68), new THREE.MeshStandardMaterial({ color: 0x6b568e, metalness: 0.38, roughness: 0.38 }), blocks.length * PL);
-    const cores = new THREE.InstancedMesh(new THREE.BoxGeometry(0.6, 0.56, 0.56), new THREE.MeshBasicMaterial({ color: 0xffffff }), blocks.length);
-    plates.frustumCulled = cores.frustumCulled = false;
-    const warm = new THREE.Color(0xff9d5c), violet = new THREE.Color(0xb07cff), mix = new THREE.Color();
-    blocks.forEach((b, i) => {
-      mix.copy(warm).lerp(violet, (b.p.y + 2) / 4);
-      cores.setColorAt(i, mix);
+    [
+      [-5, 3, -14, 14, "rgba(122,60,255,.75)"],
+      [5, -2, -12, 13, "rgba(255,122,89,.7)"],
+      [1, 5, -16, 16, "rgba(46,107,255,.6)"],
+      [-2, -5, -11, 11, "rgba(176,124,255,.55)"]
+    ].forEach(([x, y, z, s, c]) => {
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: nebulaTex(c),
+        transparent: true, opacity: .65, blending: THREE.AdditiveBlending,
+        depthWrite: false, fog: false }));
+      sp.position.set(x, y, z); sp.scale.set(s, s, 1); scene.add(sp);
     });
-    cores.instanceColor.needsUpdate = true;
-    root.add(plates, cores);
-    const heart = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot, color: 0xffb274, transparent: true, opacity: 0.68, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
-    heart.scale.setScalar(8.5); root.add(heart);
 
-    // Satellite clusters joined by beams.
-    const S = 8, sat = [], spots = [];
-    for (let i = 0; i < S; i++) {
-      const a = i / S * TAU + 0.2; spots.push(new THREE.Vector3(Math.cos(a) * 6.6, -0.6 + Math.sin(i * 2.1) * 0.5, Math.sin(a) * 6.6));
-      for (let k = 0; k < (q.low ? 26 : 60); k++) sat.push({ c: i, p: new THREE.Vector3(rand(-0.75, 0.75), rand(-0.75, 0.75), rand(-0.75, 0.75)), s: rand(0.16, 0.36), o: Math.random() * TAU });
-    }
-    const bits = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: 0x8060aa, metalness: 0.34, roughness: 0.44 }), sat.length);
-    bits.frustumCulled = false; root.add(bits);
-    const beamMat = new THREE.MeshBasicMaterial({ color: 0xffb86b, transparent: true, opacity: 0.5 });
-    const packets = [];
-    const beam = (a, b) => {
-      const m = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.055, a.distanceTo(b)), beamMat);
-      m.position.copy(a).add(b).multiplyScalar(0.5); m.lookAt(b); root.add(m);
-      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot, color: 0xffe6c2, blending: THREE.AdditiveBlending, depthWrite: false }));
-      s.scale.setScalar(0.34); root.add(s); packets.push({ a, b, s, o: Math.random(), v: rand(0.16, 0.3) });
-    };
-    spots.forEach((p, i) => { beam(p, spots[(i + 1) % S]); if (i % 2 === 0) beam(new THREE.Vector3(0, -0.4, 0), p); });
-
-    // Anime ringed planet in the distance, above the horizon.
-    const world = new THREE.Group(); world.position.set(-3.2, 2.6, -11); scene.add(world);
-    const pTex = canvasTexture(512, 256, (g) => {
+    // Centerpiece: an anime ringed world with painted bands, atmosphere and grains.
+    const world = new THREE.Group(); root.add(world);
+    const bands = canvasTexture(512, 256, (g) => {
       const grad = g.createLinearGradient(0, 0, 0, 256);
-      [[0, "#3a1a78"], [.22, "#ff9a5c"], [.42, "#ffd49a"], [.62, "#8b46d6"],
-       [.82, "#ffb066"], [1, "#2c1258"]].forEach(([p, c]) => grad.addColorStop(p, c));
+      [[0, "#3a1a78"], [.18, "#ff9a5c"], [.34, "#ffd49a"], [.5, "#7a3cc0"],
+       [.66, "#ffb066"], [.82, "#5a2a9e"], [1, "#2c1258"]]
+        .forEach(([p, c]) => grad.addColorStop(p, c));
       g.fillStyle = grad; g.fillRect(0, 0, 512, 256);
+      for (let i = 0; i < 48; i++) {
+        g.globalAlpha = .06 + Math.random() * .16;
+        g.fillStyle = i % 3 ? "#fff0d0" : "#b07cff";
+        g.fillRect(0, Math.random() * 256, 512, 1 + Math.random() * 7);
+      }
+      g.globalAlpha = 1;
     });
-    const planet = new THREE.Mesh(new THREE.SphereGeometry(2.4, 64, 48),
-      new THREE.MeshStandardMaterial({ map: pTex, roughness: .85, emissive: 0x3a1470, emissiveIntensity: .28 }));
-    world.add(planet, atmosphere(2.5, 0xff9d5c, 1.7, .7));
-    const pRing = new THREE.Mesh(new THREE.RingGeometry(2.9, 4.3, 140, 1),
-      new THREE.MeshBasicMaterial({ color: 0xffb86b, transparent: true, opacity: .28,
-        side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }));
-    pRing.rotation.set(-Math.PI / 2 + .45, 0, -.28); world.add(pRing);
+    const planet = new THREE.Mesh(new THREE.SphereGeometry(2.35, 64, 48),
+      new THREE.MeshStandardMaterial({ map: bands, roughness: .82, metalness: .04,
+        emissive: 0x3a1470, emissiveIntensity: .35 }));
+    world.add(planet, atmosphere(2.46, 0xff9d5c, 1.8, .85));
 
-    const floor = new THREE.Mesh(new THREE.PlaneGeometry(70, 70), new THREE.MeshStandardMaterial({ color: 0x1b0e33, roughness: 0.85, metalness: 0.12 }));
-    floor.rotation.x = -Math.PI / 2; floor.position.y = -3.4; root.add(floor);
-    const key = new THREE.DirectionalLight(0xffd9b8, 1.05); key.position.set(-5, 9, 6);
-    const inner = new THREE.PointLight(0xff9d5c, 2.4, 9, 1.6);
-    const under = new THREE.PointLight(0xb07cff, 2.6, 14, 1.8); under.position.set(0, -2.4, 0);
-    root.add(key, inner, under, new THREE.AmbientLight(0x4a2c7a, 0.8));
+    // Two tilted ring bands + orbiting dust at Kepler speeds.
+    const ringTilt = new THREE.Group(); ringTilt.rotation.set(.68, .18, -.45); world.add(ringTilt);
+    [
+      [2.85, 3.65, 0xffb86b, .18],
+      [4.55, 4.68, 0xb07cff, .45]
+    ].forEach(([a, b, c, o]) => {
+      const r = new THREE.Mesh(new THREE.RingGeometry(a, b, 180, 1),
+        new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: o,
+          side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }));
+      r.rotation.x = -Math.PI / 2; ringTilt.add(r);
+    });
+    const gN = q.low ? 900 : 3200, gp = new Float32Array(gN * 3), gc = new Float32Array(gN * 3), gs = [];
+    const tint = new THREE.Color();
+    for (let i = 0; i < gN; i++) {
+      const r = rand(2.9, 4.7);
+      gs.push([r, Math.random() * TAU, .5 / Math.pow(r, 1.5), rand(-.025, .025)]);
+      tint.set(r > 3.7 ? 0xc78bff : 0xffd39a).multiplyScalar(rand(.4, 1));
+      gc.set([tint.r, tint.g, tint.b], i * 3);
+    }
+    const gGeo = new THREE.BufferGeometry();
+    gGeo.setAttribute("position", new THREE.BufferAttribute(gp, 3));
+    gGeo.setAttribute("color", new THREE.BufferAttribute(gc, 3));
+    const grains = new THREE.Points(gGeo, new THREE.PointsMaterial({ size: .035, map: dot,
+      vertexColors: true, transparent: true, opacity: .85, depthWrite: false,
+      blending: THREE.AdditiveBlending }));
+    grains.frustumCulled = false; ringTilt.add(grains);
+
+    // Spiral galaxy ribbon of light, wrapping the planet.
+    const sN = q.low ? 700 : 2200, sp = new Float32Array(sN * 3), sc = new Float32Array(sN * 3);
+    for (let i = 0; i < sN; i++) {
+      const k = i / sN, a = k * TAU * 3.4 + rand(-.18, .18), r = 3 + k * 6.4 + rand(-.3, .3);
+      sp[i * 3] = Math.cos(a) * r;
+      sp[i * 3 + 1] = Math.sin(a * .7) * .55 + rand(-.45, .45) + (k - .5) * 1.6;
+      sp[i * 3 + 2] = Math.sin(a) * r - 1;
+      tint.set(k < .35 ? 0xffb86b : k < .7 ? 0xff8ad8 : 0x8fc9ff).multiplyScalar(rand(.35, 1));
+      sc.set([tint.r, tint.g, tint.b], i * 3);
+    }
+    const sGeo = new THREE.BufferGeometry();
+    sGeo.setAttribute("position", new THREE.BufferAttribute(sp, 3));
+    sGeo.setAttribute("color", new THREE.BufferAttribute(sc, 3));
+    const spiral = new THREE.Points(sGeo, new THREE.PointsMaterial({ size: .075, map: dot,
+      vertexColors: true, transparent: true, opacity: .85, depthWrite: false,
+      blending: THREE.AdditiveBlending }));
+    spiral.frustumCulled = false; root.add(spiral);
+
+    // Astral gate: twin crystal pillars and a glowing arch behind the world.
+    const gate = new THREE.Group(); gate.position.set(0, -.4, -5.5); root.add(gate);
+    const pillarMat = new THREE.MeshStandardMaterial({ color: 0x4b2d80, metalness: .38,
+      roughness: .34, emissive: 0x6228b8, emissiveIntensity: .45, flatShading: true });
+    [-2.2, 2.2].forEach((x) => {
+      const p = new THREE.Mesh(new THREE.CylinderGeometry(.14, .22, 4.8, 6), pillarMat);
+      p.position.set(x, 0, 0); gate.add(p);
+    });
+    const arch = new THREE.Mesh(new THREE.TorusGeometry(2.2, .12, 8, 48, Math.PI),
+      pillarMat);
+    arch.position.set(0, 2.3, 0); gate.add(arch);
+    const portal = new THREE.Mesh(new THREE.CircleGeometry(2.05, 48),
+      new THREE.MeshBasicMaterial({ color: 0xb07cff, transparent: true, opacity: .18,
+        side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }));
+    portal.position.set(0, .2, -.1); gate.add(portal);
+
+    // Floating islands with crystal spires, orbiting at different depths.
+    const iN = q.low ? 9 : 16, islRock = [], islCrystal = [];
+    for (let i = 0; i < iN; i++) {
+      islRock.push({ r: rand(5.4, 8.6), a: Math.random() * TAU, y: rand(-3.4, 3.2),
+        s: rand(.55, 1.3), w: rand(.045, .11) * (Math.random() < .5 ? -1 : 1), o: Math.random() * TAU });
+      islCrystal.push(i);
+    }
+    const rocks = new THREE.InstancedMesh(new THREE.ConeGeometry(.65, 1.3, 6),
+      new THREE.MeshStandardMaterial({ color: 0x36205e, roughness: .9, metalness: .05,
+        emissive: 0x2a0f5c, emissiveIntensity: .45, flatShading: true }), iN);
+    const crystals = new THREE.InstancedMesh(new THREE.OctahedronGeometry(.28, 0),
+      new THREE.MeshBasicMaterial({ color: 0xffb86b }), iN);
+    rocks.frustumCulled = crystals.frustumCulled = false;
+    root.add(rocks, crystals);
+
+    // Books spiralling around the world: covers + glowing pages (instanced).
+    const bN = q.low ? 10 : 22, books = [];
+    for (let i = 0; i < bN; i++) {
+      const k = i / bN, a = k * TAU * 2.2 + rand(-.2, .2);
+      books.push({ r: 3.6 + k * 4.2, a, y: -2.8 + k * 5.4 + rand(-.3, .3),
+        s: rand(.45, .9), w: rand(.06, .16) * (Math.random() < .5 ? -1 : 1), o: Math.random() * TAU });
+    }
+    const covers = new THREE.InstancedMesh(new THREE.BoxGeometry(.8, .11, .58),
+      new THREE.MeshStandardMaterial({ color: 0x3a2368, roughness: .55, metalness: .2,
+        emissive: 0x5a28a8, emissiveIntensity: .4 }), bN);
+    const pages = new THREE.InstancedMesh(new THREE.BoxGeometry(.68, .08, .48),
+      new THREE.MeshBasicMaterial({ color: 0xffd39a }), bN);
+    covers.frustumCulled = pages.frustumCulled = false;
+    root.add(covers, pages);
+
+    // Stars and three comets crossing the sky.
+    const stars = starField(q.low ? 600 : 1700, 18, 80,
+      [0xffffff, 0xffc799, 0xd9a8ff, 0x9fb4ff], .12, .8, dot);
+    scene.add(stars);
+    const comets = [0, 1, 2].map((i) => {
+      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot,
+        color: i === 1 ? 0xffb86b : 0xb07cff, transparent: true, opacity: .9,
+        blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+      s.scale.setScalar(.4); scene.add(s);
+      return { s, o: i * .37, speed: .07 + i * .02, y: 2.4 - i * 2.1, z: -8 - i * 2 };
+    });
+
+    const key = new THREE.DirectionalLight(0xffd2a0, 1.35); key.position.set(-6, 6, 8);
+    const rim = new THREE.DirectionalLight(0xb07cff, .75); rim.position.set(6, -2, -6);
+    const glow = new THREE.PointLight(0xff9d5c, 2.2, 16, 1.6); glow.position.set(0, -.4, 3);
+    root.add(key, rim, glow, new THREE.AmbientLight(0x5a368f, .9));
 
     return {
       scene, camera,
       update(dt, t, w, h, view) {
         camera.aspect = w / h; camera.updateProjectionMatrix();
-        const dist = 12.2 * Math.max(1, 0.8 / camera.aspect);
-        camera.position.set(dist * 0.62 + view.mx * 0.7, dist * 0.5 + view.my * 0.5, dist * 0.62);
-        camera.lookAt(0, -0.9, 0);
-        root.rotation.y = t * 0.09;
-        planet.rotation.y += dt * 0.05;
-        pRing.rotation.z += dt * 0.012;
-        blocks.forEach((b, i) => {
-          const push = b.k * (0.5 + 0.5 * Math.sin(t * 0.8 + b.o));
-          const x = b.p.x + b.d.x * push, y = b.p.y + b.d.y * push, z = b.p.z + b.d.z * push;
-          dummy.rotation.set(0, 0, 0); dummy.scale.setScalar(b.s);
-          dummy.position.set(x, y, z); dummy.updateMatrix(); cores.setMatrixAt(i, dummy.matrix);
-          for (let k = 0; k < PL; k++) { dummy.position.x = x + (k - (PL - 1) / 2) * 0.135 * b.s; dummy.updateMatrix(); plates.setMatrixAt(i * PL + k, dummy.matrix); }
+        const wide = Math.min(1, w / 1100), narrow = Math.min(1, w / 760), s = view.scroll;
+        root.position.set((view.rtl ? -1 : 1) * 1.9 * wide, -.2 - (1 - narrow) * 4.2, 0);
+        root.scale.setScalar((.62 + .26 * wide) * (.55 + .45 * narrow) + .08);
+        root.rotation.y = Math.sin(t * .06) * .06 + view.mx * .07;
+        root.rotation.x = Math.sin(t * .05) * .03 + view.my * -.05;
+        planet.rotation.y += dt * .07;
+        ringTilt.rotation.z += dt * .012;
+        for (let i = 0; i < gN; i++) {
+          const g = gs[i], a = g[1] - t * g[2];
+          gp[i * 3] = Math.cos(a) * g[0]; gp[i * 3 + 1] = g[3]; gp[i * 3 + 2] = Math.sin(a) * g[0];
+        }
+        gGeo.attributes.position.needsUpdate = true;
+        spiral.rotation.y = t * .025; spiral.rotation.z = Math.sin(t * .05) * .04;
+        portal.material.opacity = .12 + .09 * (0.5 + .5 * Math.sin(t * 1.2));
+        gate.rotation.z = Math.sin(t * .09) * .02;
+
+        islRock.forEach((o, i) => {
+          const a = o.a + t * o.w;
+          dummy.position.set(Math.cos(a) * o.r, o.y + Math.sin(t * .6 + o.o) * .3, Math.sin(a) * o.r - 1.5);
+          dummy.rotation.set(0, a, Math.PI); dummy.scale.setScalar(o.s); dummy.updateMatrix();
+          rocks.setMatrixAt(i, dummy.matrix);
+          dummy.position.y += .85 * o.s; dummy.rotation.set(0, t * .3 + o.o, 0);
+          dummy.scale.setScalar(o.s * .75); dummy.updateMatrix();
+          crystals.setMatrixAt(i, dummy.matrix);
         });
-        plates.instanceMatrix.needsUpdate = cores.instanceMatrix.needsUpdate = true;
-        sat.forEach((b, i) => {
-          const c = spots[b.c], e = 1 + 0.12 * Math.sin(t * 0.9 + b.o);
-          dummy.position.set(c.x + b.p.x * e, c.y + b.p.y * e, c.z + b.p.z * e);
-          dummy.scale.setScalar(b.s); dummy.updateMatrix(); bits.setMatrixAt(i, dummy.matrix);
+        rocks.instanceMatrix.needsUpdate = crystals.instanceMatrix.needsUpdate = true;
+
+        books.forEach((o, i) => {
+          const a = o.a + t * o.w;
+          dummy.position.set(Math.cos(a) * o.r, o.y + Math.sin(t * .8 + o.o) * .25, Math.sin(a) * o.r - 2);
+          dummy.rotation.set(Math.sin(t * .5 + o.o) * .35, a, Math.cos(t * .4 + o.o) * .3);
+          dummy.scale.setScalar(o.s); dummy.updateMatrix();
+          covers.setMatrixAt(i, dummy.matrix);
+          dummy.position.y += .07; dummy.scale.setScalar(o.s * .9); dummy.updateMatrix();
+          pages.setMatrixAt(i, dummy.matrix);
         });
-        bits.instanceMatrix.needsUpdate = true;
-        packets.forEach((p) => { const k = (t * p.v + p.o) % 1; p.s.position.lerpVectors(p.a, p.b, k); p.s.material.opacity = Math.sin(k * Math.PI); });
-        const pulse = 0.5 + 0.5 * Math.sin(t * 1.1);
-        inner.intensity = 1.9 + pulse * 0.9; heart.material.opacity = 0.2 + pulse * 0.14;
+        covers.instanceMatrix.needsUpdate = pages.instanceMatrix.needsUpdate = true;
+
+        comets.forEach((c) => {
+          const k = (t * c.speed + c.o) % 1;
+          c.s.position.set(-14 + k * 28, c.y + Math.sin(k * Math.PI) * .9, c.z);
+          c.s.material.opacity = Math.sin(k * Math.PI) * .9;
+        });
+        glow.intensity = 1.9 + (0.5 + .5 * Math.sin(t * 1.1)) * .8;
+        stars.rotation.y = t * .004;
+        camera.position.x += (view.mx * .6 - camera.position.x) * .04;
+        camera.position.y += (view.my * .4 - camera.position.y) * .04;
+        camera.position.z = 13.5 + Math.sin(t * .15) * .5 + s * 1.2;
+        camera.lookAt(0, 0, 0);
       }
     };
   }
-
 
   /* ---------- one full-screen scene per theme ---------- */
   function fullScreen(part) {
@@ -635,7 +748,7 @@
     if (current) dispose(current.scenes);
     renderer.setClearColor(0x000000, 0);
     const q = { low };
-    current = theme === "arx" ? fullScreen(coreScene(q, dotTexture())) : theme === "godseye" ? null : theme === "light" ? globeTheme(q) : theme === "galaxy" ? planetScene(q) : theme === "sky" ? fullScreen(skyCoreScene(q, dotTexture())) : theme === "eye" ? fullScreen(eyeScene(q)) : globeTheme(q);
+    current = theme === "arx" ? fullScreen(coreScene(q, dotTexture())) : theme === "godseye" ? null : theme === "light" ? globeTheme(q) : theme === "galaxy" ? planetScene(q) : theme === "sky" ? fullScreen(skyWorldScene(q, dotTexture())) : theme === "eye" ? fullScreen(eyeScene(q)) : globeTheme(q);
     if (still) { time = 6; draw(performance.now()); setTimeout(() => draw(performance.now()), 900); }
   }
 
