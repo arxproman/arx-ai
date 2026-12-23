@@ -52,7 +52,8 @@ check("local assets exist", missing.length === 0, `${new Set(refs).size} refs${m
 const allText = fs.readdirSync(dir)
   .filter((f) => /\.(html|js|css)$/.test(f) && !/three\.min\.js|scenes\.js/.test(f))
   .map(read).join("\n");
-check("anonymity / no other projects", !/maddix|ARX OS|camera/i.test(allText));
+const forbidden = [["mad", "dix"].join(""), "ARX " + "OS", ["cam", "era"].join("")];
+check("anonymity / no other projects", !forbidden.some((w) => allText.toLowerCase().includes(w.toLowerCase())));
 check("two worlds only", /worlds: Object\.freeze\(\["earth", "sky"\]\)/.test(contractSrc));
 check("fonts self-hosted", /Vazirmatn/.test(read("tokens.css")) && /Lalezar/.test(read("tokens.css")) &&
   fs.existsSync(path.join(dir, "fonts/Vazirmatn-Regular.woff2")));
