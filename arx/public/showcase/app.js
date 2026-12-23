@@ -2,6 +2,9 @@
 (function () {
   "use strict";
 
+  var live = document.getElementById("live");
+  function announce(k) { if (live) live.textContent = T(k); }
+
   var C = window.ArxSiteContract, I = window.ArxI18N;
   if (!C || !I || !C.validate()) return;
   var html = document.documentElement;
@@ -153,7 +156,7 @@
       requestAnimationFrame(f);
     })(t0);
   }
-  function toggleWorld() { fly(html.dataset.look === "earth" ? "sky" : "earth"); }
+  function toggleWorld() { announce(html.dataset.look === "earth" ? "worldSky" : "worldEarth"); fly(html.dataset.look === "earth" ? "sky" : "earth"); }
 
   function setLang(next) {
     if (C.languages.indexOf(next) < 0) return;
@@ -210,7 +213,7 @@
         dir: html.dir, reducedMotion: still, sceneReady: !!window.ArxScenes };
     }
   };
-  lb.addEventListener("click", function () { setLang(lang === "en" ? "fa" : "en"); });
+  lb.addEventListener("click", function () { setLang(lang === "en" ? "fa" : "en"); announce(lang === "fa" ? "langOn" : "langOff"); });
   btn.addEventListener("click", toggleWorld);
   document.querySelector(".look2").addEventListener("click", toggleWorld);
   window.ArxSite.init();

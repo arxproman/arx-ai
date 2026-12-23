@@ -1,0 +1,7 @@
+/* ARX design tokens contract: five CSS variables drive both worlds. */
+
+@font-face{font-family:Vazirmatn;src:url(fonts/Vazirmatn-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url(fonts/Vazirmatn-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Lalezar;src:url(fonts/Lalezar.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{--ink:#eef4ff;--dim:#93a3c0;--a:#4fd8ff;--b:#7b5cff;--bg:#03060d;--glass:rgba(10,16,30,.55);--line:rgba(140,180,255,.16)}
+html[data-look="sky"]{--a:#ffb86b;--b:#b07cff;--bg:#0a0518;--glass:rgba(24,12,44,.5);--line:rgba(255,190,140,.18)}
