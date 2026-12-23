@@ -408,149 +408,107 @@
     };
   }
 
-  /* ---------- sky theme: genuine 3D anime space with the two poster characters as GLB models ---------- */
-  function modelSpace(q) {
+  /* ---------- sky theme: the same 3D core architecture in an anime space palette ---------- */
+  function skyCoreScene(q, dot) {
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 300);
-    camera.position.set(0, 0, 16);
+    scene.fog = new THREE.Fog(0x0a0518, 12, 29);
+    const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
     const root = new THREE.Group(); scene.add(root);
-    const figures = new THREE.Group(); figures.userData.items = []; root.add(figures);
-    const env = new THREE.Group(); env.position.set(0, .8, -6); root.add(env);
-    const loader = new THREE.TextureLoader();
-    const dot = dotTexture();
+    const dummy = new THREE.Object3D();
 
-    // Anime planet and rings behind the figures, built from geometry and a
-    // procedurally painted band texture.
-    const bands = canvasTexture(512, 256, (g) => {
-      const grad = g.createLinearGradient(0, 0, 0, 256);
-      [[0, "#3b1b78"], [.18, "#ff9a5c"], [.34, "#ffd49a"], [.5, "#7a3cc0"],
-       [.66, "#ffb066"], [.82, "#5a2a9e"], [1, "#2c1258"]].forEach(([p, c]) => grad.addColorStop(p, c));
-      g.fillStyle = grad; g.fillRect(0, 0, 512, 256);
-      for (let i = 0; i < 36; i++) {
-        g.globalAlpha = .06 + Math.random() * .14;
-        g.fillStyle = i % 3 ? "#fff0d0" : "#b07cff";
-        g.fillRect(0, Math.random() * 256, 512, 1 + Math.random() * 6);
-      }
-      g.globalAlpha = 1;
+    // Each block is a stack of thin plates with blue light showing through the gaps.
+    const n = q.low ? 5 : 6, PL = 5, gap = 0.78, half = (n - 1) / 2, blocks = [];
+    for (let x = 0; x < n; x++) for (let y = 0; y < n; y++) for (let z = 0; z < n; z++) {
+      const edge = Math.max(Math.abs(x - half), Math.abs(y - half), Math.abs(z - half));
+      if (edge < half - 0.6 || Math.random() < 0.2) continue; // the hidden middle is not drawn
+      const p = new THREE.Vector3(x - half, y - half, z - half).multiplyScalar(gap);
+      blocks.push({ p, d: p.clone().normalize(), o: Math.random() * TAU, k: rand(0.05, 0.42), s: rand(0.8, 1) });
+    }
+    const plates = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.68, 0.68), new THREE.MeshStandardMaterial({ color: 0x6b568e, metalness: 0.38, roughness: 0.38 }), blocks.length * PL);
+    const cores = new THREE.InstancedMesh(new THREE.BoxGeometry(0.6, 0.56, 0.56), new THREE.MeshBasicMaterial({ color: 0xffffff }), blocks.length);
+    plates.frustumCulled = cores.frustumCulled = false;
+    const warm = new THREE.Color(0xff9d5c), violet = new THREE.Color(0xb07cff), mix = new THREE.Color();
+    blocks.forEach((b, i) => {
+      mix.copy(warm).lerp(violet, (b.p.y + 2) / 4);
+      cores.setColorAt(i, mix);
     });
-    const planet = new THREE.Mesh(new THREE.SphereGeometry(2.3, 64, 48),
-      new THREE.MeshStandardMaterial({ map: bands, roughness: .85, emissive: 0x3a1470, emissiveIntensity: .3 }));
-    env.add(planet, atmosphere(2.4, 0xff8ad8, 1.8, .75));
-    const ringGroup = new THREE.Group(); ringGroup.rotation.set(.5, 0, -.32); env.add(ringGroup);
-    [new THREE.Mesh(new THREE.RingGeometry(2.9, 4.4, 160, 1),
-      new THREE.MeshBasicMaterial({ color: 0xffb86b, transparent: true, opacity: .22,
-        side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending })),
-     new THREE.Mesh(new THREE.RingGeometry(4.5, 4.66, 160, 1),
-      new THREE.MeshBasicMaterial({ color: 0xb07cff, transparent: true, opacity: .45,
-        side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }))]
-      .forEach((r) => { r.rotation.x = -Math.PI / 2; ringGroup.add(r); });
-    const gN = q.low ? 700 : 2200, gp = new Float32Array(gN * 3), gc = new Float32Array(gN * 3), gs = [];
-    const tint = new THREE.Color();
-    for (let i = 0; i < gN; i++) {
-      const r = rand(2.95, 4.62);
-      gs.push([r, Math.random() * TAU, .48 / Math.pow(r, 1.5), rand(-.02, .02)]);
-      tint.set(r > 3.8 ? 0xc78bff : 0xffd39a).multiplyScalar(rand(.4, 1));
-      gc.set([tint.r, tint.g, tint.b], i * 3);
-    }
-    const gGeo = new THREE.BufferGeometry();
-    gGeo.setAttribute("position", new THREE.BufferAttribute(gp, 3));
-    gGeo.setAttribute("color", new THREE.BufferAttribute(gc, 3));
-    const grains = new THREE.Points(gGeo, new THREE.PointsMaterial({ size: .032, map: dot,
-      vertexColors: true, transparent: true, opacity: .8, depthWrite: false,
-      blending: THREE.AdditiveBlending }));
-    grains.frustumCulled = false; ringGroup.add(grains);
+    cores.instanceColor.needsUpdate = true;
+    root.add(plates, cores);
+    const heart = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot, color: 0xffb274, transparent: true, opacity: 0.68, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+    heart.scale.setScalar(8.5); root.add(heart);
 
-    // Floating books from the ARXProman world, as true 3D objects.
-    const bookGeo = new THREE.BoxGeometry(.5, .07, .36), edgeGeo = new THREE.EdgesGeometry(bookGeo);
-    const books = [], bN = q.low ? 5 : 9;
-    for (let i = 0; i < bN; i++) {
-      const b = new THREE.Group();
-      b.add(new THREE.Mesh(bookGeo, new THREE.MeshStandardMaterial({ color: 0x2a1550, roughness: .6,
-        emissive: 0x6a2fb0, emissiveIntensity: .35, transparent: true, opacity: .7 })));
-      b.add(new THREE.LineSegments(edgeGeo, new THREE.LineBasicMaterial({ color: 0xffd39a,
-        transparent: true, opacity: .45, blending: THREE.AdditiveBlending })));
-      root.add(b);
-      books.push({ b, r: rand(6.2, 10), a: Math.random() * TAU, y: rand(-2.8, 3.4), z: rand(-7, -3.5),
-        w: rand(.03, .09) * (Math.random() < .5 ? -1 : 1), phase: Math.random() * TAU });
+    // Satellite clusters joined by beams.
+    const S = 8, sat = [], spots = [];
+    for (let i = 0; i < S; i++) {
+      const a = i / S * TAU + 0.2; spots.push(new THREE.Vector3(Math.cos(a) * 6.6, -0.6 + Math.sin(i * 2.1) * 0.5, Math.sin(a) * 6.6));
+      for (let k = 0; k < (q.low ? 26 : 60); k++) sat.push({ c: i, p: new THREE.Vector3(rand(-0.75, 0.75), rand(-0.75, 0.75), rand(-0.75, 0.75)), s: rand(0.16, 0.36), o: Math.random() * TAU });
     }
+    const bits = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: 0x8060aa, metalness: 0.34, roughness: 0.44 }), sat.length);
+    bits.frustumCulled = false; root.add(bits);
+    const beamMat = new THREE.MeshBasicMaterial({ color: 0xffb86b, transparent: true, opacity: 0.5 });
+    const packets = [];
+    const beam = (a, b) => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.055, a.distanceTo(b)), beamMat);
+      m.position.copy(a).add(b).multiplyScalar(0.5); m.lookAt(b); root.add(m);
+      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot, color: 0xffe6c2, blending: THREE.AdditiveBlending, depthWrite: false }));
+      s.scale.setScalar(0.34); root.add(s); packets.push({ a, b, s, o: Math.random(), v: rand(0.16, 0.3) });
+    };
+    spots.forEach((p, i) => { beam(p, spots[(i + 1) % S]); if (i % 2 === 0) beam(new THREE.Vector3(0, -0.4, 0), p); });
 
-    // Character models generated from the original poster art.
-    if (THREE.GLTFLoader) {
-      const gltf = new THREE.GLTFLoader();
-      let modelsLoaded = 0;
-      [
-        ["models/arxproman.glb", -2.75, .25, 0xff9ad8, 3.2, -1.4],
-        ["models/arx.glb", 2.75, -.25, 0x6ec8ff, 1.4, -1.7]
-      ].forEach(([path, x, ry, lightColor, gx, gy]) => {
-        gltf.load(path, (g) => {
-          const obj = g.scene;
-          const box = new THREE.Box3().setFromObject(obj);
-          const size = new THREE.Vector3(), center = new THREE.Vector3();
-          box.getSize(size); box.getCenter(center);
-          const s = 5.2 / Math.max(.001, size.y);
-          obj.scale.setScalar(s);
-          obj.position.set(-center.x * s, -center.y * s, -center.z * s);
-          obj.traverse((o) => { if (o.isMesh && o.material) { o.material.side = THREE.DoubleSide; } });
-          const wrap = new THREE.Group(); wrap.add(obj);
-          wrap.position.set(x, -.45, .6); wrap.rotation.y = ry;
-          const light = new THREE.PointLight(lightColor, 1.1, 11);
-          light.position.set(gx, gy, 2.6); wrap.add(light);
-          figures.add(wrap);
-          figures.userData.items.push({ wrap, x, ry });
-          if (++modelsLoaded >= 2) document.documentElement.classList.add("art3d-ready");
-        });
-      });
-    }
+    // Anime ringed planet in the distance, above the horizon.
+    const world = new THREE.Group(); world.position.set(-3.2, 2.6, -11); scene.add(world);
+    const pTex = canvasTexture(512, 256, (g) => {
+      const grad = g.createLinearGradient(0, 0, 0, 256);
+      [[0, "#3a1a78"], [.22, "#ff9a5c"], [.42, "#ffd49a"], [.62, "#8b46d6"],
+       [.82, "#ffb066"], [1, "#2c1258"]].forEach(([p, c]) => grad.addColorStop(p, c));
+      g.fillStyle = grad; g.fillRect(0, 0, 512, 256);
+    });
+    const planet = new THREE.Mesh(new THREE.SphereGeometry(2.4, 64, 48),
+      new THREE.MeshStandardMaterial({ map: pTex, roughness: .85, emissive: 0x3a1470, emissiveIntensity: .28 }));
+    world.add(planet, atmosphere(2.5, 0xff9d5c, 1.7, .7));
+    const pRing = new THREE.Mesh(new THREE.RingGeometry(2.9, 4.3, 140, 1),
+      new THREE.MeshBasicMaterial({ color: 0xffb86b, transparent: true, opacity: .28,
+        side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }));
+    pRing.rotation.set(-Math.PI / 2 + .45, 0, -.28); world.add(pRing);
 
-    const stars = starField(q.low ? 700 : 2000, 18, 90,
-      [0xffffff, 0xffc799, 0xd9a8ff, 0x9fb4ff], .12, .85, dot);
-    scene.add(stars);
-    const sparks = starField(q.low ? 120 : 360, 5, 16,
-      [0xffb86b, 0xb07cff, 0xffffff], .05, .7, dot);
-    scene.add(sparks);
-    const sun = new THREE.DirectionalLight(0xffd9b8, 1.6);
-    sun.position.set(-6, 5, 9);
-    scene.add(sun, new THREE.AmbientLight(0x9a76d0, 1.25));
-    const fill = new THREE.DirectionalLight(0xffd9b8, .45);
-    fill.position.set(2, 1, 12); scene.add(fill);
-    const rim = new THREE.PointLight(0xb07cff, 1.3, 50);
-    rim.position.set(5, -3, 7); scene.add(rim);
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(70, 70), new THREE.MeshStandardMaterial({ color: 0x1b0e33, roughness: 0.85, metalness: 0.12 }));
+    floor.rotation.x = -Math.PI / 2; floor.position.y = -3.4; root.add(floor);
+    const key = new THREE.DirectionalLight(0xffd9b8, 1.05); key.position.set(-5, 9, 6);
+    const inner = new THREE.PointLight(0xff9d5c, 2.4, 9, 1.6);
+    const under = new THREE.PointLight(0xb07cff, 2.6, 14, 1.8); under.position.set(0, -2.4, 0);
+    root.add(key, inner, under, new THREE.AmbientLight(0x4a2c7a, 0.8));
 
     return {
       scene, camera,
       update(dt, t, w, h, view) {
         camera.aspect = w / h; camera.updateProjectionMatrix();
-        const wide = Math.min(1, w / 1100), s = view.scroll, narrow = Math.min(1, w / 760);
-        root.position.set((view.rtl ? -1 : 1) * (.35 + s * 2.1) * wide,
-          -.6 - (1 - narrow) * 4.6 + s * 1.9, -s * 2.6);
-        root.scale.setScalar((.74 + .26 * wide) * narrow);
-        root.rotation.y = Math.sin(t * .085) * .05 + (view.mx || 0) * .13;
-        root.rotation.x = Math.sin(t * .065) * .028 + (view.my || 0) * -.08;
-        planet.rotation.y += dt * .09;
-        ringGroup.rotation.z += dt * .012;
-        for (let i = 0; i < gN; i++) {
-          const g = gs[i], a = g[1] - t * g[2];
-          gp[i * 3] = Math.cos(a) * g[0]; gp[i * 3 + 1] = g[3]; gp[i * 3 + 2] = Math.sin(a) * g[0];
-        }
-        gGeo.attributes.position.needsUpdate = true;
-        figures.userData.items.forEach((f, i) => {
-          f.wrap.position.y = -.45 + Math.sin(t * .9 + i * 1.7) * .09;
-          f.wrap.rotation.y = f.ry + Math.sin(t * .35 + i * 1.4) * .07 + (view.mx || 0) * .06;
+        const dist = 12.2 * Math.max(1, 0.8 / camera.aspect);
+        camera.position.set(dist * 0.62 + view.mx * 0.7, dist * 0.5 + view.my * 0.5, dist * 0.62);
+        camera.lookAt(0, -0.9, 0);
+        root.rotation.y = t * 0.09;
+        planet.rotation.y += dt * 0.05;
+        pRing.rotation.z += dt * 0.012;
+        blocks.forEach((b, i) => {
+          const push = b.k * (0.5 + 0.5 * Math.sin(t * 0.8 + b.o));
+          const x = b.p.x + b.d.x * push, y = b.p.y + b.d.y * push, z = b.p.z + b.d.z * push;
+          dummy.rotation.set(0, 0, 0); dummy.scale.setScalar(b.s);
+          dummy.position.set(x, y, z); dummy.updateMatrix(); cores.setMatrixAt(i, dummy.matrix);
+          for (let k = 0; k < PL; k++) { dummy.position.x = x + (k - (PL - 1) / 2) * 0.135 * b.s; dummy.updateMatrix(); plates.setMatrixAt(i * PL + k, dummy.matrix); }
         });
-        books.forEach((o) => {
-          const a = o.a + t * o.w;
-          o.b.position.set(Math.cos(a) * o.r, o.y + Math.sin(t * .6 + o.phase) * .35, Math.sin(a) * o.r + o.z);
-          o.b.rotation.set(t * .2, a, Math.sin(t * .4 + o.phase) * .4);
+        plates.instanceMatrix.needsUpdate = cores.instanceMatrix.needsUpdate = true;
+        sat.forEach((b, i) => {
+          const c = spots[b.c], e = 1 + 0.12 * Math.sin(t * 0.9 + b.o);
+          dummy.position.set(c.x + b.p.x * e, c.y + b.p.y * e, c.z + b.p.z * e);
+          dummy.scale.setScalar(b.s); dummy.updateMatrix(); bits.setMatrixAt(i, dummy.matrix);
         });
-        stars.rotation.y = t * .01;
-        sparks.rotation.y = -t * .03; sparks.position.z = Math.sin(t * .35) * 1.2;
-        camera.position.x += (view.mx * .55 - camera.position.x) * .04;
-        camera.position.y += (view.my * .35 - camera.position.y) * .04;
-        camera.position.z = 16 + Math.sin(t * .16) * .6;
-        camera.lookAt(0, 0, 0);
+        bits.instanceMatrix.needsUpdate = true;
+        packets.forEach((p) => { const k = (t * p.v + p.o) % 1; p.s.position.lerpVectors(p.a, p.b, k); p.s.material.opacity = Math.sin(k * Math.PI); });
+        const pulse = 0.5 + 0.5 * Math.sin(t * 1.1);
+        inner.intensity = 1.9 + pulse * 0.9; heart.material.opacity = 0.2 + pulse * 0.14;
       }
     };
   }
+
 
   /* ---------- one full-screen scene per theme ---------- */
   function fullScreen(part) {
@@ -677,7 +635,7 @@
     if (current) dispose(current.scenes);
     renderer.setClearColor(0x000000, 0);
     const q = { low };
-    current = theme === "arx" ? fullScreen(coreScene(q, dotTexture())) : theme === "godseye" ? null : theme === "light" ? globeTheme(q) : theme === "galaxy" ? planetScene(q) : theme === "sky" ? fullScreen(modelSpace(q)) : theme === "eye" ? fullScreen(eyeScene(q)) : globeTheme(q);
+    current = theme === "arx" ? fullScreen(coreScene(q, dotTexture())) : theme === "godseye" ? null : theme === "light" ? globeTheme(q) : theme === "galaxy" ? planetScene(q) : theme === "sky" ? fullScreen(skyCoreScene(q, dotTexture())) : theme === "eye" ? fullScreen(eyeScene(q)) : globeTheme(q);
     if (still) { time = 6; draw(performance.now()); setTimeout(() => draw(performance.now()), 900); }
   }
 

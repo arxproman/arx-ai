@@ -29,9 +29,7 @@ html[data-look="earth"] .sky,html[data-look="sky"] .earth{opacity:0}
 html[data-look="sky"] #stage3d{opacity:1}
 html[data-look="sky"] #stage3d:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,5,24,.55),rgba(10,5,24,.35) 42%,transparent 64%,rgba(10,5,24,.4))}
 .sky .l{position:absolute;inset:-6%;background-position:center;background-size:cover}
-.sky .poster{background-image:url(/showcase/poster.jpg);animation:kb 34s ease-in-out infinite alternate;opacity:.08;transition:opacity 1s}
-.sky .realm{background-image:url(/showcase/realm.jpg);mix-blend-mode:screen;opacity:.08;animation:drift 50s ease-in-out infinite alternate;transition:opacity 1s}
-html.art3d-ready .sky .poster,html.art3d-ready .sky .realm{opacity:0}
+.sky .poster,.sky .realm{opacity:0}
 .sky .neb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:float 18s ease-in-out infinite alternate}
 .n1{width:50vw;height:50vw;left:-10vw;top:-10vw;background:#7a3cff}.n2{width:40vw;height:40vw;right:-8vw;top:20vh;background:#ff7a59;animation-delay:-6s}.n3{width:45vw;height:45vw;left:30vw;bottom:-20vw;background:#2e6bff;animation-delay:-11s}
 .sky .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,5,24,.2),rgba(10,5,24,.75) 70%,#0a0518)}
@@ -366,7 +364,6 @@ html[lang="fa"] .marquee div{animation-name:mqr}
 })();
 </script>
 <script src="/showcase/three.min.js"></script>
-<script src="/showcase/GLTFLoader.js"></script>
 <script src="/showcase/scenes.js"></script>
 <script>
 if(window.ArxScenes){var cube=document.getElementById("cube3d");window.ArxScenes.init(cube,{theme:document.documentElement.dataset.look==="sky"?"sky":"arx",low:(navigator.hardwareConcurrency||4)<4,still:matchMedia("(prefers-reduced-motion: reduce)").matches});
