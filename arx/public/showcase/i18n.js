@@ -48,12 +48,12 @@
   }) }),
     dynamic: Object.freeze({ en: Object.freeze({
     boot:"INTELLIGENCE OPERATING SYSTEM",lookEarth:"ARXProman · Sky →",lookSky:"← ARX · Earth",
-    firstWave:"FIRST WAVE",soon:"SOON",langBtn:"فا",langLabel:"Switch to Persian",langOn:"Persian enabled",langOff:"English enabled",worldSky:"Sky world",worldEarth:"Earth world",
+    firstWave:"FIRST WAVE",soon:"SOON",langBtn:"فا",langLabel:"Switch to Persian",langOn:"Persian enabled",langOff:"English enabled",worldSky:"Sky world",worldEarth:"Earth world",liteBtn:"Lite",fullBtn:"Full",liteOn:"Lite mode",liteOff:"Full mode",
     typedEarth:["> build me a research agent","> plan → act → verify → prove","> status: completed ✓"],
     typedSky:["> open a door to another world","> every idea gets an agent","> one ocean, many rivers"]
   }), fa: Object.freeze({
     boot:"سیستم‌عامل هوش",lookEarth:"آسمان · ARXProman",lookSky:"زمین · ARX",
-    firstWave:"موج اول",soon:"به‌زودی",langBtn:"EN",langLabel:"Switch to English",langOn:"زبان فارسی فعال شد",langOff:"زبان انگلیسی فعال شد",worldSky:"جهان آسمان",worldEarth:"جهان زمین",
+    firstWave:"موج اول",soon:"به‌زودی",langBtn:"EN",langLabel:"Switch to English",langOn:"زبان فارسی فعال شد",langOff:"زبان انگلیسی فعال شد",worldSky:"جهان آسمان",worldEarth:"جهان زمین",liteBtn:"سبک",fullBtn:"کامل",liteOn:"حالت سبک",liteOff:"حالت کامل",
     typedEarth:["> برای من یک عامل پژوهش بساز","> برنامه‌ریزی ← اجرا ← بررسی ← اثبات","> وضعیت: تکمیل شد ✓"],
     typedSky:["> دریچه‌ای به دنیایی دیگر باز کن","> هر ایده یک عامل می‌گیرد","> یک اقیانوس، رودخانه‌های فراوان"]
   }) })

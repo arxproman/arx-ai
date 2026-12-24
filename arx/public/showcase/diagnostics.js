@@ -19,9 +19,10 @@
       reducedMotionGuard: !!matchMedia("(prefers-reduced-motion: reduce)"),
       liveRegion: !!document.getElementById("live"),
       metrics: !!window.ArxMetrics,
-      lenses: !!window.ArxLenses
+      lenses: !!window.ArxLenses,
+      lite: !!(window.ArxSite && typeof window.ArxSite.setLite === "function")
     };
-    var ok = ["contract", "api", "state", "liveRegion", "metrics", "lenses"].every(function (k) { return checks[k]; });
+    var ok = ["contract", "api", "state", "liveRegion", "metrics", "lenses", "lite"].every(function (k) { return checks[k]; });
     window.ArxDiagnostics = {
       ok: ok,
       checks: checks,

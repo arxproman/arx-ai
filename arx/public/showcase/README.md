@@ -28,6 +28,7 @@ is `https://github.com/arxproman`.
 - Scene API: `ArxScenes.init(host, { theme, low, still })`, `ArxScenes.setTheme(theme)`.
 - Site API: `ArxSite.init()`, `setLang(lang)`, `setWorld(world)`, `toggleWorld()`, `getState()`.
 - Diagnostics: `ArxDiagnostics.ok`, `.checks`, `.checkAssets()`.
+- Lite mode: `arx-lite`, `ArxSite.setLite()`, `Alt+E`, auto on `saveData` or ≤2 cores; halves 3D particle density and disables heavy CSS effects.
 - Lenses: `ArxLenses.setLens()/getLens()/toggleCounter()`, choice in `arx-lens`, no identity stored.
 - Metrics: `ArxMetrics.mark(kind)`, `.counts()`, `.marks()`, `.duration(from, to)`.
 - Translation contract: every `[data-i18n]` key equals `requiredI18nKeys`,

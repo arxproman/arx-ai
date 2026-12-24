@@ -3,7 +3,23 @@
   "use strict";
 
   var live = document.getElementById("live");
+  var lite = false, liteBtn = document.getElementById("liteBtn");
   function announce(k) { if (live) live.textContent = T(k); }
+  function setLite(next, silent) {
+    lite = !!next;
+    html.dataset.lite = lite ? "1" : "0";
+    if (liteBtn) {
+      liteBtn.textContent = lite ? T("fullBtn") : T("liteBtn");
+      liteBtn.setAttribute("aria-pressed", lite ? "true" : "false");
+      liteBtn.setAttribute("aria-label", lite ? T("liteOff") : T("liteOn"));
+    }
+    if (window.ArxScenes) window.ArxScenes.setQuality(lite);
+    store(C.storageKeys.lite, lite ? "1" : "0");
+    if (!silent) {
+      announce(lite ? "liteOn" : "liteOff");
+      if (window.ArxMetrics) window.ArxMetrics.mark("lite-switch");
+    }
+  }
 
   var C = window.ArxSiteContract, I = window.ArxI18N;
   if (!C || !I || !C.validate()) return;
@@ -179,6 +195,10 @@
     lb.textContent = T("langBtn");
     lb.setAttribute("aria-label", T("langLabel"));
     lb.setAttribute("aria-pressed", lang === "fa" ? "true" : "false");
+    if (liteBtn) {
+      liteBtn.textContent = lite ? T("fullBtn") : T("liteBtn");
+      liteBtn.setAttribute("aria-label", lite ? T("liteOff") : T("liteOn"));
+    }
     msg = T("boot");
     if (!boot.classList.contains("off")) { k = 0; bt.textContent = lang === "fa" ? msg : ""; }
     setWorld(html.dataset.look);
@@ -199,6 +219,10 @@
       setWorld(savedWorld === "sky" ? "sky" : "earth");
       var savedLang = load(C.storageKeys.language);
       setLang(savedLang === "fa" ? "fa" : "en");
+      var savedLite = load(C.storageKeys.lite);
+      var saveData = navigator.connection && navigator.connection.saveData;
+      var fewCores = (navigator.hardwareConcurrency || 4) <= 2;
+      setLite(savedLite === "1" || (savedLite == null && (saveData || fewCores)), true);
       if (window.ArxScenes) {
         var cube = document.getElementById("cube3d");
         window.ArxScenes.init(cube, {
@@ -216,10 +240,12 @@
     },
     setLang: setLang,
     setWorld: setWorld,
+    setLite: setLite,
     toggleWorld: toggleWorld,
     getState: function () {
       return { version: C.version, lang: lang, world: html.dataset.look,
-        dir: html.dir, reducedMotion: still, sceneReady: !!window.ArxScenes };
+        dir: html.dir, reducedMotion: still, lite: lite,
+        sceneReady: !!window.ArxScenes, lowQuality: window.ArxScenes ? window.ArxScenes.isLow() : null };
     }
   };
   lb.addEventListener("click", function () { setLang(lang === "en" ? "fa" : "en"); announce(lang === "fa" ? "langOn" : "langOff"); });
@@ -234,9 +260,13 @@
     } else if (e.code === "KeyW") {
       e.preventDefault();
       toggleWorld();
+    } else if (e.code === "KeyE") {
+      e.preventDefault();
+      setLite(!lite, false);
     }
   });
   btn.addEventListener("click", toggleWorld);
+  if (liteBtn) liteBtn.addEventListener("click", function () { setLite(!lite, false); });
   document.querySelector(".look2").addEventListener("click", toggleWorld);
   window.ArxSite.init();
 })();

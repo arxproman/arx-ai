@@ -756,7 +756,7 @@
   }
 
   /* ---------- lifecycle ---------- */
-  let renderer = null, current = null, raf = 0, last = 0, time = 0, still = false, low = false;
+  let renderer = null, current = null, raf = 0, last = 0, time = 0, still = false, low = false, themeName = "arx";
   const view = { mx: 0, my: 0, scroll: 0, rtl: false };
 
   function dispose(scenes) {
@@ -800,6 +800,7 @@
 
   function setTheme(theme) {
     if (!renderer) return;
+    themeName = theme;
     if (current) dispose(current.scenes);
     renderer.setClearColor(0x000000, 0);
     const q = { low };
@@ -823,6 +824,14 @@
       document.addEventListener("visibilitychange", play);
       play();
     },
-    setTheme
+    setTheme,
+    setQuality(nextLow) {
+      low = !!nextLow;
+      if (!renderer) return;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, low ? 1 : 1.75));
+      setTheme(themeName);
+      draw(performance.now());
+    },
+    isLow: function () { return low; }
   };
 })();
