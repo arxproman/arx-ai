@@ -22,6 +22,11 @@
       report: "window.ArxDiagnostics.ok / checks",
       checkAssets: "window.ArxDiagnostics.checkAssets() -> Promise<Array<{path,ok,status}>>"
     }),
+    creditsApi: Object.freeze({
+      list: "window.ArxCredits.list() -> Array<{id,name,role,license,tier}>",
+      tiers: "window.ArxCredits.tiers() -> string[]",
+      addFriend: "window.ArxCredits.addFriend({name,role,license,tier})"
+    }),
     liteApi: Object.freeze({
       setLite: "window.ArxSite.setLite(true|false)",
       getState: "window.ArxSite.getState().lite"

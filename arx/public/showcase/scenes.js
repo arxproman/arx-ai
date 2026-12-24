@@ -433,9 +433,9 @@
     const waterGeo = new THREE.PlaneGeometry(120, 70, 120, 70);
     const waterMat = new THREE.ShaderMaterial({
       transparent: true, depthWrite: false,
-      uniforms: { uTime: { value: 0 }, deep: { value: new THREE.Color(0x030a22) }, lift: { value: new THREE.Color(0x1a4c92) }, warm: { value: new THREE.Color(0xffb87a) }, hot: { value: new THREE.Color(0x9fd8ff) } },
+      uniforms: { uTime: { value: 0 }, deep: { value: new THREE.Color(0x030a22) }, lift: { value: new THREE.Color(0x1a4c92) }, warm: { value: new THREE.Color(0xffb87a) }, hot: { value: new THREE.Color(0x7dffd0) } },
       vertexShader: "uniform float uTime; varying vec3 vW; varying float vH; void main(){ vec3 p = position; float w = sin(p.x * .32 + uTime * .8) * .34 + sin(p.y * .46 - uTime * .55) * .26 + sin((p.x + p.y) * .75 + uTime * 1.25) * .1 + sin((p.x - p.y) * 1.6 + uTime * 2.0) * .04; p.z += w; vH = w; vec4 wp = modelMatrix * vec4(p,1.0); vW = wp.xyz; gl_Position = projectionMatrix * viewMatrix * wp; }",
-      fragmentShader: "uniform vec3 deep; uniform vec3 lift; uniform vec3 warm; uniform vec3 hot; uniform float uTime; varying vec3 vW; varying float vH; void main(){ float d = clamp((-vW.z - 2.0) / 34.0, 0.0, 1.0); vec3 c = mix(lift, deep, d); float caust = sin(vW.x * 1.1 + uTime * .9 + vH * 3.0) * sin(vW.z * 1.4 - uTime * .7 + vH * 2.0); c += hot * pow(max(0.0, caust), 6.0) * .35; float glint = pow(max(0.0, sin(vW.x * 2.1 + uTime * 1.3 + vH * 5.0) * sin(vW.z * 1.7 - uTime * 1.0)), 10.0); c += warm * glint * .5; float horizon = smoothstep(27.0, 41.0, -vW.z); c = mix(c, warm * 1.05 + vec3(.12,.08,.02), horizon * .92); float foam = smoothstep(.25, .55, vH + .35) * smoothstep(.7, .95, horizon); c += vec3(.9,.75,.6) * foam * .35; gl_FragColor = vec4(c, .97); }"
+      fragmentShader: "uniform vec3 deep; uniform vec3 lift; uniform vec3 warm; uniform vec3 hot; uniform float uTime; varying vec3 vW; varying float vH; void main(){ float d = clamp((-vW.z - 2.0) / 34.0, 0.0, 1.0); vec3 c = mix(lift, deep, d); float caust = sin(vW.x * 1.1 + uTime * .9 + vH * 3.0) * sin(vW.z * 1.4 - uTime * .7 + vH * 2.0); c += hot * pow(max(0.0, caust), 6.0) * .48; float glint = pow(max(0.0, sin(vW.x * 2.1 + uTime * 1.3 + vH * 5.0) * sin(vW.z * 1.7 - uTime * 1.0)), 10.0); c += warm * glint * .5; float horizon = smoothstep(27.0, 41.0, -vW.z); c = mix(c, warm * 1.05 + vec3(.12,.08,.02), horizon * .92); float foam = smoothstep(.25, .55, vH + .35) * smoothstep(.7, .95, horizon); c += vec3(.9,.75,.6) * foam * .35; gl_FragColor = vec4(c, .97); }"
     });
     const water = new THREE.Mesh(waterGeo, waterMat);
     water.rotation.x = -Math.PI / 2; water.position.set(0, -1.25, -22);
@@ -559,6 +559,11 @@
     scene.add(stars);
     const motes = starField(q.low ? 90 : 220, 4, 14, [0xffc48a, 0xfff0d8, 0xc9b6ff], .045, .7, dot);
     scene.add(motes);
+    // bioluminescent spores drifting in the night air
+    const spores = starField(q.low ? 80 : 260, 3, 13, [0x7dffd0, 0x9fe8ff, 0xb07cff, 0xffd39a], .07, .85, dot);
+    scene.add(spores);
+    const spores2 = starField(q.low ? 60 : 180, 8, 22, [0x7dffd0, 0xd9a8ff], .05, .6, dot);
+    scene.add(spores2);
 
     const sun = new THREE.DirectionalLight(0xffd9b8, 1.3); sun.position.set(-6, 5, 6);
     const under = new THREE.PointLight(0x7fb8ff, 1.2, 26); under.position.set(0, -2, -8);
@@ -601,6 +606,10 @@
         heroBubble.scale.setScalar(1 + Math.sin(t * .8) * .03);
         stars.rotation.y = t * .0025;
         motes.rotation.y = -t * .01;
+        spores.rotation.y = t * .018; spores.position.y = Math.sin(t * .3) * .3;
+        spores2.rotation.y = -t * .012; spores2.position.y = Math.cos(t * .26) * .4;
+        spores.material.opacity = .65 + .25 * Math.sin(t * .8);
+        spores2.material.opacity = .45 + .2 * Math.sin(t * .6 + 1);
       }
     };
   }
@@ -696,7 +705,7 @@
     composer = new THREE.EffectComposer(renderer);
     renderPass = new THREE.RenderPass(new THREE.Scene(), new THREE.PerspectiveCamera());
     composer.addPass(renderPass);
-    bloomPass = new THREE.UnrealBloomPass(new THREE.Vector2(1280, 800), .72, .62, .52);
+    bloomPass = new THREE.UnrealBloomPass(new THREE.Vector2(1280, 800), .88, .72, .48);
     composer.addPass(bloomPass);
   }
   const view = { mx: 0, my: 0, scroll: 0, rtl: false };

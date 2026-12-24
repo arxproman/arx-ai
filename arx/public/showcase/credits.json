@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "help": [
+    { "id": "three", "name": "three.js r128", "role": "3D engine & post-processing", "license": "MIT", "tier": "core" },
+    { "id": "nasa", "name": "NASA Blue Marble", "role": "public-domain Earth imagery", "license": "Public Domain", "tier": "data" },
+    { "id": "vazirmatn", "name": "Vazirmatn", "role": "Persian body typeface", "license": "SIL OFL 1.1", "tier": "type" },
+    { "id": "lalezar", "name": "Lalezar", "role": "Persian display typeface", "license": "SIL OFL 1.1", "tier": "type" }
+  ],
+  "friends": [],
+  "tiers": ["core", "visual", "data", "type", "community"]
+}
