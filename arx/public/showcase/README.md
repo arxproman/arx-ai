@@ -15,6 +15,7 @@ is `https://github.com/arxproman`.
 | `i18n.js` | `window.ArxI18N` — frozen Persian static map and en/fa dynamic strings |
 | `app.js` | `window.ArxSite` — language, world, flight, typewriter, boot, observer |
 | `scenes.js` | `window.ArxScenes` — `init(host, opts)` and `setTheme('arx'\|'sky')` |
+| `visuals.js` | `window.ArxVisuals` — original canvas artwork for lab, halves and worlds |
 | `lenses.js` | `window.ArxLenses` — non-coercive reading lenses with counter-frames |
 | `diagnostics.js` | `window.ArxDiagnostics` — contract check and on-demand asset HEAD check |
 | `metrics.js` | `window.ArxMetrics` — local-only `performance.mark` counters and durations |

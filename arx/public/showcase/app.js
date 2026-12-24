@@ -147,6 +147,7 @@
     btn.textContent = w === "earth" ? T("lookEarth") : T("lookSky");
     btn.setAttribute("aria-pressed", w === "sky" ? "true" : "false");
     if (window.ArxScenes) ArxScenes.setTheme(w === "sky" ? "sky" : "arx");
+    if (window.ArxVisuals) window.ArxVisuals.redraw();
     store(C.storageKeys.world, w);
   }
   function fly(to) {

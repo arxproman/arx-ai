@@ -75,9 +75,10 @@ if (pwPath) {
   }));
   const extras = await page.evaluate(() => ({
     metrics: !!(window.ArxMetrics && typeof window.ArxMetrics.marks === "function"),
-    lenses: !!(window.ArxLenses && typeof window.ArxLenses.setLens === "function")
+    lenses: !!(window.ArxLenses && typeof window.ArxLenses.setLens === "function"),
+    visuals: !!(window.ArxVisuals && window.ArxVisuals.list().length === 3)
   }));
-  check("browser contract + diagnostics + metrics + lenses", state.valid && state.diag && extras.metrics && extras.lenses && state.api.length >= 5);
+  check("browser contract + diagnostics + metrics + lenses", state.valid && state.diag && extras.metrics && extras.lenses && extras.visuals && state.api.length >= 5);
   const assets = await page.evaluate(() => window.ArxDiagnostics.checkAssets());
   check("browser assets 200", assets.every((a) => a.ok), `${assets.length} assets`);
   check("browser console clean", errors.length === 0, errors.join(" | "));

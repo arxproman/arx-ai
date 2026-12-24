@@ -3,7 +3,7 @@
   "use strict";
 
   var ASSETS = [
-    "metrics.js", "lenses.js", "contract.js", "i18n.js", "app.js", "scenes.js", "three.min.js",
+    "metrics.js", "visuals.js", "lenses.js", "contract.js", "i18n.js", "app.js", "scenes.js", "three.min.js",
     "tokens.css", "site.css", "poster.jpg", "human.jpg", "realm.jpg",
     "lab.jpg", "brain.jpg", "fonts/Vazirmatn-Regular.woff2",
     "fonts/Vazirmatn-Bold.woff2", "fonts/Lalezar.woff2"
@@ -20,9 +20,10 @@
       liveRegion: !!document.getElementById("live"),
       metrics: !!window.ArxMetrics,
       lenses: !!window.ArxLenses,
+      visuals: !!(window.ArxVisuals && window.ArxVisuals.list().length === 3),
       lite: !!(window.ArxSite && typeof window.ArxSite.setLite === "function")
     };
-    var ok = ["contract", "api", "state", "liveRegion", "metrics", "lenses", "lite"].every(function (k) { return checks[k]; });
+    var ok = ["contract", "api", "state", "liveRegion", "metrics", "lenses", "lite", "visuals"].every(function (k) { return checks[k]; });
     window.ArxDiagnostics = {
       ok: ok,
       checks: checks,
