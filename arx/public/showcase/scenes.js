@@ -433,13 +433,16 @@
     const waterGeo = new THREE.PlaneGeometry(120, 70, 120, 70);
     const waterMat = new THREE.ShaderMaterial({
       transparent: true, depthWrite: false,
-      uniforms: { uTime: { value: 0 }, deep: { value: new THREE.Color(0x04102e) }, lift: { value: new THREE.Color(0x1d4f96) }, warm: { value: new THREE.Color(0xffb072) } },
-      vertexShader: "uniform float uTime; varying vec3 vW; void main(){ vec3 p = position; float w = sin(p.x * .35 + uTime * .9) * .28 + sin(p.y * .5 - uTime * .6) * .22 + sin((p.x + p.y) * .8 + uTime * 1.3) * .08; p.z += w; vec4 wp = modelMatrix * vec4(p,1.0); vW = wp.xyz; gl_Position = projectionMatrix * viewMatrix * wp; }",
-      fragmentShader: "uniform vec3 deep; uniform vec3 lift; uniform vec3 warm; uniform float uTime; varying vec3 vW; void main(){ float d = clamp((-vW.z - 4.0) / 30.0, 0.0, 1.0); vec3 c = mix(lift, deep, d); float glint = pow(max(0.0, sin(vW.x * 1.7 + uTime * 1.1) * sin(vW.z * 1.3 - uTime * .8)), 8.0); c += warm * glint * .25; float horizon = smoothstep(24.0, 40.0, -vW.z); c = mix(c, warm * .9, horizon * .8); gl_FragColor = vec4(c, .96); }"
+      uniforms: { uTime: { value: 0 }, deep: { value: new THREE.Color(0x030a22) }, lift: { value: new THREE.Color(0x1a4c92) }, warm: { value: new THREE.Color(0xffb87a) }, hot: { value: new THREE.Color(0x9fd8ff) } },
+      vertexShader: "uniform float uTime; varying vec3 vW; varying float vH; void main(){ vec3 p = position; float w = sin(p.x * .32 + uTime * .8) * .34 + sin(p.y * .46 - uTime * .55) * .26 + sin((p.x + p.y) * .75 + uTime * 1.25) * .1 + sin((p.x - p.y) * 1.6 + uTime * 2.0) * .04; p.z += w; vH = w; vec4 wp = modelMatrix * vec4(p,1.0); vW = wp.xyz; gl_Position = projectionMatrix * viewMatrix * wp; }",
+      fragmentShader: "uniform vec3 deep; uniform vec3 lift; uniform vec3 warm; uniform vec3 hot; uniform float uTime; varying vec3 vW; varying float vH; void main(){ float d = clamp((-vW.z - 2.0) / 34.0, 0.0, 1.0); vec3 c = mix(lift, deep, d); float caust = sin(vW.x * 1.1 + uTime * .9 + vH * 3.0) * sin(vW.z * 1.4 - uTime * .7 + vH * 2.0); c += hot * pow(max(0.0, caust), 6.0) * .35; float glint = pow(max(0.0, sin(vW.x * 2.1 + uTime * 1.3 + vH * 5.0) * sin(vW.z * 1.7 - uTime * 1.0)), 10.0); c += warm * glint * .5; float horizon = smoothstep(27.0, 41.0, -vW.z); c = mix(c, warm * 1.05 + vec3(.12,.08,.02), horizon * .92); float foam = smoothstep(.25, .55, vH + .35) * smoothstep(.7, .95, horizon); c += vec3(.9,.75,.6) * foam * .35; gl_FragColor = vec4(c, .97); }"
     });
     const water = new THREE.Mesh(waterGeo, waterMat);
     water.rotation.x = -Math.PI / 2; water.position.set(0, -1.25, -22);
     root.add(water);
+    const seaGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot, color: 0x3f8fd8,
+      transparent: true, opacity: .35, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+    seaGlow.position.set(0, -1.1, -12); seaGlow.scale.set(30, 10, 1); root.add(seaGlow);
 
     // Dry ground: a dark ridge on the horizon with a thin warm rim of light.
     const ridgeGeo = new THREE.PlaneGeometry(80, 6, 100, 12);
@@ -464,6 +467,32 @@
     const horizonGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot, color: 0xffb072,
       transparent: true, opacity: .55, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
     horizonGlow.position.set(-6, .6, -16); horizonGlow.scale.set(26, 8, 1); root.add(horizonGlow);
+    const farRidge = new THREE.Mesh(ridgeGeo.clone(), new THREE.MeshBasicMaterial({ color: 0x2a1f52 }));
+    farRidge.position.set(0, .75, -21); farRidge.scale.set(1.6, 1.5, 1); root.add(farRidge);
+    // drifting mist over the water line
+    const mistTex = canvasTexture(256, 64, (g) => {
+      const gr = g.createLinearGradient(0, 0, 0, 64);
+      gr.addColorStop(0, "rgba(0,0,0,0)"); gr.addColorStop(.55, "rgba(255,200,170,.5)"); gr.addColorStop(1, "rgba(0,0,0,0)");
+      g.fillStyle = gr; g.fillRect(0, 0, 256, 64);
+    });
+    const mist = new THREE.Mesh(new THREE.PlaneGeometry(70, 4),
+      new THREE.MeshBasicMaterial({ map: mistTex, transparent: true, opacity: .38, blending: THREE.AdditiveBlending, depthWrite: false }));
+    mist.position.set(0, .1, -14.2); root.add(mist);
+    // aurora ribbons in the upper air
+    const auroras = [];
+    for (let i = 0; i < 3; i++) {
+      const geo = new THREE.PlaneGeometry(42, 7, 40, 1), posA = geo.attributes.position;
+      const mat = new THREE.ShaderMaterial({
+        transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+        uniforms: { uTime: { value: 0 }, c1: { value: new THREE.Color(i === 1 ? 0xff9d5c : 0x8b5cff) }, c2: { value: new THREE.Color(i === 1 ? 0xffd39a : 0xd9a8ff) } },
+        vertexShader: "uniform float uTime; varying vec2 vUv; void main(){ vUv = uv; vec3 p = position; p.z += sin(p.x * .22 + uTime * .35 + 1.4) * 1.6 + sin(p.x * .5 - uTime * .2) * .5; p.y += sin(p.x * .18 + uTime * .25) * .6; gl_Position = projectionMatrix * modelViewMatrix * vec4(p,1.0); }",
+        fragmentShader: "uniform float uTime; uniform vec3 c1; uniform vec3 c2; varying vec2 vUv; void main(){ float edge = smoothstep(0.0, .25, vUv.y) * (1.0 - smoothstep(.55, 1.0, vUv.y)); float band = .5 + .5 * sin(vUv.x * 26.0 + uTime * .8 + vUv.y * 8.0); float a = edge * (.22 + .2 * band); vec3 c = mix(c1, c2, smoothstep(.2, .9, vUv.y)); gl_FragColor = vec4(c, a * .55); }"
+      });
+      const m = new THREE.Mesh(geo, mat);
+      m.position.set((i - 1) * 3, 6.6 + i * 1.3, -16 - i * 2);
+      m.rotation.set(-.12 + i * .05, .15 - i * .1, .04 - i * .05);
+      root.add(m); auroras.push(m);
+    }
 
     // Light shafts falling from the air into the water.
     function shaftTex() {
@@ -509,7 +538,21 @@
     const heroGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot, color: 0xffc89a,
       transparent: true, opacity: .55, blending: THREE.AdditiveBlending, depthWrite: false }));
     heroGlow.scale.setScalar(4.4); hero.add(heroGlow);
+    const heroCore = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot, color: 0xffe6c8,
+      transparent: true, opacity: .5, blending: THREE.AdditiveBlending, depthWrite: false }));
+    heroCore.scale.setScalar(1.1); hero.add(heroCore);
+    const halo = new THREE.Mesh(new THREE.TorusGeometry(.82, .012, 8, 90),
+      new THREE.MeshBasicMaterial({ color: 0xffd9b0, transparent: true, opacity: .35,
+        blending: THREE.AdditiveBlending, depthWrite: false }));
+    halo.rotation.x = 1.15; hero.add(halo);
     hero.position.set(-2.6, 1.7, -1.5);
+    const airBubbles = [];
+    for (let i = 0; i < 12; i++) {
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot, color: 0xffe6cc,
+        transparent: true, opacity: .35, blending: THREE.AdditiveBlending, depthWrite: false }));
+      sp.scale.setScalar(rand(.12, .3)); root.add(sp);
+      airBubbles.push({ sp, x: rand(-6, 2), y0: rand(.6, .9), o: Math.random() * TAU, v: rand(.12, .26) });
+    }
 
     // Stars and motes in the air above both.
     const stars = starField(q.low ? 400 : 1100, 22, 80, [0xffffff, 0xffd9b8, 0xc9b6ff], .11, .75, dot);
@@ -544,6 +587,16 @@
         hero.position.x = -2.4 + Math.sin(t * .23) * .35;
         hero.rotation.y = t * .12;
         heroGlow.material.opacity = .38 + .16 * (0.5 + .5 * Math.sin(t * .9));
+        auroras.forEach((a, i) => { a.material.uniforms.uTime.value = t + i * 2; });
+        mist.position.x = Math.sin(t * .1) * 2.2;
+        mist.material.opacity = .3 + .1 * Math.sin(t * .4);
+        halo.rotation.z = t * .35; halo.rotation.y = Math.sin(t * .3) * .3;
+        heroCore.material.opacity = .35 + .2 * Math.sin(t * 1.2);
+        airBubbles.forEach((b) => {
+          const k = (t * b.v + b.o) % 1;
+          b.sp.position.set(b.x + Math.sin(t + b.o) * .5, .55 + k * 4.2, -2 - b.o * .3);
+          b.sp.material.opacity = Math.sin(k * Math.PI) * .4;
+        });
         heroMat.uniforms.uT.value = t;
         heroBubble.scale.setScalar(1 + Math.sin(t * .8) * .03);
         stars.rotation.y = t * .0025;
@@ -558,7 +611,13 @@
       render(renderer, w, h, dt, t, view) {
         renderer.setViewport(0, 0, w, h);
         part.update(dt, t, w, h, view, false);
-        renderer.render(part.scene, part.camera);
+        if (part.bloom && composer && renderPass) {
+          renderPass.scene = part.scene; renderPass.camera = part.camera;
+          if (composer._w !== w || composer._h !== h) { composer.setSize(w, h); composer._w = w; composer._h = h; }
+          composer.render();
+        } else {
+          renderer.render(part.scene, part.camera);
+        }
       },
       scenes: [part.scene]
     };
@@ -631,6 +690,15 @@
 
   /* ---------- lifecycle ---------- */
   let renderer = null, current = null, raf = 0, last = 0, time = 0, still = false, low = false, themeName = "arx";
+  let composer = null, bloomPass = null, renderPass = null;
+  function ensureComposer() {
+    if (composer || !THREE.EffectComposer || !THREE.UnrealBloomPass || !THREE.RenderPass) return;
+    composer = new THREE.EffectComposer(renderer);
+    renderPass = new THREE.RenderPass(new THREE.Scene(), new THREE.PerspectiveCamera());
+    composer.addPass(renderPass);
+    bloomPass = new THREE.UnrealBloomPass(new THREE.Vector2(1280, 800), .72, .62, .52);
+    composer.addPass(bloomPass);
+  }
   const view = { mx: 0, my: 0, scroll: 0, rtl: false };
 
   function dispose(scenes) {
@@ -678,7 +746,13 @@
     if (current) dispose(current.scenes);
     renderer.setClearColor(0x000000, 0);
     const q = { low };
-    current = theme === "arx" ? fullScreen(coreScene(q, dotTexture())) : theme === "godseye" ? null : theme === "light" ? globeTheme(q) : theme === "galaxy" ? planetScene(q) : theme === "sky" ? fullScreen(skyViewScene(q, dotTexture())) : theme === "eye" ? fullScreen(eyeScene(q)) : globeTheme(q);
+    if (theme === "sky") {
+      if (!low && !still) ensureComposer();
+      current = fullScreen(skyViewScene(q, dotTexture()));
+      if (!low && !still && composer) current.bloom = true;
+    } else {
+      current = theme === "arx" ? fullScreen(coreScene(q, dotTexture())) : theme === "godseye" ? null : theme === "light" ? globeTheme(q) : theme === "galaxy" ? planetScene(q) : theme === "eye" ? fullScreen(eyeScene(q)) : globeTheme(q);
+    }
     if (still) { time = 6; draw(performance.now()); setTimeout(() => draw(performance.now()), 900); }
   }
 
