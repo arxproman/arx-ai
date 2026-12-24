@@ -435,7 +435,7 @@
       transparent: true, depthWrite: false,
       uniforms: { uTime: { value: 0 }, deep: { value: new THREE.Color(0x030a22) }, lift: { value: new THREE.Color(0x1a4c92) }, warm: { value: new THREE.Color(0xffb87a) }, hot: { value: new THREE.Color(0x7dffd0) } },
       vertexShader: "uniform float uTime; varying vec3 vW; varying float vH; void main(){ vec3 p = position; float w = sin(p.x * .32 + uTime * .8) * .34 + sin(p.y * .46 - uTime * .55) * .26 + sin((p.x + p.y) * .75 + uTime * 1.25) * .1 + sin((p.x - p.y) * 1.6 + uTime * 2.0) * .04; p.z += w; vH = w; vec4 wp = modelMatrix * vec4(p,1.0); vW = wp.xyz; gl_Position = projectionMatrix * viewMatrix * wp; }",
-      fragmentShader: "uniform vec3 deep; uniform vec3 lift; uniform vec3 warm; uniform vec3 hot; uniform float uTime; varying vec3 vW; varying float vH; void main(){ float d = clamp((-vW.z - 2.0) / 34.0, 0.0, 1.0); vec3 c = mix(lift, deep, d); float caust = sin(vW.x * 1.1 + uTime * .9 + vH * 3.0) * sin(vW.z * 1.4 - uTime * .7 + vH * 2.0); c += hot * pow(max(0.0, caust), 6.0) * .48; float glint = pow(max(0.0, sin(vW.x * 2.1 + uTime * 1.3 + vH * 5.0) * sin(vW.z * 1.7 - uTime * 1.0)), 10.0); c += warm * glint * .5; float horizon = smoothstep(27.0, 41.0, -vW.z); c = mix(c, warm * 1.05 + vec3(.12,.08,.02), horizon * .92); float foam = smoothstep(.25, .55, vH + .35) * smoothstep(.7, .95, horizon); c += vec3(.9,.75,.6) * foam * .35; gl_FragColor = vec4(c, .97); }"
+      fragmentShader: "uniform vec3 deep; uniform vec3 lift; uniform vec3 warm; uniform vec3 hot; uniform float uTime; varying vec3 vW; varying float vH; void main(){ float d = clamp((-vW.z - 2.0) / 34.0, 0.0, 1.0); vec3 c = mix(lift, deep, d); float caust = sin(vW.x * 1.1 + uTime * .9 + vH * 3.0) * sin(vW.z * 1.4 - uTime * .7 + vH * 2.0); c += hot * pow(max(0.0, caust), 6.0) * .48; float glint = pow(max(0.0, sin(vW.x * 2.1 + uTime * 1.3 + vH * 5.0) * sin(vW.z * 1.7 - uTime * 1.0)), 10.0); c += warm * glint * .5; float horizon = smoothstep(27.0, 41.0, -vW.z); float path = exp(-pow((vW.x + 6.5 + vW.z * .35) * .14, 2.0)) * smoothstep(.15, .85, horizon); c += warm * path * .55; c = mix(c, warm * 1.05 + vec3(.12,.08,.02), horizon * .92); float foam = smoothstep(.25, .55, vH + .35) * smoothstep(.7, .95, horizon); c += vec3(.9,.75,.6) * foam * .35; gl_FragColor = vec4(c, .97); }"
     });
     const water = new THREE.Mesh(waterGeo, waterMat);
     water.rotation.x = -Math.PI / 2; water.position.set(0, -1.25, -22);
@@ -565,9 +565,80 @@
     const spores2 = starField(q.low ? 60 : 180, 8, 22, [0x7dffd0, 0xd9a8ff], .05, .6, dot);
     scene.add(spores2);
 
+    // Floating islands: dry ground suspended in the air, each feeding a
+    // waterfall of light down into the sea — air, water and land as one.
+    const islands = [];
+    function makeIsland(ix, iy, iz, sc, phase) {
+      const g = new THREE.Group();
+      // One organic rock body: mossy plateau above, craggy tapered root below.
+      const geo = new THREE.IcosahedronGeometry(1.55, q.low ? 3 : 4);
+      const p = geo.attributes.position;
+      const col = new Float32Array(p.count * 3);
+      const cTop = new THREE.Color(0x3f805c), cMid = new THREE.Color(0x3b2c75), cRoot = new THREE.Color(0x1f1542);
+      const tmp = new THREE.Color();
+      for (let i = 0; i < p.count; i++) {
+        let x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+        const n = (Math.sin(x * 3.7 + y * 2.1) * Math.sin(z * 3.3 - y * 2.7 + x * 1.3) * .5 + .5)
+                + (Math.sin(x * 8.1 + z * 7.7 + y * 5.3) * .5 + .5) * .35;
+        const taper = y < 0 ? Math.max(.42, 1 + y * .26) : 1.15;
+        const k = (.8 + n * .4) * taper;
+        x *= k; z *= k;
+        y = y > 0 ? y * .3 + (n - .5) * .24 : y * 1.45 + (n - .5) * .3;
+        p.setXYZ(i, x, y, z);
+        const t = Math.max(0, Math.min(1, (y + 2.8) / 3.4));
+        tmp.copy(cRoot).lerp(cMid, Math.min(1, t * 1.6));
+        if (y > -.15) tmp.lerp(cTop, Math.min(1, (y + .15) * 2.0));
+        col[i * 3] = tmp.r; col[i * 3 + 1] = tmp.g; col[i * 3 + 2] = tmp.b;
+      }
+      geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+      geo.computeVertexNormals();
+      g.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
+        vertexColors: true, roughness: .9, metalness: .04 })));
+      // Soft bioluminescent edge along the plateau.
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(1.28, .025, 8, 72),
+        new THREE.MeshBasicMaterial({ color: 0x7dffd0, transparent: true, opacity: .3,
+          blending: THREE.AdditiveBlending, depthWrite: false }));
+      ring.rotation.x = Math.PI / 2; ring.position.y = .42; g.add(ring);
+      if (!q.low) {
+        for (let i = 0; i < 14; i++) {
+          const a = i / 14 * TAU, r = 1.05 + Math.sin(i * 3.7) * .2;
+          const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot,
+            color: i % 3 ? 0x7dffd0 : 0xffc48a, transparent: true, opacity: .55,
+            blending: THREE.AdditiveBlending, depthWrite: false }));
+          sp.position.set(Math.cos(a) * r, .46 + Math.sin(i * 2.3) * .1, Math.sin(a) * r);
+          sp.scale.setScalar(rand(.16, .34)); g.add(sp);
+        }
+      }
+      // warm tip glow under the root
+      const tip = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot, color: 0xffb072,
+        transparent: true, opacity: .32, blending: THREE.AdditiveBlending, depthWrite: false }));
+      tip.position.y = -2.45; tip.scale.setScalar(2.4); g.add(tip);
+      // waterfall of light falling to the sea
+      const drop = (iy + 1.25) / sc - .2;
+      const wfMat = new THREE.ShaderMaterial({
+        transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+        uniforms: { uTime: { value: 0 }, c: { value: new THREE.Color(0xb8f4ff) } },
+        vertexShader: "uniform float uTime; varying vec2 vUv; void main(){ vUv = uv; vec3 p = position; p.x += sin(uv.y * 12.0 + uTime * 2.0) * .05 * uv.y; gl_Position = projectionMatrix * modelViewMatrix * vec4(p,1.0); }",
+        fragmentShader: "uniform float uTime; uniform vec3 c; varying vec2 vUv; void main(){ float streak = pow(.5 + .5 * sin(vUv.x * 11.0 + sin(vUv.y * 9.0 - uTime * 5.0) * 2.0), 1.6); float flow = fract(vUv.y * 2.0 - uTime * .55); float sides = smoothstep(.0, .18, vUv.x) * (1.0 - smoothstep(.82, 1.0, vUv.x)); float a = streak * (.35 + .65 * flow) * sides * smoothstep(.0, .26, vUv.y); gl_FragColor = vec4(c * (.75 + streak * .5), a * .85); }"
+      });
+      const wf = new THREE.Mesh(new THREE.PlaneGeometry(1.05, drop, 1, 34), wfMat);
+      wf.position.set(.55, -drop / 2 - .2, .95); g.add(wf);
+      // splash mist where it meets the water
+      const splash = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot, color: 0x9fe8ff,
+        transparent: true, opacity: .3, blending: THREE.AdditiveBlending, depthWrite: false }));
+      splash.position.set(.55, -drop - .3, .95); splash.scale.set(3.2, 1.1, 1); g.add(splash);
+      g.position.set(ix, iy, iz); g.scale.setScalar(sc);
+      root_.add(g);
+      islands.push({ g, iy, wf, splash, ring, o: phase });
+    }
+    const root_ = root;
+    const defs = q.low ? [[4.6, 3.1, -8, .9, 0]]
+      : [[4.6, 3.1, -8, .9, 0], [-6.8, 4.6, -12, 1.15, 2.1], [8.4, 2.5, -14, .68, 4.2]];
+    defs.forEach((d) => makeIsland(d[0], d[1], d[2], d[3], d[4]));
+
     const sun = new THREE.DirectionalLight(0xffd9b8, 1.3); sun.position.set(-6, 5, 6);
     const under = new THREE.PointLight(0x7fb8ff, 1.2, 26); under.position.set(0, -2, -8);
-    scene.add(sun, under, new THREE.AmbientLight(0x45336e, .75));
+    scene.add(sun, under, new THREE.AmbientLight(0x5a448c, .95));
 
     return {
       scene, camera,
@@ -610,6 +681,13 @@
         spores2.rotation.y = -t * .012; spores2.position.y = Math.cos(t * .26) * .4;
         spores.material.opacity = .65 + .25 * Math.sin(t * .8);
         spores2.material.opacity = .45 + .2 * Math.sin(t * .6 + 1);
+        islands.forEach((o) => {
+          o.g.position.y = o.iy + Math.sin(t * .35 + o.o) * .16;
+          o.g.rotation.y = Math.sin(t * .06 + o.o) * .12;
+          o.wf.material.uniforms.uTime.value = t;
+          o.splash.material.opacity = .2 + .16 * Math.sin(t * 2.1 + o.o);
+          o.ring.material.opacity = .38 + .18 * Math.sin(t * .9 + o.o);
+        });
       }
     };
   }
