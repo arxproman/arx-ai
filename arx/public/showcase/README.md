@@ -34,6 +34,7 @@ is `https://github.com/arxproman`.
 - Metrics: `ArxMetrics.mark(kind)`, `.counts()`, `.marks()`, `.duration(from, to)`.
 - Translation contract: every `[data-i18n]` key equals `requiredI18nKeys`,
   has a Persian value, and dynamic en/fa keys match one-to-one.
+- Sky world: symbolic 3D parable — deep water, dry ridge, air dome, light shafts, rising bubble. NASA textures remain in `earth/` for future use.
 - Hard rules: anonymity, no other projects, two themes, teaser-only plan,
   no secrets. Heavy motion stops under `prefers-reduced-motion`.
 

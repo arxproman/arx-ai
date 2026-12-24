@@ -6,7 +6,8 @@
     "metrics.js", "visuals.js", "lenses.js", "contract.js", "i18n.js", "app.js", "scenes.js", "three.min.js",
     "tokens.css", "site.css", "poster.jpg", "human.jpg", "realm.jpg",
     "lab.jpg", "brain.jpg", "fonts/Vazirmatn-Regular.woff2",
-    "fonts/Vazirmatn-Bold.woff2", "fonts/Lalezar.woff2"
+    "fonts/Vazirmatn-Bold.woff2", "fonts/Lalezar.woff2",
+    "earth/earth_atmos_2048.jpg", "earth/earth_specular_2048.jpg", "earth/earth_clouds_1024.png"
   ];
 
   function run() {
