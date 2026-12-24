@@ -39,6 +39,23 @@
     var water = g.createLinearGradient(0, h * .56, 0, h);
     water.addColorStop(0, b + "3a"); water.addColorStop(1, "rgba(10,5,24,0)");
     g.fillStyle = water; g.fillRect(0, h * .56, w, h * .44);
+    // soft nebula clouds and distant land ridge for depth
+    glow(g, w * .22, h * .26, h * .34, b + "3a");
+    glow(g, w * .8, h * .2, h * .28, a + "33");
+    g.fillStyle = "rgba(8,5,20,.82)";
+    g.beginPath(); g.moveTo(0, h * .56);
+    for (var r = 0; r <= 12; r++) {
+      var rx = r / 12 * w, ry = h * .56 - (Math.sin(r * 1.7) * .5 + .5) * h * .07 * (r > 2 && r < 10 ? 1 : .25);
+      g.lineTo(rx, ry);
+    }
+    g.lineTo(w, h * .56); g.closePath(); g.fill();
+    g.strokeStyle = a + "55"; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(0, h * .56);
+    for (var r2 = 0; r2 <= 12; r2++) {
+      var rx2 = r2 / 12 * w, ry2 = h * .56 - (Math.sin(r2 * 1.7) * .5 + .5) * h * .07 * (r2 > 2 && r2 < 10 ? 1 : .25);
+      g.lineTo(rx2, ry2);
+    }
+    g.stroke();
     // horizon
     g.strokeStyle = a + "99"; g.lineWidth = 1.2;
     g.beginPath(); g.moveTo(w * .06, h * .56); g.lineTo(w * .94, h * .56); g.stroke();
