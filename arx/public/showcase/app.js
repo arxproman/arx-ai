@@ -269,5 +269,37 @@
   btn.addEventListener("click", toggleWorld);
   if (liteBtn) liteBtn.addEventListener("click", function () { setLite(!lite, false); });
   document.querySelector(".look2").addEventListener("click", toggleWorld);
+  (function () {
+    var film = document.getElementById("skyFilm"), sBtn = document.getElementById("soundBtn");
+    if (!film) return;
+    function sync() {
+      var on = html.dataset.look === "sky";
+      window.SKY_FILM_ON = on && !still && !lite;
+      html.dataset.film = window.SKY_FILM_ON ? "1" : "0";
+      if (window.SKY_FILM_ON) {
+        var pr = film.play();
+        if (pr && pr.catch) pr.catch(function () { window.SKY_FILM_ON = false; html.dataset.film = "0"; });
+      } else {
+        film.pause();
+      }
+      if (sBtn) {
+        sBtn.setAttribute("aria-pressed", film.muted ? "false" : "true");
+        sBtn.textContent = film.muted ? "♪" : "♫";
+      }
+    }
+    film.addEventListener("error", function () { window.SKY_FILM_ON = false; html.dataset.film = "0"; });
+    if (sBtn) sBtn.addEventListener("click", function () {
+      film.muted = !film.muted;
+      if (!film.muted) film.play().catch(function () { film.muted = true; });
+      sync();
+    });
+    var obs = new MutationObserver(sync);
+    obs.observe(html, { attributes: true, attributeFilter: ["data-look", "data-lite"] });
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) film.pause();
+      else if (window.SKY_FILM_ON) film.play().catch(function () {});
+    });
+    sync();
+  })();
   window.ArxSite.init();
 })();
