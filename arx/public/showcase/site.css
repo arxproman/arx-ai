@@ -164,3 +164,8 @@ footer{border-top:1px solid var(--line)}
 .credit{padding:4px 10px;border:1px solid var(--line);border-radius:99px;background:var(--glass)}
 .credit b{color:var(--ink);font-weight:600}
 html[lang="fa"] .credits{letter-spacing:0;font-family:inherit}
+
+.sigil{display:none;position:absolute;top:26px;left:34px;align-items:center;gap:10px;color:#ffe2c0;font:600 13px/1 ui-monospace,monospace;letter-spacing:.18em;opacity:.85;text-shadow:0 0 18px rgba(255,190,120,.45)}
+.sigil .inf{font:400 30px/1 Georgia,serif;color:#ffd6a0}
+html[data-look="sky"] .sigil{display:flex}
+@media(max-width:760px){.sigil{top:14px;left:18px;opacity:.6}.sigil .inf{font-size:22px}}

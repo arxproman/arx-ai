@@ -507,9 +507,9 @@
     // Faint grid horizon: the field where intelligences register.
     const gridMat = new THREE.ShaderMaterial({
       transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
-      uniforms: { uTime: { value: 0 } },
+      uniforms: { uTime: { value: 0 }, uStrength: { value: .2 } },
       vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
-      fragmentShader: "uniform float uTime; varying vec2 vUv; void main(){ vec2 g = abs(fract(vUv * vec2(26.0, 34.0) + vec2(0.0, uTime * .03)) - .5); float l = max(smoothstep(.47,.5,g.x), smoothstep(.47,.5,g.y)); float fade = smoothstep(.0,.35,vUv.y) * (1.0 - smoothstep(.6,1.0,vUv.y)); gl_FragColor = vec4(.22,.68,1.0, l * fade * .2); }"
+      fragmentShader: "uniform float uTime; uniform float uStrength; varying vec2 vUv; void main(){ vec2 g = abs(fract(vUv * vec2(26.0, 34.0) + vec2(0.0, uTime * .03)) - .5); float l = max(smoothstep(.47,.5,g.x), smoothstep(.47,.5,g.y)); float fade = smoothstep(.0,.35,vUv.y) * (1.0 - smoothstep(.6,1.0,vUv.y)); gl_FragColor = vec4(.22,.68,1.0, l * fade * uStrength); }"
     });
     const grid = new THREE.Mesh(new THREE.PlaneGeometry(90, 120), gridMat);
     grid.rotation.x = -Math.PI / 2; grid.position.set(0, -6.2, -42); root.add(grid);
@@ -578,15 +578,17 @@
         camera.aspect = w / h; camera.updateProjectionMatrix();
         const s = view.scroll, wide = Math.min(1, w / 1100);
         camera.position.set(view.mx * .9 + Math.sin(t * .04) * .35,
-          .3 + view.my * .5 + Math.sin(t * .03) * .2, 14 + s * 2.2);
-        camera.lookAt(0, 0, -12);
-        flow.position.set((view.rtl ? -1 : 1) * (.9 + 2.3 * wide), -.2 + s * .35, 0);
-        flow.scale.setScalar(.78 + .22 * wide);
+          .3 + view.my * .5 + Math.sin(t * .03) * .2 - s * 1.3, 14 - s * 6.5);
+        camera.lookAt(0, -.3 - s * .6, -12);
+        flow.position.set((view.rtl ? -1 : 1) * (.9 + 2.3 * wide) * (1 - s * .55), -.2 + s * .45, 0);
+        flow.scale.setScalar((.78 + .22 * wide) * (1 + s * .45));
         core.rotation.y = t * .12; core.rotation.x = Math.sin(t * .08) * .12;
         ringA.rotation.z = t * .18; ringB.rotation.z = -t * .13;
         coreLight.material.opacity = .75 + .15 * Math.sin(t * 1.1);
-        coreHalo.material.opacity = .32 + .08 * Math.sin(t * .7);
+        coreHalo.material.opacity = .3 + s * .22 + .06 * Math.sin(t * .7);
         gridMat.uniforms.uTime.value = t;
+        gridMat.uniforms.uStrength.value = .2 + s * .45;
+        if (bloomPass) bloomPass.strength = .52 + s * .32;
         stars.rotation.y = t * .004;
         galaxies.forEach((g, i) => { g.material.rotation += dt * (i % 2 ? .004 : -.003); });
         planets.forEach((p, i) => { p.rotation.y += dt * (.02 + i * .006); });
@@ -710,7 +712,7 @@
   function draw(now) {
     const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; time += dt;
     const host = renderer.domElement.parentElement;
-    view.scroll = Math.min(1, Math.max(0, (window.scrollY || 0) / (window.innerHeight * 1.1)));
+    view.scroll = Math.min(1, Math.max(0, (window.scrollY || 0) / Math.max(1, document.body.scrollHeight - window.innerHeight)));
     view.rtl = document.documentElement.dir === "rtl";
     if (!current) { renderer.clear(); return; }
     current.render(renderer, host.clientWidth, host.clientHeight, dt, time, view);
