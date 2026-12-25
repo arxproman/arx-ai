@@ -36,8 +36,7 @@ is `https://github.com/arxproman`.
   has a Persian value, and dynamic en/fa keys match one-to-one.
 - 3D pipeline: `vendor/` holds three.js r128 post-processing (EffectComposer, RenderPass, UnrealBloomPass) for the bloom pass in the sky theme; disabled in lite and reduced-motion.
 - Sky world: symbolic 3D parable — deep water, dry ridge, air dome, light shafts, rising bubble. NASA textures remain in `earth/` for future use.
-- Sky world: floating organic islands with bioluminescent moss rims and soft waterfalls of light connecting air to water, plus sun-path glints and drifting spores.\n- Visual study: Avatar-inspired night bioluminescence (teal glints, drifting spores, volumetric bloom) applied only as technique; no film assets or names used.
-- Credits layer: `credits.json` + `credits.js` record free tools/data and future community help with tiers (`core`, `visual`, `data`, `type`, `community`); rendered in footer, exposed as `ArxCredits`.
+- Sky world: observational expanse from high above — slow ocean swells, distant shore, great ship silhouettes without detail, and quiet high atmosphere. No decorative fantasy elements.\n- Credits layer: `credits.json` + `credits.js` record free tools/data and future community help with tiers (`core`, `visual`, `data`, `type`, `community`); rendered in footer, exposed as `ArxCredits`.
 - Hard rules: anonymity, no other projects, two themes, teaser-only plan,
   no secrets. Heavy motion stops under `prefers-reduced-motion`.
 
