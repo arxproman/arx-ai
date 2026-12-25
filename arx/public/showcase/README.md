@@ -36,7 +36,7 @@ is `https://github.com/arxproman`.
   has a Persian value, and dynamic en/fa keys match one-to-one.
 - 3D pipeline: `vendor/` holds three.js r128 post-processing (EffectComposer, RenderPass, UnrealBloomPass) for the bloom pass in the sky theme; disabled in lite and reduced-motion.
 - Sky world: symbolic 3D parable — deep water, dry ridge, air dome, light shafts, rising bubble. NASA textures remain in `earth/` for future use.
-- Sky world: observational expanse from high above — slow ocean swells, distant shore, great ship silhouettes without detail, and quiet high atmosphere. No decorative fantasy elements.\n- Credits layer: `credits.json` + `credits.js` record free tools/data and future community help with tiers (`core`, `visual`, `data`, `type`, `community`); rendered in footer, exposed as `ArxCredits`.
+- Sky world: ARXPROMAN cosmic language inspired by the owner's brand film — deep nebula, spiral galaxies, ringed worlds, faint registration grid, one luminous core and streams of light flowing into it. No portrait, third-party names, or film assets used.\n- Credits layer: `credits.json` + `credits.js` record free tools/data and future community help with tiers (`core`, `visual`, `data`, `type`, `community`); rendered in footer, exposed as `ArxCredits`.
 - Hard rules: anonymity, no other projects, two themes, teaser-only plan,
   no secrets. Heavy motion stops under `prefers-reduced-motion`.
 
