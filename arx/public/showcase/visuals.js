@@ -162,10 +162,23 @@
   }
 
   var DRAW = { worlds: drawWorlds, halves: drawHalves, lab: drawLab };
+  var visible = null;
   function frame(now) {
     var t = Math.max(0, (now - t0) / 1000);
-    canvases.forEach(function (c) { DRAW[c.dataset.viz](c, still ? 0 : t); });
+    if (visible && visible.length) visible.forEach(function (c) { DRAW[c.dataset.viz](c, still ? 0 : t); });
     raf = still ? 0 : requestAnimationFrame(frame);
+  }
+  function observe() {
+    if (!("IntersectionObserver" in window)) { visible = canvases; return; }
+    visible = [];
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var i = visible.indexOf(e.target);
+        if (e.isIntersecting && i < 0) visible.push(e.target);
+        if (!e.isIntersecting && i >= 0) visible.splice(i, 1);
+      });
+    }, { rootMargin: "120px" });
+    canvases.forEach(function (c) { io.observe(c); });
   }
   function start() {
     cancelAnimationFrame(raf); raf = 0; t0 = performance.now();
@@ -176,6 +189,7 @@
     init: function () {
       canvases = [].slice.call(document.querySelectorAll("canvas[data-viz]"));
       if (!canvases.length) return false;
+      observe();
       canvases.forEach(function (c) {
         if (c.dataset.viz && DRAW[c.dataset.viz]) return;
       });

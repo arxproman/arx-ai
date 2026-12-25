@@ -15,6 +15,7 @@ html[data-look="sky"] #stage3d{opacity:1}
 #skyFilm{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;transition:opacity 1.2s}
 html[data-look="sky"] #skyFilm{opacity:1}
 html[data-film="1"] #cube3d{opacity:0}
+html[data-film="1"] .world,html[data-film="1"] .marquee,html[data-film="1"] #flight{animation:none!important;opacity:0!important}
 html[data-film="1"] .hero .sky-t,html[data-film="1"] .sigil,html[data-film="1"] .hero .type{visibility:hidden}
 .sound{display:none}
 html[data-look="sky"] .sound{display:inline-flex}

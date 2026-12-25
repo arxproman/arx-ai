@@ -731,6 +731,7 @@
   function loop(now) {
     raf = requestAnimationFrame(loop);
     if (low && now - last < 30) return; // about 30 fps is enough on small machines
+    if (themeName === "sky" && window.SKY_FILM_ON) return;
     if (!low) adapt(now - last);
     draw(now);
   }
@@ -747,6 +748,9 @@
     if (current) dispose(current.scenes);
     renderer.setClearColor(0x000000, 0);
     const q = { low };
+    if (theme === "sky" && window.SKY_FILM_ON) {
+      current = null; return;
+    }
     if (theme === "sky") {
       if (!low && !still) ensureComposer();
       current = fullScreen(skyViewScene(q, dotTexture()));

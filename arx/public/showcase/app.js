@@ -115,7 +115,7 @@
   rs(); addEventListener("resize", rs);
   (function sd(t) {
     requestAnimationFrame(sd);
-    if (html.dataset.look !== "sky") return;
+    if (html.dataset.look !== "sky" || window.SKY_FILM_ON) return;
     sx.clearRect(0, 0, sc.width, sc.height);
     st.forEach(function (s) {
       sx.globalAlpha = .4 + .6 * Math.abs(Math.sin(t / 900 + s[3]));
@@ -287,7 +287,10 @@
         sBtn.textContent = film.muted ? "♪" : "♫";
       }
     }
-    film.addEventListener("error", function () { window.SKY_FILM_ON = false; html.dataset.film = "0"; });
+    film.addEventListener("error", function () {
+      window.SKY_FILM_ON = false; html.dataset.film = "0";
+      if (html.dataset.look === "sky" && window.ArxScenes) window.ArxScenes.setTheme("sky");
+    });
     if (sBtn) sBtn.addEventListener("click", function () {
       film.muted = !film.muted;
       if (!film.muted) film.play().catch(function () { film.muted = true; });

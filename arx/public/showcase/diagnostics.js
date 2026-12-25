@@ -7,7 +7,6 @@
     "tokens.css", "site.css", "poster.jpg", "human.jpg", "realm.jpg",
     "lab.jpg", "brain.jpg", "fonts/Vazirmatn-Regular.woff2",
     "fonts/Vazirmatn-Bold.woff2", "fonts/Lalezar.woff2", "sky/arxproman.mp4", "sky/poster.jpg",
-    "earth/earth_atmos_2048.jpg", "earth/earth_specular_2048.jpg", "earth/earth_clouds_1024.png",
     "vendor/CopyShader.js", "vendor/LuminosityHighPassShader.js", "vendor/Pass.js",
     "vendor/RenderPass.js", "vendor/ShaderPass.js", "vendor/EffectComposer.js", "vendor/UnrealBloomPass.js"
   ];
